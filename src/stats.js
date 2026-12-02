@@ -28,6 +28,28 @@ export function gamesPlayed(s) {
   return s && s.tier ? s.wins + s.losses : null;
 }
 
+/**
+ * When the player's rank was reset (a new set starts everyone over), from their rank checks sorted by time: the
+ * first check after a ranked one that shows fewer games played, or that shows them unranked with no ranked check
+ * since (reset, no games yet). A one-off unranked check followed by the same game count isn't a reset.
+ * @returns reset times, oldest first
+ */
+export function rankResets(snaps) {
+  const out = [];
+  let last = null, firstAfter = null; // the last ranked check, and the first check of any kind after it
+  for (const s of snaps) {
+    if (!s.tier) {
+      if (last && firstAfter == null) firstAfter = s.t;
+      continue;
+    }
+    if (last && gamesPlayed(s) < gamesPlayed(last)) out.push(firstAfter ?? s.t);
+    last = s;
+    firstAfter = null;
+  }
+  if (last && firstAfter != null) out.push(firstAfter);
+  return out;
+}
+
 // ---------------------------------------------------------------- match times
 
 /** Is game_datetime the end of the game? (True when it sits ~game_length after gameCreation.) */
@@ -205,7 +227,8 @@ export function apexCutoff(lowerLps, upperLps) {
  * @param ranks  { matchId: { after: [tier, div, lp] } } from tactics.tools
  */
 export function rankPoints(snaps, games, ranks = {}) {
-  const pts = snaps.filter((s) => s.tier).map((s) => ({ t: s.t, tier: s.tier, rank: s.rank, lp: s.lp }));
+  // Unranked checks stay in (tier null), so after a new set's rank reset the rank reads as unranked, not last set's.
+  const pts = snaps.map((s) => (s.tier ? { t: s.t, tier: s.tier, rank: s.rank, lp: s.lp } : { t: s.t, tier: null }));
   for (const g of games) {
     const a = ranks[g.id]?.after;
     if (a) pts.push({ t: g.e, tier: a[0], rank: a[1], lp: a[2] });
@@ -320,16 +343,16 @@ export function weekRange(from, to, tz, weekStartsOn = 1, startMinutes = 0, sinc
  *   cadences  [{ from, weekStartsOn, startMinutes }]: from instant `from` (UTC ms; -Infinity for the first) until the
  *             next entry's, weeks start on weekday weekStartsOn (0 = Sunday), startMinutes after local midnight.
  *   fixed     [UTC ms]: instants that always start a week (a term, a special week). Each cadence change is one too.
- * A regular weekly start that comes less than a week before a fixed one is skipped, so that stretch joins the week
- * before instead of becoming a stub week. For example, if weeks switch from Wednesday nights to Sundays, the last
- * Wednesday-night week runs on until that Sunday.
+ * A regular weekly start that comes less than half a week before a fixed one is skipped, so that short stretch joins
+ * the week before instead of becoming a stub week. For example, if weeks switch from Wednesday nights to Sundays, the
+ * last Wednesday-night week runs on until that Sunday. A longer stretch (half a week or more) stays its own week.
  * Keys name each week by its first full local day, as in weekOf.
  * @returns { weekAt(t) -> {key, start, end}, range(from, to) -> the weeks containing from..to, newest first }
  */
 export function weekSchedule(tz, cadences, fixed = []) {
   const segs = [...cadences].sort((a, b) => a.from - b.from);
   const hard = [...new Set([...fixed, ...segs.slice(1).map((c) => c.from)])].sort((a, b) => a - b);
-  const WEEK = 7 * 86400e3, SLACK = 2 * 3600e3; // DST makes some calendar weeks an hour short or long
+  const STUB = 3.5 * 86400e3; // shorter than half a week: joins the week before
   const nextHard = (t) => hard.find((x) => x > t) ?? Infinity;
   const keyOf = (t) => {
     const p = zonedParts(t, tz);
@@ -345,7 +368,7 @@ export function weekSchedule(tz, cadences, fixed = []) {
       for (let d = p.d - ((p.wd - c.weekStartsOn + 7) % 7); ; d += 7) { // that weekday, on or before a's local date
         const t = zonedTime(p.y, p.m, d, c.startMinutes, tz);
         if (t >= b) break;
-        if (t >= a && nextHard(t) - t >= WEEK - SLACK) out.push(t);
+        if (t >= a && nextHard(t) - t >= STUB) out.push(t);
       }
     });
     return [...new Set(out)].sort((x, y) => x - y);
@@ -426,13 +449,16 @@ export function weeklySummary({ snaps, transitions, games, weeks, now, gameLp = 
       partial = false;
       fromGames = true;
     }
+    const endAt = Math.min(w.end - 1, now), endRank = rankAt(rankPoints, endAt);
     out[w.key] = {
       lp,
       partial,
       fromGames,
       ranked: placementStats(ranked.map((g) => g.placement)),
       otherGames: other.length,
-      endRank: rankAt(rankPoints, Math.min(w.end - 1, now)),
+      endRank,
+      // known to be unranked at the week's end (e.g. after a new set's reset), as opposed to not tracked yet
+      ...(endRank == null && rankPoints.some((s) => s.t <= endAt) ? { unranked: true } : {}),
     };
   }
   return out;

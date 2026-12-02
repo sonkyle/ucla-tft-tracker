@@ -24,6 +24,11 @@ and matches each change to the game that caused it:
 - The game count goes up by 1 between two checks and exactly one ranked game ended in that window → that game gets the exact LP change.
 - Two games finish between checks (e.g. a delayed run) → the combined change is shown once, on the newer game.
 - Weekly net LP = sum of all rank changes that week. Decay and other non-game changes are included.
+- **A new set** resets everyone's rank. The tracker spots the reset (the player shows as unranked, or with fewer games
+  played) and doesn't count it as lost LP. Weeks ending after it show "Unranked" until the player's first ranked games.
+  The rank-over-time chart shows one set at a time: the set the selected week falls in. Grandmaster and Challenger
+  cutoffs start over at Riot's minimums (200 and 500 LP), and switch to the polled estimates once those tiers have
+  players. The estimates never show below the minimums.
 
 **Per-game LP from tactics.tools.** [tactics.tools](https://tactics.tools) records LP for each game and lists it,
 by Riot match ID, on each player's public profile. Each poll reads that page for players who have recent ranked
@@ -93,12 +98,14 @@ with the dates shown smaller). The site gets a menu above the week arrows for sw
 inside the chosen term. A term with no `from` yet, or one that hasn't started, is listed as "Coming soon". Optional per term:
 - `weekStartsOn` / `weekStartsAt`: from this term on, weeks start on that weekday and time (time defaults to `"00:00"`).
   Later terms keep it unless they set their own.
-- `weeks`: special weeks, each starting at its `from`, shown by `name` instead of "Week N". `"warning": true` puts
-  warning signs on both sides of the name in the week selector.
+- `weeks`: extra week starts, each at its `from`, e.g. `{ "from": "2026-12-02" }` to start a new week when a new set
+  launches. With a `name` the week is shown by that name instead of "Week N". `"warning": true` puts warning signs on
+  both sides of the name in the week selector.
 
-A fixed start (a term, a special week, a change of start day) never leaves a stub week. If the regular weekly start
-would come less than a week before it, that stretch joins the week before. So with Wednesday-night weeks and finals
-starting Sunday Dec 6, Week 10 runs from Wednesday Nov 25 through Saturday Dec 5.
+A fixed start (a term, an extra week, a change of start day) never leaves a stub week. If the regular weekly start
+would come less than half a week before it, that stretch joins the week before. For example, with Wednesday-night weeks
+and finals starting Sunday Dec 6, the week starting Wednesday Dec 2 runs through Saturday Dec 5. A longer stretch
+stays its own (short) week.
 Without `terms`, an older setting still works: `"weekOne": "2026-09-23"` numbers every week from that date, with no
 menu. Leave both out to label weeks by date only. `weekStartsOn`: 0 = Sunday, 1 = Monday.
 `weekStartsAt` (optional, default `"00:00"`) is the time of day the week starts, e.g. `"22:00"` for after a Wednesday

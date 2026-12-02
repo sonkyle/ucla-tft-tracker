@@ -10,7 +10,7 @@ import path from 'node:path';
 import { ROOT, arg, loadConfig, DataStore, writeJson } from './store.js';
 import { listIcons } from './icons.js';
 import {
-  RANKED_QUEUE, attributeLp, elimTime, matchTime, ladderScore, weeklySummary, mergeLp, rankHistory, rankPoints, parseRank,
+  RANKED_QUEUE, attributeLp, elimTime, matchTime, ladderScore, weeklySummary, mergeLp, rankHistory, rankPoints, rankResets, parseRank,
 } from './stats.js';
 
 const cfg = loadConfig(arg('config', path.join(ROOT, 'config.json')));
@@ -56,7 +56,7 @@ for (const p of players) {
   const history = rankHistory(snaps, ranked, store.externalLp[puuid]?.ranks);
   if (history.length) earliest = Math.min(earliest, history[0][0]);
   const points = rankPoints(snaps, ranked, store.externalLp[puuid]?.ranks);
-  perPlayer.push({ p, snaps, games, transitions, gameLp, history, points });
+  perPlayer.push({ p, snaps, games, transitions, gameLp, history, points, resets: rankResets(snaps) });
 }
 
 // Hand-entered end-of-week ranks from config ("endRanks": { "2026-10-21": "D3 26" }) for weeks no
@@ -114,8 +114,22 @@ function termOf(week) {
 // The "Check for new games" button's worker (worker/update-button.js); no button without it.
 if (cfg.updateUrl && !/^https:\/\/\S+$/.test(cfg.updateUrl)) throw new Error(`updateUrl "${cfg.updateUrl}" must be an https:// URL`);
 
+// LP needed for Grandmaster / Challenger. Riot's minimums (200 and 500 LP) are what a set starts with, before
+// anyone is in those tiers; after that the polled estimates take over (never below the minimums). Estimates from
+// before the latest rank reset are last set's and are ignored. t: when the estimates were made (null: minimums only).
+const CUTOFF_MINIMUMS = { grandmaster: 200, challenger: 500 };
+function apexCutoffs() {
+  const c = store.cutoffs.t > Math.max(0, ...perPlayer.flatMap((x) => x.resets)) ? store.cutoffs : {};
+  const estimated = c.grandmaster != null || c.challenger != null;
+  return {
+    grandmaster: Math.max(CUTOFF_MINIMUMS.grandmaster, c.grandmaster ?? 0),
+    challenger: Math.max(CUTOFF_MINIMUMS.challenger, c.challenger ?? 0),
+    t: estimated ? c.t : null,
+  };
+}
+
 // ---- site.json
-const pick = (s) => (s && s.tier ? { tier: s.tier, rank: s.rank, lp: s.lp } : null);
+const pick =(s) => (s && s.tier ? { tier: s.tier, rank: s.rank, lp: s.lp } : null);
 const site = {
   teamName: cfg.teamName ?? 'TFT Team',
   updateUrl: cfg.updateUrl ?? null,
@@ -132,11 +146,11 @@ const site = {
   names: store.icons.names ?? {},
   unitCosts: store.icons.costs ?? {}, // champion gold cost (1-5), for the portrait border
   // Estimated LP needed for Grandmaster / Challenger (they move daily); null until first polled.
-  apexCutoffs: store.cutoffs.t ? { grandmaster: store.cutoffs.grandmaster, challenger: store.cutoffs.challenger, t: store.cutoffs.t } : null,
+  apexCutoffs: apexCutoffs(),
   // Terms in config order. The site lists one with no weeks yet as "coming soon".
   terms: cfg.terms.map((t) => ({ name: t.name })),
   weeks: weeks.map(({ key, start, end }) => ({ key, start, end, ...termOf({ key, start }) })),
-  players: perPlayer.map(({ p, snaps, games, transitions, gameLp, history, points }) => {
+  players: perPlayer.map(({ p, snaps, games, transitions, gameLp, history, points, resets }) => {
     const last = snaps.at(-1);
     const peak = snaps.reduce((best, s) => (ladderScore(s) > (ladderScore(best) ?? -1) ? s : best), null);
     const trackedRanked = games.filter((g) => g.queue === RANKED_QUEUE && snaps.length && g.time > snaps[0].t);
@@ -153,6 +167,7 @@ const site = {
       // weeks before firstWeek are left out, so the site doesn't list the player there
       weeks: withEndRankOverrides(p, weeklySummary({ snaps, transitions, games, weeks: weeks.filter((w) => w.end > (p.firstWeekMs ?? 0)), now, gameLp, rankPoints: points })),
       history,
+      resets, // rank resets (new sets): the rank chart shows one set at a time
     };
   }),
 };

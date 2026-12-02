@@ -65,8 +65,8 @@ export function loadConfig(file = path.join(ROOT, 'config.json')) {
   // School terms ("Fall Quarter", "Winter Break", ...), in order. Each starts at its `from` and numbers its weeks
   // from 1. Optional per term:
   //   weekStartsOn / weekStartsAt: from this term on, weeks start on that weekday (0 = Sunday) and time ("00:00").
-  //   weeks: [{ from, name, warning }]: a special week starting at `from` that the site shows by name (e.g.
-  //          "Finals Week") instead of "Week N"; warning: true flanks it with warning signs in the week selector.
+  //   weeks: [{ from, name, warning }]: extra week starts, e.g. a new set's launch. With a name, the site shows the
+  //          week by it (e.g. "Finals Week") instead of "Week N"; warning: true flanks it with warning signs.
   // A term with no `from` yet is listed on the site as coming soon. Without terms, weekOne alone numbers every week
   // from the week under way at the end of that date.
   const termList = cfg.terms ?? (cfg.weekOne ? [{ from: cfg.weekOne, legacy: true }] : []);

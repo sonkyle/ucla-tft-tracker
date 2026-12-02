@@ -71,10 +71,11 @@ if (now - (store.cutoffs.t ?? 0) >= 12 * 3600e3) {
     const lps = async (tier) => ((await riot.apexLeague(tier))?.entries ?? []).map((e) => e.leaguePoints);
     const [m, gm, ch] = [await lps('master'), await lps('grandmaster'), await lps('challenger')];
     const grandmaster = apexCutoff(m, gm), challenger = apexCutoff(gm, ch);
-    if (grandmaster != null && challenger != null) {
-      store.cutoffs = { t: now, grandmaster, challenger };
-      log(`cutoffs Grandmaster ~${grandmaster} LP, Challenger ~${challenger} LP`);
-    }
+    // Early in a set, Grandmaster or Challenger can still be empty: that cutoff is saved as null (unknown), so last
+    // set's number isn't kept around. The site shows whichever is known.
+    store.cutoffs = { t: now, grandmaster, challenger };
+    const lp = (v) => (v == null ? 'unknown yet' : `~${v} LP`);
+    log(`cutoffs Grandmaster ${lp(grandmaster)}, Challenger ${lp(challenger)}`);
   } catch (err) {
     console.warn(`! apex cutoff lookup failed: ${err.message}`);
   }

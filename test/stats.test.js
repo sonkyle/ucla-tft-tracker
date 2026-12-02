@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseProfile, profileUrl } from '../src/tactics.js';
 import {
-  ladderScore, attributeLp, mergeLp, rankHistory, rankPoints, apexCutoff, parseRank, weekOf, weekOfFrom, weekFromKey, weekRange, weekSchedule, weeklySummary, elimTime, matchTime, RANKED_QUEUE,
+  ladderScore, attributeLp, mergeLp, rankHistory, rankPoints, rankResets, apexCutoff, parseRank, weekOf, weekOfFrom, weekFromKey, weekRange, weekSchedule, weeklySummary, elimTime, matchTime, RANKED_QUEUE,
 } from '../src/stats.js';
 
 const TZ = 'America/Los_Angeles';
@@ -92,6 +92,10 @@ test('a week schedule with terms: stubs join the week before, special weeks, a s
   assert.equal(sch.weekAt(pst(12, 28)).end, Date.UTC(2027, 0, 4, 8));
   const all = sch.range(lo, Date.UTC(2027, 1, 1));
   assert.ok(all.every((w, i) => i === 0 || w.end === all[i - 1].start), 'weeks leave no gaps');
+  // an extra week start (a new set, Wed Dec 2 midnight): the 6-day stretch before it stays its own week
+  const withSet = weekSchedule(TZ, cadences, [...fixed, pst(12, 2)]);
+  assert.deepEqual(withSet.weekAt(pst(11, 30)), { key: '2026-11-26', start: pst(11, 25, 22), end: pst(12, 2) });
+  assert.deepEqual(withSet.weekAt(pst(12, 4)), { key: '2026-12-02', start: pst(12, 2), end: pst(12, 6) });
 });
 
 test('elimination time is measured back from game end', () => {
@@ -265,6 +269,25 @@ test('rank at end of week uses the latest known rank, including per-game ranks f
   assert.deepEqual(s[w1.key].endRank, { tier: 'GOLD', rank: 'II', lp: 50 }); // from the rank check
   // without tactics.tools ranks the earlier week is unknown, as before
   assert.equal(weeklySummary({ snaps, transitions: [], games: [], weeks: [w1, w0], now: t(w1, 100) })[w0.key].endRank, null);
+});
+
+test('a new set: rank resets are found, and weeks after one end unranked, not at last set\'s rank', () => {
+  const snap = (t, tier, rank, lp, games) => ({ t, tier, rank, lp, wins: games, losses: 0 });
+  const unranked = (t) => ({ t, tier: null, rank: null, lp: 0, wins: 0, losses: 0 });
+  // one-off unranked check (same game count after): not a reset
+  assert.deepEqual(rankResets([snap(1, 'MASTER', 'I', 50, 100), unranked(2), snap(3, 'MASTER', 'I', 50, 100)]), []);
+  // reset with no games yet; and a reset found from a ranked check with fewer games
+  assert.deepEqual(rankResets([snap(1, 'MASTER', 'I', 50, 100), unranked(2), unranked(3)]), [2]);
+  assert.deepEqual(rankResets([snap(1, 'MASTER', 'I', 50, 100), unranked(2), snap(3, 'IRON', 'IV', 40, 1)]), [2]);
+  assert.deepEqual(rankResets([snap(1, 'MASTER', 'I', 50, 100), snap(3, 'IRON', 'IV', 40, 1)]), [3]);
+
+  const w0 = weekOf(Date.UTC(2026, 9, 21), TZ), w1 = weekOf(Date.UTC(2026, 9, 28), TZ);
+  const snaps = [snap(w0.start + MIN, 'MASTER', 'I', 50, 100), unranked(w1.start + MIN)];
+  const s = weeklySummary({ snaps, transitions: [], games: [], weeks: [w1, w0], now: w1.end + MIN, rankPoints: rankPoints(snaps, []) });
+  assert.deepEqual(s[w0.key].endRank, { tier: 'MASTER', rank: 'I', lp: 50 });
+  assert.equal(s[w0.key].unranked, undefined);
+  assert.equal(s[w1.key].endRank, null);
+  assert.equal(s[w1.key].unranked, true);
 });
 
 test('hand-written ranks parse in short and long forms', () => {

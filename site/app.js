@@ -488,12 +488,26 @@ function smoothPath(P) {
   return d;
 }
 
-/** Rank over time: one point per game, evenly spaced, smooth line with a soft fill. */
-function rankChart(p) {
-  const pts = p.history.filter(([, v]) => v != null);
+/** A rank chart point as text: "Grandmaster 256 LP", "Diamond I · 75 LP". */
+const pointText = (v, tier) => (isApexScore(v) ? `${tier ? title(tier) : 'Master+'} ${v - APEX} LP` : `${scoreLabel(v, 100)} · ${v % 100} LP`);
+
+/**
+ * Rank over time: one point per game, evenly spaced, smooth line with a soft fill. Ranks reset at each new set, so
+ * it shows one set at a time: the stretch between the player's rank resets (p.resets) that contains time `at`.
+ */
+function rankChart(p, at = Date.now()) {
+  const resets = p.resets ?? [];
+  const from = Math.max(-Infinity, ...resets.filter((r) => r <= at));
+  const until = Math.min(Infinity, ...resets.filter((r) => r > at));
+  const pts = p.history.filter(([t, v]) => v != null && t >= from && t < until);
   if (pts.length < 2) {
-    return h('div', { class: 'empty-chart' }, 'The rank line appears once the tracker has seen this player’s rank change.');
+    const day = new Intl.DateTimeFormat('en-US', { timeZone: site.timezone, month: 'short', day: 'numeric' });
+    return h('div', { class: 'empty-chart' }, from > -Infinity
+      ? `A new set started ${day.format(from)}, which reset ranks. The line starts after this player’s first ranked games of the set. Pick an earlier week to see last set’s.`
+      : 'The rank line appears once the tracker has seen this player’s rank change.');
   }
+  // The newest set ends at the player's current rank; an older one at its last point.
+  const endText = until === Infinity && p.current ? rankText(p.current) : pointText(pts.at(-1)[1], pts.at(-1)[2]);
   return chartBox((box, W) => {
     const H = 260, m = { l: 84, r: 112, t: 12, b: 28 };
     const vals = pts.map(([, v]) => v);
@@ -511,7 +525,7 @@ function rankChart(p) {
     // color is solid within a tier and blends over the one game where the rank changes.
     const gid = `rank-color-${p.slug}`;
     const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', tabindex: 0,
-      'aria-label': `${p.name}'s rank over time, from ${scoreLabel(pts[0][1], 100)} to ${rankText(p.current)}. Use left and right arrow keys to step through games.` },
+      'aria-label': `${p.name}'s rank over time, from ${scoreLabel(pts[0][1], 100)} to ${endText}. Use left and right arrow keys to step through games.` },
       s('defs', {},
         s('linearGradient', { id: gid, gradientUnits: 'userSpaceOnUse', x1: m.l, y1: 0, x2: W - m.r, y2: 0 },
           pts.map(([, , tier], i) => s('stop', { offset: i / (pts.length - 1), style: `stop-color: ${tierColor(tier)}` })))));
@@ -549,7 +563,7 @@ function rankChart(p) {
     svg.append(
       s('path', { class: 'series smooth', d: line, style: `stroke: url(#${gid})` }),
       s('circle', { class: 'dot', cx: endX, cy: Y(lastV), r: 4, style: `fill: ${tierColor(lastTier)}` }),
-      s('text', { class: 'endlabel', x: endX + 10, y: Y(lastV) + 4 }, p.current ? rankText(p.current).replace(' · ', ' ') : scoreLabel(lastV, 100)));
+      s('text', { class: 'endlabel', x: endX + 10, y: Y(lastV) + 4 }, endText.replace(' · ', ' ')));
 
     const cross = s('line', { class: 'crosshair', y1: m.t, y2: H - m.b, visibility: 'hidden' });
     const hoverDot = s('circle', { class: 'dot', r: 5, visibility: 'hidden' });
@@ -564,7 +578,7 @@ function rankChart(p) {
       hoverDot.setAttribute('cx', X(i)); hoverDot.setAttribute('cy', Y(v)); hoverDot.setAttribute('visibility', 'visible');
       const rect = svg.getBoundingClientRect();
       showTip([
-        ['tv', isApexScore(v) ? `${tier ? title(tier) : 'Master+'} ${v - APEX} LP` : `${scoreLabel(v, 100)} · ${v % 100} LP`, tierColor(tier)],
+        ['tv', pointText(v, tier), tierColor(tier)],
         ['tl', prev == null ? 'Starting rank' : `${signed(v - prev)} LP`],
         ['tl', fmtDateTime.format(t)],
       ], cx ?? rect.left + (X(i) / W) * rect.width, cy ?? rect.top + (Y(v) / H) * rect.height);
@@ -595,10 +609,10 @@ const isApexScore = (v) => v >= APEX;
  */
 function tierBands() {
   const bands = TIERS.slice(0, 7).map((t, i) => [i * 400, i * 400 + 400, t]);
-  const c = site.apexCutoffs;
-  if (!c) return [...bands, [APEX, Infinity, 'MASTER']];
-  return [...bands, [APEX, APEX + c.grandmaster, 'MASTER'],
-    [APEX + c.grandmaster, APEX + c.challenger, 'GRANDMASTER'], [APEX + c.challenger, Infinity, 'CHALLENGER']];
+  // Early in a set either cutoff can be unknown (null); bands are drawn only for the known ones.
+  const gm = site.apexCutoffs?.grandmaster ?? null, ch = site.apexCutoffs?.challenger ?? null;
+  const apex = [[APEX, 'MASTER'], gm != null && [APEX + gm, 'GRANDMASTER'], ch != null && [APEX + ch, 'CHALLENGER']].filter(Boolean);
+  return [...bands, ...apex.map(([from, tier], i) => [from, apex[i + 1]?.[0] ?? Infinity, tier])];
 }
 /**
  * "[icon] Grandmaster 311 LP · [icon] Challenger 688 LP" for a card header, from today's estimated
@@ -607,9 +621,13 @@ function tierBands() {
 function apexCutoffNote(prefix) {
   const c = site.apexCutoffs;
   if (!c) return null;
-  const part = (tier, lp) => h('span', { class: 'cutoff' }, rankCrest({ tier }), h('b', {}, title(tier)), ` ${lp} LP`);
-  return h('span', { class: 'cutoffs', title: `Ladder cutoffs, estimated ${agoText(c.t)}. They move daily.` },
-    prefix ? h('span', {}, prefix) : null, part('GRANDMASTER', c.grandmaster), h('span', { 'aria-hidden': 'true' }, '·'), part('CHALLENGER', c.challenger));
+  // Early in a set one of them can still be unknown (null); only the known ones are shown.
+  const parts = [['GRANDMASTER', c.grandmaster], ['CHALLENGER', c.challenger]].filter(([, lp]) => lp != null)
+    .map(([tier, lp]) => h('span', { class: 'cutoff' }, rankCrest({ tier }), h('b', {}, title(tier)), ` ${lp} LP`));
+  const note = c.t ? `Ladder cutoffs, estimated ${agoText(c.t)}. They move daily.`
+    : 'The minimum LP for each tier, which is the cutoff at the start of a set. They’ll update as players reach Grandmaster and Challenger.';
+  return h('span', { class: 'cutoffs', title: note },
+    prefix ? h('span', {}, prefix) : null, parts.flatMap((x, i) => (i ? [h('span', { 'aria-hidden': 'true' }, '·'), x] : [x])));
 }
 const tierColor = (tier) => (tier && TIERS.includes(tier) ? `var(--t-${tier.toLowerCase()})` : 'var(--pos)');
 
@@ -791,7 +809,7 @@ function renderOverview(key) {
   const isCurrent = idx === 0;
   const columns = [
     { key: 'name', label: 'Player', cell: (r) => h('span', { class: 'player-cell' }, h('a', { href: playerHref(r.p.slug, week.key) }, r.p.name), h('span', { class: 'muted' }, r.p.riotId)) },
-    { key: 'rank', label: isCurrent ? 'Rank' : 'Rank at end of week', sort: (r) => scoreOf(r.rank), cell: (r) => (r.rank || isCurrent ? h('span', { class: 'rank-cell' }, rankCrest(r.rank) ?? h('span', { class: 'rank-crest' }), rankText(r.rank)) : h('span', { class: 'muted', title: 'Rank was not being tracked yet' }, '—')) },
+    { key: 'rank', label: isCurrent ? 'Rank' : 'Rank at end of week', sort: (r) => scoreOf(r.rank), cell: (r) => (r.rank || isCurrent || r.w?.unranked ? h('span', { class: 'rank-cell' }, rankCrest(r.rank) ?? h('span', { class: 'rank-crest' }), rankText(r.rank)) : h('span', { class: 'muted', title: 'Rank was not being tracked yet' }, '—')) },
     { key: 'lp', label: 'Net LP', right: true, clickable: true, sort: (r) => r.w?.lp, cell: (r) => (r.w?.lp == null ? h('span', { class: 'muted', title: 'Not tracked yet' }, '—') : h('span', { class: deltaClass(r.w.lp) }, signed(r.w.lp) + (r.w.partial ? '*' : ''))) },
     { key: 'games', label: 'Games', right: true, clickable: true, sort: (r) => r.w?.ranked.games ?? 0, cell: (r) => r.w?.ranked.games ?? 0 },
     { key: 'avg', label: 'Avg place', right: true, clickable: true, sort: (r) => r.w?.ranked.avg, cell: (r) => avg(r.w?.ranked.avg) },
@@ -844,7 +862,7 @@ async function renderPlayer(slug, weekKey, myId) {
     : w.partial ? '* tracking started mid-week'
     : w.fromGames ? 'sum of each game’s LP'
     : w.fromRanks ? `${w.endRank ? rankText(w.endRank) : ''} at week’s end`
-    : isCurrent ? 'so far this week' : `ended at ${rankText(w.endRank)}`;
+    : isCurrent ? 'so far this week' : w.endRank ? `ended at ${rankText(w.endRank)}` : 'ended unranked';
   const tiles = h('div', { class: 'tiles' },
     tile('Net LP', w?.lp == null ? '—' : signed(w.lp) + (w.partial ? '*' : ''), lpNote, w?.lp != null ? deltaClass(w.lp) : ''),
     tile('Ranked games', String(w?.ranked.games ?? 0), w?.otherGames ? `+ ${w.otherGames} other` : null),
@@ -861,7 +879,7 @@ async function renderPlayer(slug, weekKey, myId) {
 
   const charts = h('div', { class: 'grid-2' },
     h('section', { class: 'card' }, h('h2', {}, 'Net LP by week'), h('p', { class: 'sub' }, 'Click a bar to see that week’s games.'), weeklyChart(p, week.key)),
-    h('section', { class: 'card' }, h('div', { class: 'card-head' }, h('h2', {}, 'Rank over time'), apexCutoffNote()), h('p', { class: 'sub' }, 'Rank after each game, oldest to newest. Hover for details.'), rankChart(p)));
+    h('section', { class: 'card' }, h('div', { class: 'card-head' }, h('h2', {}, 'Rank over time'), apexCutoffNote()), h('p', { class: 'sub' }, 'Rank after each game, oldest to newest. Hover for details.'), rankChart(p, isCurrent ? Date.now() : week.end - 1)));
 
   const weekRows = site.weeks.filter((x) => x.term === week.term && p.weeks[x.key] && (p.weeks[x.key].ranked.games || p.weeks[x.key].lp || p.weeks[x.key].otherGames));
   const weekTable = h('section', { class: 'card' }, h('h2', {}, 'Week by week'), h('p', { class: 'sub' }, 'Click a week to see its games.'),
@@ -880,7 +898,7 @@ async function renderPlayer(slug, weekKey, myId) {
           h('td', { class: 'r' }, pct(firstRate(wk.ranked))),
           h('td', { class: 'r' }, wk.ranked.firsts),
           h('td', { class: 'r' }, wk.otherGames),
-          h('td', {}, wk.endRank ? rankText(wk.endRank) : h('span', { class: 'muted' }, 'not tracked')));
+          h('td', {}, wk.endRank || wk.unranked ? rankText(wk.endRank) : h('span', { class: 'muted' }, 'not tracked')));
       })))));
 
   app.replaceChildren(head, nav, tiles, charts, games, weekTable);
