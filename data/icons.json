@@ -894,7 +894,11 @@
     "DA_Lux19": "Lux",
     "DA_Alistar19": "Alistar",
     "DA_Kaisa19": "Kai'Sa",
-    "208af869-30b6-4f77-906e-b3d9caad3216": "ChibiGwen IonicSpark\\n"
+    "208af869-30b6-4f77-906e-b3d9caad3216": "ChibiGwen IonicSpark\\n",
+    "DA_Heavenscale19": "Gu Feng",
+    "DA_Pentakill19_Emblem": "Pentakill Emblem",
+    "DA_Xayah19": "Xayah",
+    "DA_Wukong19": "Wukong"
   },
   "missing": {},
   "costs": {
@@ -1047,7 +1051,9 @@
     "DA_Ashe19": 2,
     "DA_Lux19": 2,
     "DA_Alistar19": 4,
-    "DA_Kaisa19": 3
+    "DA_Kaisa19": 3,
+    "DA_Xayah19": 4,
+    "DA_Wukong19": 4
   },
   "missingSince": {}
 }
