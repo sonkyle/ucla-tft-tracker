@@ -920,7 +920,14 @@
     "DA_Oceansong19_Emblem": "Beach Pop Emblem",
     "DA_Virtuosos19_Emblem": "Classical Emblem",
     "DA_Katarina19": "Katarina",
-    "fde07006-a93c-45be-a426-34a3d1ca0aae": "Star Nemesis Whisker"
+    "fde07006-a93c-45be-a426-34a3d1ca0aae": "Star Nemesis Whisker",
+    "DA_BaronNashor19_UniqueTrait": "One Monster Band",
+    "DA_Akali_TrueDamage19_UniqueTrait": "Freestyle",
+    "DA_BaronNashor19": "Baron Nashor",
+    "DA_Akali_TrueDamage19": "Akali",
+    "1388361c-a31c-499a-826f-26efdc8c1dbd": "K/DA ALL OUT Hushtail",
+    "6ca41bbb-4525-4f63-9756-18c9123dfa44": "Star Guardian Whisker",
+    "db516a2e-46f5-4350-bdc3-366c56888f60": "Stitched Whisker"
   },
   "missing": {},
   "costs": {
@@ -1082,7 +1089,9 @@
     "DA_Evelynn19": 3,
     "DA_AkaliKDA19": 5,
     "DA_Varus19": 1,
-    "DA_Katarina19": 1
+    "DA_Katarina19": 1,
+    "DA_BaronNashor19": 7,
+    "DA_Akali_TrueDamage19": 5
   },
   "missingSince": {}
 }
