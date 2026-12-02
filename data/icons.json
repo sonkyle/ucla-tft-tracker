@@ -911,7 +911,8 @@
     "027a4eb3-59ca-4d4b-97c0-f4f42fd7c049": "Coven Bun Bun",
     "1417c8b3-9ebb-4d56-b9cf-6cb3af34c538": "Bubblegum Dango",
     "2b9cba4e-100c-41e8-8349-7896e61010a4": "Yuletide Paddlemar",
-    "40d843f3-7441-4254-b70a-8b3369b5325b": "Dark Matter Hauntling"
+    "40d843f3-7441-4254-b70a-8b3369b5325b": "Dark Matter Hauntling",
+    "DA_AkaliKDA19": "Akali"
   },
   "missing": {},
   "costs": {
@@ -1070,7 +1071,8 @@
     "DA_Senna19": 3,
     "DA_Janna19": 5,
     "DA_LeeSin19": 5,
-    "DA_Evelynn19": 3
+    "DA_Evelynn19": 3,
+    "DA_AkaliKDA19": 5
   },
   "missingSince": {}
 }
