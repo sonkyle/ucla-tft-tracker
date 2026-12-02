@@ -898,7 +898,20 @@
     "DA_Heavenscale19": "Gu Feng",
     "DA_Pentakill19_Emblem": "Pentakill Emblem",
     "DA_Xayah19": "Xayah",
-    "DA_Wukong19": "Wukong"
+    "DA_Wukong19": "Wukong",
+    "DA_Janna19_UniqueTrait": "Windblessed",
+    "DA_Hitmaker19_Emblem": "Hitmaker Emblem",
+    "TFT_Emblem_CHANGEME": "Prodigy Emblem",
+    "DA_Heavenscale19_HeavenlyPrayer": "Scroll of Heavenly Prayer",
+    "DA_Senna19": "Senna",
+    "DA_Janna19": "Janna",
+    "DA_LeeSin19": "Lee Sin",
+    "DA_Evelynn19": "Evelynn",
+    "9e261a2e-84fa-4115-9aaa-75d84900e4fa": "ChibiAurora IonicSpark",
+    "027a4eb3-59ca-4d4b-97c0-f4f42fd7c049": "Coven Bun Bun",
+    "1417c8b3-9ebb-4d56-b9cf-6cb3af34c538": "Bubblegum Dango",
+    "2b9cba4e-100c-41e8-8349-7896e61010a4": "Yuletide Paddlemar",
+    "40d843f3-7441-4254-b70a-8b3369b5325b": "Dark Matter Hauntling"
   },
   "missing": {},
   "costs": {
@@ -1053,7 +1066,11 @@
     "DA_Alistar19": 4,
     "DA_Kaisa19": 3,
     "DA_Xayah19": 4,
-    "DA_Wukong19": 4
+    "DA_Wukong19": 4,
+    "DA_Senna19": 3,
+    "DA_Janna19": 5,
+    "DA_LeeSin19": 5,
+    "DA_Evelynn19": 3
   },
   "missingSince": {}
 }
