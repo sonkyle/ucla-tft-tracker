@@ -877,7 +877,13 @@
     "DA_Yasuo19": "Yasuo",
     "DA_Briar19": "Briar",
     "f0b5e90c-7512-4b0d-8fca-d08896607149": "Melisma",
-    "31aad69d-6ad0-441a-b27c-9a747bc754dc": "ChibiBriar IonicSpark"
+    "31aad69d-6ad0-441a-b27c-9a747bc754dc": "ChibiBriar IonicSpark",
+    "DA_TrueDamage19": "True Damage",
+    "DA_ChaliceOfPower": "Chalice of Power",
+    "DA_ZZRotPortal": "Zz'Rot Portal",
+    "DA_Ezreal19": "Ezreal",
+    "DA_Ekko19": "Ekko",
+    "c2a3623e-6683-4520-a053-b4189d1f7096": "Santa Poro"
   },
   "missing": {},
   "costs": {
@@ -1022,7 +1028,9 @@
     "DA_Teemo19": 5,
     "DA_Camille19": 2,
     "DA_Yasuo19": 4,
-    "DA_Briar19": 3
+    "DA_Briar19": 3,
+    "DA_Ezreal19": 2,
+    "DA_Ekko19": 3
   },
   "missingSince": {}
 }
