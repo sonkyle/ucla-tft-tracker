@@ -883,7 +883,18 @@
     "DA_ZZRotPortal": "Zz'Rot Portal",
     "DA_Ezreal19": "Ezreal",
     "DA_Ekko19": "Ekko",
-    "c2a3623e-6683-4520-a053-b4189d1f7096": "Santa Poro"
+    "c2a3623e-6683-4520-a053-b4189d1f7096": "Santa Poro",
+    "DA_Alistar19_UniqueTrait": "Country",
+    "DA_Juggernaut19_Emblem": "Juggernaut Emblem",
+    "DA_RanduinsOmen": "Randuin's Omen",
+    "DA_Bodyguard19_Emblem": "Bodyguard Emblem",
+    "DA_Syndra19": "Syndra",
+    "DA_Illaoi19": "Illaoi",
+    "DA_Ashe19": "Ashe",
+    "DA_Lux19": "Lux",
+    "DA_Alistar19": "Alistar",
+    "DA_Kaisa19": "Kai'Sa",
+    "208af869-30b6-4f77-906e-b3d9caad3216": "ChibiGwen IonicSpark\\n"
   },
   "missing": {},
   "costs": {
@@ -1030,7 +1041,13 @@
     "DA_Yasuo19": 4,
     "DA_Briar19": 3,
     "DA_Ezreal19": 2,
-    "DA_Ekko19": 3
+    "DA_Ekko19": 3,
+    "DA_Syndra19": 3,
+    "DA_Illaoi19": 2,
+    "DA_Ashe19": 2,
+    "DA_Lux19": 2,
+    "DA_Alistar19": 4,
+    "DA_Kaisa19": 3
   },
   "missingSince": {}
 }
