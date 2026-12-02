@@ -913,7 +913,10 @@
     "2b9cba4e-100c-41e8-8349-7896e61010a4": "Yuletide Paddlemar",
     "40d843f3-7441-4254-b70a-8b3369b5325b": "Dark Matter Hauntling",
     "DA_AkaliKDA19": "Akali",
-    "af3e15ea-84ca-4cac-aced-a5399264fecd": "Jade Baron"
+    "af3e15ea-84ca-4cac-aced-a5399264fecd": "Jade Baron",
+    "DA_Varus19": "Varus",
+    "35720801-ff08-48b9-b6a8-6be0b9dbc783": "Awakened Ao Shin",
+    "bdc701a6-2027-4610-ade0-1f0886938a6a": "Piltover Duckbill"
   },
   "missing": {},
   "costs": {
@@ -1073,7 +1076,8 @@
     "DA_Janna19": 5,
     "DA_LeeSin19": 5,
     "DA_Evelynn19": 3,
-    "DA_AkaliKDA19": 5
+    "DA_AkaliKDA19": 5,
+    "DA_Varus19": 1
   },
   "missingSince": {}
 }
