@@ -916,7 +916,11 @@
     "af3e15ea-84ca-4cac-aced-a5399264fecd": "Jade Baron",
     "DA_Varus19": "Varus",
     "35720801-ff08-48b9-b6a8-6be0b9dbc783": "Awakened Ao Shin",
-    "bdc701a6-2027-4610-ade0-1f0886938a6a": "Piltover Duckbill"
+    "bdc701a6-2027-4610-ade0-1f0886938a6a": "Piltover Duckbill",
+    "DA_Oceansong19_Emblem": "Beach Pop Emblem",
+    "DA_Virtuosos19_Emblem": "Classical Emblem",
+    "DA_Katarina19": "Katarina",
+    "fde07006-a93c-45be-a426-34a3d1ca0aae": "Star Nemesis Whisker"
   },
   "missing": {},
   "costs": {
@@ -1077,7 +1081,8 @@
     "DA_LeeSin19": 5,
     "DA_Evelynn19": 3,
     "DA_AkaliKDA19": 5,
-    "DA_Varus19": 1
+    "DA_Varus19": 1,
+    "DA_Katarina19": 1
   },
   "missingSince": {}
 }
