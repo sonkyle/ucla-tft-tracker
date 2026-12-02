@@ -68,7 +68,8 @@
     {"t":1795851922608,"tier":"MASTER","rank":"I","lp":187,"wins":164,"losses":120},
     {"t":1795938319706,"tier":"MASTER","rank":"I","lp":137,"wins":164,"losses":120},
     {"t":1796024723400,"tier":"MASTER","rank":"I","lp":87,"wins":164,"losses":120},
-    {"t":1796111120493,"tier":"MASTER","rank":"I","lp":37,"wins":164,"losses":120}
+    {"t":1796111120493,"tier":"MASTER","rank":"I","lp":37,"wins":164,"losses":120},
+    {"t":1796197523556,"tier":"MASTER","rank":"I","lp":0,"wins":164,"losses":120}
   ],
   "HfAbyhL7SHm5clayOBrDsCtzZyrygkKpW1BJ5uCTzDpdf50yukGUutvj2UrMjvQ6mQcsEAsJnvn3OQ": [
     {"t":1793873589498,"tier":"MASTER","rank":"I","lp":55,"wins":147,"losses":127},
@@ -400,7 +401,8 @@
     {"t":1794897028064,"tier":"DIAMOND","rank":"I","lp":46,"wins":84,"losses":54},
     {"t":1794899720186,"tier":"DIAMOND","rank":"I","lp":77,"wins":85,"losses":54},
     {"t":1794902427892,"tier":"DIAMOND","rank":"I","lp":87,"wins":86,"losses":54},
-    {"t":1794903751333,"tier":"MASTER","rank":"I","lp":4,"wins":87,"losses":54}
+    {"t":1794903751333,"tier":"MASTER","rank":"I","lp":4,"wins":87,"losses":54},
+    {"t":1796197523556,"tier":"MASTER","rank":"I","lp":0,"wins":87,"losses":54}
   ],
   "ZA_UvOuPIl5E5nGeEitoMxHuWgBdLLF1YQTlNUqXy8BzaV33zQyHPmsQLqGzb_PcofmIKvlg7JfFiA": [
     {"t":1793873589498,"tier":"MASTER","rank":"I","lp":111,"wins":124,"losses":101},
@@ -472,7 +474,8 @@
     {"t":1794908735678,"tier":"MASTER","rank":"I","lp":96,"wins":81,"losses":47},
     {"t":1794911427001,"tier":"MASTER","rank":"I","lp":131,"wins":82,"losses":47},
     {"t":1794981629130,"tier":"MASTER","rank":"I","lp":166,"wins":83,"losses":47},
-    {"t":1794983422818,"tier":"MASTER","rank":"I","lp":146,"wins":83,"losses":48}
+    {"t":1794983422818,"tier":"MASTER","rank":"I","lp":146,"wins":83,"losses":48},
+    {"t":1796197523556,"tier":"MASTER","rank":"I","lp":96,"wins":83,"losses":48}
   ],
   "6zT2icgAYs1g63nsVs1P6BHtMVpjAKsBjbhAQREE-eVADnN-uMpF9GrFxm_jrQR5bmq5t7ZFjMaEPw": [
     {"t":1793873589498,"tier":"DIAMOND","rank":"III","lp":24,"wins":96,"losses":86},
