@@ -343,9 +343,10 @@ export function weekRange(from, to, tz, weekStartsOn = 1, startMinutes = 0, sinc
  *   cadences  [{ from, weekStartsOn, startMinutes }]: from instant `from` (UTC ms; -Infinity for the first) until the
  *             next entry's, weeks start on weekday weekStartsOn (0 = Sunday), startMinutes after local midnight.
  *   fixed     [UTC ms]: instants that always start a week (a term, a special week). Each cadence change is one too.
- * A regular weekly start that comes less than half a week before a fixed one is skipped, so that short stretch joins
- * the week before instead of becoming a stub week. For example, if weeks switch from Wednesday nights to Sundays, the
- * last Wednesday-night week runs on until that Sunday. A longer stretch (half a week or more) stays its own week.
+ * A regular weekly start that comes less than half a week before or after a fixed one is skipped, so that short
+ * stretch joins a neighboring week instead of becoming a stub week. For example, if weeks switch from Wednesday nights
+ * to Sundays, the last Wednesday-night week runs on until that Sunday; and a week fixed to start Wednesday midnight
+ * isn't cut off by the regular start at 10pm that day. A longer stretch (half a week or more) stays its own week.
  * Keys name each week by its first full local day, as in weekOf.
  * @returns { weekAt(t) -> {key, start, end}, range(from, to) -> the weeks containing from..to, newest first }
  */
@@ -354,6 +355,7 @@ export function weekSchedule(tz, cadences, fixed = []) {
   const hard = [...new Set([...fixed, ...segs.slice(1).map((c) => c.from)])].sort((a, b) => a - b);
   const STUB = 3.5 * 86400e3; // shorter than half a week: joins the week before
   const nextHard = (t) => hard.find((x) => x > t) ?? Infinity;
+  const prevHard = (t) => hard.findLast((x) => x <= t) ?? -Infinity; // a regular start at a fixed one is kept as fixed
   const keyOf = (t) => {
     const p = zonedParts(t, tz);
     return new Date(Date.UTC(p.y, p.m - 1, p.d + (p.h || p.mi ? 1 : 0))).toISOString().slice(0, 10);
@@ -368,12 +370,12 @@ export function weekSchedule(tz, cadences, fixed = []) {
       for (let d = p.d - ((p.wd - c.weekStartsOn + 7) % 7); ; d += 7) { // that weekday, on or before a's local date
         const t = zonedTime(p.y, p.m, d, c.startMinutes, tz);
         if (t >= b) break;
-        if (t >= a && nextHard(t) - t >= STUB) out.push(t);
+        if (t >= a && nextHard(t) - t >= STUB && t - prevHard(t) >= STUB) out.push(t);
       }
     });
     return [...new Set(out)].sort((x, y) => x - y);
   }
-  // A week is under 14 days (a week plus a skipped stub), so 15 days either side always holds its start and end.
+  // A week is under 14 days (a week plus a skipped stub at each end), so 15 days either side holds its start and end.
   function weekAt(t) {
     const list = starts(t - 15 * 86400e3, t + 15 * 86400e3);
     const i = list.findLastIndex((x) => x <= t);

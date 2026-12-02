@@ -92,10 +92,12 @@ test('a week schedule with terms: stubs join the week before, special weeks, a s
   assert.equal(sch.weekAt(pst(12, 28)).end, Date.UTC(2027, 0, 4, 8));
   const all = sch.range(lo, Date.UTC(2027, 1, 1));
   assert.ok(all.every((w, i) => i === 0 || w.end === all[i - 1].start), 'weeks leave no gaps');
-  // an extra week start (a new set, Wed Dec 2 midnight): the 6-day stretch before it stays its own week
-  const withSet = weekSchedule(TZ, cadences, [...fixed, pst(12, 2)]);
-  assert.deepEqual(withSet.weekAt(pst(11, 30)), { key: '2026-11-26', start: pst(11, 25, 22), end: pst(12, 2) });
-  assert.deepEqual(withSet.weekAt(pst(12, 4)), { key: '2026-12-02', start: pst(12, 2), end: pst(12, 6) });
+  // finals moved to Wed Dec 2 midnight: the 6-day stretch before it stays its own week, and the regular start at
+  // 10pm that day (22 hours in) doesn't cut finals short, so finals runs to winter break
+  const early = weekSchedule(TZ, cadences, [pst(9, 23), pst(12, 2), pst(12, 13), Date.UTC(2027, 0, 4, 8)]);
+  assert.deepEqual(early.weekAt(pst(11, 30)), { key: '2026-11-26', start: pst(11, 25, 22), end: pst(12, 2) });
+  assert.deepEqual(early.weekAt(pst(12, 2, 23)), { key: '2026-12-02', start: pst(12, 2), end: pst(12, 13) });
+  assert.deepEqual(early.weekAt(pst(12, 12)), early.weekAt(pst(12, 2, 23)));
 });
 
 test('elimination time is measured back from game end', () => {

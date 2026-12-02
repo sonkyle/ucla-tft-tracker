@@ -98,14 +98,14 @@ with the dates shown smaller). The site gets a menu above the week arrows for sw
 inside the chosen term. A term with no `from` yet, or one that hasn't started, is listed as "Coming soon". Optional per term:
 - `weekStartsOn` / `weekStartsAt`: from this term on, weeks start on that weekday and time (time defaults to `"00:00"`).
   Later terms keep it unless they set their own.
-- `weeks`: extra week starts, each at its `from`, e.g. `{ "from": "2026-12-02" }` to start a new week when a new set
-  launches. With a `name` the week is shown by that name instead of "Week N". `"warning": true` puts warning signs on
-  both sides of the name in the week selector.
+- `weeks`: extra week starts, each at its `from`, e.g. `{ "from": "2026-12-02" }`. With a `name` the week is shown by
+  that name instead of "Week N". `"warning": true` puts warning signs on both sides of the name in the week selector.
 
-A fixed start (a term, an extra week, a change of start day) never leaves a stub week. If the regular weekly start
-would come less than half a week before it, that stretch joins the week before. For example, with Wednesday-night weeks
-and finals starting Sunday Dec 6, the week starting Wednesday Dec 2 runs through Saturday Dec 5. A longer stretch
-stays its own (short) week.
+A fixed start (a term, an extra week, a change of start day) never leaves a stub week. A regular weekly start less
+than half a week before or after it is skipped, and that stretch joins the neighboring week. For example, with
+Wednesday-night weeks and finals fixed to start Wednesday Dec 2 at midnight, the 10pm start that day is skipped, and
+so is the one 3 days before winter break starts Sunday Dec 13. Finals runs Dec 2 – 12. A stretch of half a week or
+more stays its own (short) week.
 Without `terms`, an older setting still works: `"weekOne": "2026-09-23"` numbers every week from that date, with no
 menu. Leave both out to label weeks by date only. `weekStartsOn`: 0 = Sunday, 1 = Monday.
 `weekStartsAt` (optional, default `"00:00"`) is the time of day the week starts, e.g. `"22:00"` for after a Wednesday
