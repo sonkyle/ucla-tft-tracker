@@ -1002,9 +1002,12 @@
     "7aec1f33-c42a-4a38-b5c2-65ca845c0e4b": "Star Guardian Shork",
     "94d3d217-fb1d-4c04-9215-9d3879928b0c": "Regal Koi Starmaw ",
     "2789f3d8-3d20-4244-834c-22840a121526": "Chaos Molediver",
-    "bc43d351-41c7-4356-aac5-f5e472d4579a": "Lucky Fuwa"
+    "bc43d351-41c7-4356-aac5-f5e472d4579a": "Lucky Fuwa",
+    "8590fc8c-de3f-4922-867e-5502cd7547f0": "Sakura Runespirit"
   },
-  "missing": {},
+  "missing": {
+    "DA_GlitterBomb19_Emblem": 1796341529591
+  },
   "costs": {
     "DA_18_Akali_AD": 1,
     "DA_18_Varus": 1,
@@ -1168,5 +1171,7 @@
     "DA_BaronNashor19": 7,
     "DA_Akali_TrueDamage19": 5
   },
-  "missingSince": {}
+  "missingSince": {
+    "DA_GlitterBomb19_Emblem": 1796341529591
+  }
 }
