@@ -284,7 +284,8 @@
     {"t":1795853718898,"tier":"GRANDMASTER","rank":"I","lp":236,"wins":149,"losses":126},
     {"t":1795997719439,"tier":"GRANDMASTER","rank":"I","lp":226,"wins":149,"losses":127},
     {"t":1796163323076,"tier":"GRANDMASTER","rank":"I","lp":256,"wins":150,"losses":127},
-    {"t":1796210122662,"tier":null,"rank":null,"lp":0,"wins":0,"losses":0}
+    {"t":1796210122662,"tier":null,"rank":null,"lp":0,"wins":0,"losses":0},
+    {"t":1796257826518,"tier":"SILVER","rank":"II","lp":94,"wins":2,"losses":3}
   ],
   "VCtYVjMfW7Il38ROfJRVkxKMRI2kutPr45fAy4eopUPUfiNmzQMGnLIEZ1YTJzRrMSxxWXIjawuqNg": [
     {"t":1793873589498,"tier":"GRANDMASTER","rank":"I","lp":375,"wins":171,"losses":126},
