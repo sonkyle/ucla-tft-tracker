@@ -361,7 +361,8 @@
     {"t":1795160720085,"tier":"CHALLENGER","rank":"I","lp":681,"wins":205,"losses":152},
     {"t":1795770026757,"tier":"CHALLENGER","rank":"I","lp":693,"wins":206,"losses":152},
     {"t":1796210122662,"tier":null,"rank":null,"lp":0,"wins":0,"losses":0},
-    {"t":1796288429343,"tier":"GOLD","rank":"IV","lp":9,"wins":3,"losses":2}
+    {"t":1796288429343,"tier":"GOLD","rank":"IV","lp":9,"wins":3,"losses":2},
+    {"t":1796290822576,"tier":"GOLD","rank":"IV","lp":95,"wins":4,"losses":2}
   ],
   "BQYAZo1-1ZCgztBTp9wSYLL6suZjNSYhnzeuESiKZYp0qldysaD-5GSgZsBvuzgUHk9RwDCQa3CP-Q": [
     {"t":1793873589498,"tier":"GOLD","rank":"II","lp":26,"wins":25,"losses":19},
