@@ -976,9 +976,12 @@
     "38a8d05b-c752-4a79-8d8d-ba0210935fa8": "Scuttle Crab",
     "0c285fa2-dfe5-4417-8ad4-022ccec37dba": "Yasuo Cosplay Pengu",
     "b5cab758-7194-412a-8370-908b11c90e0a": "Sakura Featherknight",
-    "4af50f78-340d-4ffb-bc60-551fdad25aa2": "Yone Cosplay Poro"
+    "4af50f78-340d-4ffb-bc60-551fdad25aa2": "Yone Cosplay Poro",
+    "adba32a5-fec6-463e-9219-3143c62d469c": "PenguKnight TFTOpen2"
   },
-  "missing": {},
+  "missing": {
+    "adba32a5-fec6-463e-9219-3143c62d469c": 1796290230130
+  },
   "costs": {
     "DA_18_Akali_AD": 1,
     "DA_18_Varus": 1,
@@ -1142,5 +1145,7 @@
     "DA_BaronNashor19": 7,
     "DA_Akali_TrueDamage19": 5
   },
-  "missingSince": {}
+  "missingSince": {
+    "adba32a5-fec6-463e-9219-3143c62d469c": 1796290230130
+  }
 }
