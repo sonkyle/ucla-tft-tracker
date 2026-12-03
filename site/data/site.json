@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1796267655445,
+  "latestActivity": 1796269612118,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -474,6 +474,7 @@
     "1417c8b3_9ebb_4d56_b9cf_6cb3af34c538",
     "142e4055_0603_4f5f_9713_9d922e045b66",
     "14938889_55fe_41c3_8853_0e894ce110ae",
+    "14dc363b_ea12_444a_a188_a6a6877014e4",
     "153a2b23_16b3_44c7_9e13_093ce2a066a5",
     "1542927a_46ae_4a2b_9295_7d94c6bc2ad3",
     "158fade1_16cc_4824_a6a7_3f1c4dc10a94",
@@ -1899,7 +1900,8 @@
     "DA_Heavenscale19_DangerousItem": "Scroll of The Beast",
     "c4508a6f-123d-443f-84e7-e40ea526cd7f": "Extra Spicy Featherknight",
     "f09b17f7-93f2-405c-9b14-80635365696e": "Calcite Abyssia",
-    "b2052168-104a-4669-ae66-099e10a5d291": "Order Molediver"
+    "b2052168-104a-4669-ae66-099e10a5d291": "Order Molediver",
+    "14dc363b-ea12-444a-a188-a6a6877014e4": "Star Nemesis Grizzle"
   },
   "unitCosts": {
     "DA_18_Akali_AD": 1,
@@ -2267,10 +2269,10 @@
       "current": null,
       "peak": {"tier":"DIAMOND","rank":"III","lp":56,"t":1795584623314},
       "trackedSince": 1793873654047,
-      "lpCoverage": {"games":23,"matched":22},
+      "lpCoverage": {"games":24,"matched":22},
       "firstWeek": null,
       "teamTotalsExcludedFrom": null,
-      "weeks": {"2026-12-02":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":1,"avg":8,"top4":0,"firsts":0,"eighths":1},"otherGames":0,"endRank":null,"unranked":true},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"DIAMOND","rank":"III","lp":56}},"2026-11-19":{"lp":32,"partial":false,"fromGames":false,"ranked":{"games":1,"avg":2,"top4":100,"firsts":0,"eighths":0},"otherGames":7,"endRank":{"tier":"DIAMOND","rank":"III","lp":56}},"2026-11-12":{"lp":194,"partial":false,"fromGames":false,"ranked":{"games":17,"avg":4.41,"top4":64.7,"firsts":4,"eighths":6},"otherGames":2,"endRank":{"tier":"DIAMOND","rank":"III","lp":24}},"2026-11-04":{"lp":78,"partial":false,"fromGames":true,"ranked":{"games":4,"avg":3.25,"top4":75,"firsts":0,"eighths":0},"otherGames":2,"endRank":{"tier":"EMERALD","rank":"I","lp":30}},"2026-10-28":{"lp":68,"partial":false,"fromGames":true,"ranked":{"games":12,"avg":4.33,"top4":50,"firsts":2,"eighths":1},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"II","lp":52}},"2026-10-21":{"lp":156,"partial":false,"fromGames":true,"ranked":{"games":7,"avg":3.29,"top4":71.4,"firsts":2,"eighths":0},"otherGames":8,"endRank":{"tier":"EMERALD","rank":"III","lp":84}}},
+      "weeks": {"2026-12-02":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":2,"avg":7,"top4":0,"firsts":0,"eighths":1},"otherGames":0,"endRank":null,"unranked":true},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"DIAMOND","rank":"III","lp":56}},"2026-11-19":{"lp":32,"partial":false,"fromGames":false,"ranked":{"games":1,"avg":2,"top4":100,"firsts":0,"eighths":0},"otherGames":7,"endRank":{"tier":"DIAMOND","rank":"III","lp":56}},"2026-11-12":{"lp":194,"partial":false,"fromGames":false,"ranked":{"games":17,"avg":4.41,"top4":64.7,"firsts":4,"eighths":6},"otherGames":2,"endRank":{"tier":"DIAMOND","rank":"III","lp":24}},"2026-11-04":{"lp":78,"partial":false,"fromGames":true,"ranked":{"games":4,"avg":3.25,"top4":75,"firsts":0,"eighths":0},"otherGames":2,"endRank":{"tier":"EMERALD","rank":"I","lp":30}},"2026-10-28":{"lp":68,"partial":false,"fromGames":true,"ranked":{"games":12,"avg":4.33,"top4":50,"firsts":2,"eighths":1},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"II","lp":52}},"2026-10-21":{"lp":156,"partial":false,"fromGames":true,"ranked":{"games":7,"avg":3.29,"top4":71.4,"firsts":2,"eighths":0},"otherGames":8,"endRank":{"tier":"EMERALD","rank":"III","lp":84}}},
       "history": [[1792643851066,2028,"EMERALD"],[1792643845466,2069,"EMERALD"],[1792654912978,2096,"EMERALD"],[1792656984508,2062,"EMERALD"],[1792985654919,2072,"EMERALD"],[1793050663244,2135,"EMERALD"],[1793058799430,2194,"EMERALD"],[1793060922838,2184,"EMERALD"],[1793179098065,2240,"EMERALD"],[1793181200167,2220,"EMERALD"],[1793249810201,2200,"EMERALD"],[1793251982757,2238,"EMERALD"],[1793256310949,2262,"EMERALD"],[1793347031041,2226,"EMERALD"],[1793349211140,2282,"EMERALD"],[1793351372246,2272,"EMERALD"],[1793353533055,2248,"EMERALD"],[1793689182246,2269,"EMERALD"],[1793702003028,2234,"EMERALD"],[1793704401685,2252,"EMERALD"],[1793939029976,2273,"EMERALD"],[1793944175798,2312,"EMERALD"],[1794203815648,2302,"EMERALD"],[1794206689158,2330,"EMERALD"],[1794524973416,2300,"EMERALD"],[1794527020045,2310,"EMERALD"],[1794529137148,2320,"EMERALD"],[1794605092070,2300,"EMERALD"],[1794606863187,2275,"EMERALD"],[1794697554867,2310,"EMERALD"],[1794700967047,2359,"EMERALD"],[1794730471258,2406,"DIAMOND"],[1794733305088,2454,"DIAMOND"],[1794797102118,2409,"DIAMOND"],[1794798379311,2400,"DIAMOND"],[1794900660506,2410,"DIAMOND"],[1794902915714,2457,"DIAMOND"],[1794907091343,2477,"DIAMOND"],[1794909262339,2488,"DIAMOND"],[1794911786710,2524,"DIAMOND"],[1795583904939,2556,"DIAMOND"]],
       "resets": [1796210122662]
     },
