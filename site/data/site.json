@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1796412626147,
+  "latestActivity": 1796412867275,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -2557,10 +2557,10 @@
       "current": {"tier":"SILVER","rank":"II","lp":14,"wins":4,"losses":3},
       "peak": {"tier":"EMERALD","rank":"IV","lp":77,"t":1795122921706},
       "trackedSince": 1795122921706,
-      "lpCoverage": {"games":6,"matched":1},
+      "lpCoverage": {"games":7,"matched":2},
       "firstWeek": "2026-11-19",
       "teamTotalsExcludedFrom": "2026-11-19",
-      "weeks": {"2026-12-02":{"lp":126,"partial":false,"fromGames":false,"ranked":{"games":6,"avg":3.5,"top4":66.7,"firsts":3,"eighths":1},"otherGames":0,"endRank":{"tier":"SILVER","rank":"II","lp":14}},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}},"2026-11-19":{"lp":0,"partial":true,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}}},
+      "weeks": {"2026-12-02":{"lp":126,"partial":false,"fromGames":false,"ranked":{"games":7,"avg":3.71,"top4":57.1,"firsts":3,"eighths":1},"otherGames":0,"endRank":{"tier":"SILVER","rank":"II","lp":14}},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}},"2026-11-19":{"lp":0,"partial":true,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}}},
       "history": [[1795122921706,2077,"EMERALD"],[1796366723153,888,"SILVER"],[1796397332480,1024,"SILVER"],[1796412626147,1014,"SILVER"]],
       "resets": [1796210122662]
     },
