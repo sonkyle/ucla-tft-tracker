@@ -75,6 +75,20 @@
     --up: #2fb344;
     --down: #ee6b6b;
     --accent: #8bb8e8;
+    --silk-0: #ff7eb6;
+    --silk-1: #3ddbd0;
+    --silk-2: #ffb454;
+    --silk-3: #b197fc;
+    --silk-4: #a3e635;
+}
+/* Race to Master: one color per racer ("silks", like jockeys wear), in config order. Brighter in dark mode and on the
+   navy track, which is dark in both themes. */
+:root {
+  --silk-0: #d6337f; /* pink */
+  --silk-1: #0d9488; /* teal */
+  --silk-2: #d97706; /* amber */
+  --silk-3: #7c3aed; /* violet */
+  --silk-4: #4d7c0f; /* green */
 }
 
 * { box-sizing: border-box; }
@@ -515,3 +529,169 @@ th[aria-sort="ascending"] button::after { content: " ↑"; }
 .theme-toggle .sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .moon { display: none; }
+
+/* ---- Race to Master (#/race). The track is the one loud thing: a navy race track (dark in both themes) where each
+   racer's Little Legend hops from Iron toward a checkered Master finish line. Cards and the chart below stay plain. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.flag-icon { display: block; flex: none; width: 15px; height: 15px; }
+.flag-icon .pole { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.flag-icon .cloth { fill: #fff; stroke: #10161c; stroke-width: 0.9; }
+.flag-icon .check { fill: #10161c; }
+.pages a.race-tab { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 600; }
+
+.race-track {
+  --who: 196px;
+  --silk-0: #ff7eb6; --silk-1: #3ddbd0; --silk-2: #ffb454; --silk-3: #b197fc; --silk-4: #a3e635;
+  --t-iron: #8a8a8a; --t-bronze: #b97a52; --t-silver: #c4c9cf; --t-gold: #d9ae45;
+  --t-platinum: #6fcdec; --t-emerald: #2fbf6c; --t-diamond: #5b95f5;
+  --navy: #0f2847;
+  position: relative; overflow: hidden; color: #fff; background: var(--navy);
+  border-radius: 6px; border-bottom: 3px solid var(--gold); padding: 18px 22px 10px;
+}
+:root[data-theme="dark"] .race-track { --navy: #0d213b; box-shadow: 0 0 0 1px var(--border); }
+.race-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.race-title {
+  display: flex; align-items: center; gap: 12px; color: var(--gold);
+  font-size: clamp(30px, 5.4vw, 46px); font-weight: 900; font-style: italic; letter-spacing: -0.025em; line-height: 1.05;
+}
+.race-title .flag-icon { width: 0.82em; height: 0.82em; color: #fff; transform: rotate(-10deg); }
+.race-day { margin: 0; color: rgba(255, 255, 255, 0.72); font-size: 13px; }
+.race-day b { color: #fff; }
+.race-headline { margin: 6px 0 14px; font-size: clamp(16px, 2.3vw, 20px); font-weight: 600; }
+
+/* lanes: name and rank on the left, the road on the right, dashed lane markings between them */
+.lanes { list-style: none; margin: 0; padding: 0; }
+.lane {
+  display: grid; grid-template-columns: var(--who) minmax(0, 1fr); align-items: center;
+  min-height: 72px; padding: 6px 0; border-top: 2px dashed rgba(255, 255, 255, 0.13);
+}
+.lane:first-child { border-top: 0; }
+.lane-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.lane-who .place { flex: none; width: 34px; height: 34px; font-size: 13px; }
+.lane-name { display: grid; min-width: 0; }
+.lane-name a { color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; }
+.lane-name a:hover { text-decoration: underline; }
+.lane-name a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.lane-rank { display: inline-flex; align-items: center; gap: 5px; color: rgba(255, 255, 255, 0.74); font-size: 12px; white-space: nowrap; }
+.lane-rank .rank-crest { width: 18px; height: 18px; }
+
+/* The road runs Iron (left) to Master (right), one segment per tier with a tick every 100 LP. The margins leave room
+   for a token at either end. */
+.road { position: relative; height: 50px; margin: 0 30px 0 28px; }
+.lane .road::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 16px; transform: translateY(-50%); border-radius: 8px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(100% / 28 - 1.5px), var(--navy) calc(100% / 28 - 1.5px) calc(100% / 28)),
+    linear-gradient(90deg,
+      color-mix(in srgb, var(--t-iron) 48%, var(--navy)) 0 14.2857%,
+      color-mix(in srgb, var(--t-bronze) 48%, var(--navy)) 0 28.5714%,
+      color-mix(in srgb, var(--t-silver) 48%, var(--navy)) 0 42.8571%,
+      color-mix(in srgb, var(--t-gold) 48%, var(--navy)) 0 57.1429%,
+      color-mix(in srgb, var(--t-platinum) 48%, var(--navy)) 0 71.4286%,
+      color-mix(in srgb, var(--t-emerald) 48%, var(--navy)) 0 85.7143%,
+      color-mix(in srgb, var(--t-diamond) 48%, var(--navy)) 0 100%);
+}
+/* the finish line, checkered */
+.lane .road::after {
+  content: ""; position: absolute; left: 100%; top: 3px; bottom: 3px; width: 12px; transform: translateX(-50%);
+  background: repeating-conic-gradient(#10161c 0 25%, #fff 0 50%) 0 0 / 12px 12px; border-radius: 2px;
+}
+.trail {
+  position: absolute; left: 0; top: 50%; width: calc(var(--at) * 100%); height: 16px; transform: translateY(-50%);
+  border-radius: 8px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--silk) 85%, transparent));
+  transition: width 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay);
+}
+.token {
+  position: absolute; z-index: 1; top: 50%; left: calc(var(--at) * 100%); width: 46px; height: 46px;
+  transform: translate(-50%, -50%); transition: left 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay);
+}
+.legend { display: inline-grid; place-items: center; flex: none; overflow: hidden; border-radius: 50%; background: var(--mid); }
+.legend img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.legend .initial { font-weight: 800; color: var(--ink-2); }
+.token .legend { width: 46px; height: 46px; background: #1d3554; box-shadow: 0 0 0 3px var(--silk), 0 6px 14px rgba(0, 0, 0, 0.45); }
+.token .legend .initial { color: #fff; font-size: 18px; }
+.crown {
+  position: absolute; left: 4px; top: -15px; width: 24px; height: 18px; transform: rotate(-16deg);
+  fill: var(--gold); stroke: #6b4f00; stroke-width: 1.2; stroke-linejoin: round;
+}
+/* a speech bubble beside the token; on the left once the racer is past the middle */
+.quip {
+  position: absolute; top: 50%; left: calc(100% + 12px); transform: translateY(-50%);
+  padding: 4px 10px; border-radius: 12px; background: #fff; color: #10161c;
+  font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+.quip::before {
+  content: ""; position: absolute; top: 50%; right: calc(100% - 1px); transform: translateY(-50%);
+  border: 6px solid transparent; border-right-color: #fff; border-left-width: 0;
+}
+.lane.flip .quip { left: auto; right: calc(100% + 12px); }
+.lane.flip .quip::before { right: auto; left: calc(100% - 1px); border-right-color: transparent; border-left: 6px solid #fff; border-right-width: 0; }
+
+/* the page-load moment: racers hop to their spots, then the speech bubbles pop and the leader's crown drops on */
+.race-track.animate .token .legend { animation: hop 0.22s ease-in-out var(--delay) 6 alternate; }
+.race-track.animate .quip { animation: quip-pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--delay) + 1.25s) both; }
+.race-track.animate .crown { animation: crown-drop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) 1.55s both; }
+@keyframes hop { to { transform: translateY(-7px); } }
+@keyframes quip-pop { from { opacity: 0; transform: translateY(-50%) scale(0.4); } }
+@keyframes crown-drop { from { opacity: 0; transform: translateY(-14px) rotate(-40deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .token, .trail { transition: none; }
+  .race-track.animate .token .legend, .race-track.animate .quip, .race-track.animate .crown { animation: none; }
+}
+
+/* under the lanes: each tier's emblem centered on its segment, Master at the finish line */
+.lane-axis { display: grid; grid-template-columns: var(--who) minmax(0, 1fr); }
+.lane-axis .road { grid-column: 2; height: 42px; }
+.lane-axis .mark {
+  position: absolute; top: 2px; transform: translateX(-50%); display: grid; justify-items: center; gap: 1px;
+  color: rgba(255, 255, 255, 0.7); font-size: 11px; white-space: nowrap;
+}
+.lane-axis .mark .rank-crest { width: 20px; height: 20px; }
+.lane-axis .goal { top: 0; color: var(--gold); font-weight: 700; }
+.lane-axis .goal .rank-crest { width: 24px; height: 24px; }
+@media (max-width: 900px) { .lane-axis .mark:not(.goal) span { display: none; } }
+@media (max-width: 600px) {
+  .race-track { padding: 16px 14px 8px; }
+  .lane, .lane-axis { grid-template-columns: minmax(0, 1fr); }
+  .lane { row-gap: 2px; padding-top: 10px; }
+  .lane-axis .road { grid-column: 1; }
+  .road { margin: 0 24px 0 26px; }
+  .lane .road { margin-top: 12px; } /* room for the leader's crown under the name */
+  .lane-axis .mark .rank-crest { width: 15px; height: 15px; }
+  .lane-axis .goal .rank-crest { width: 20px; height: 20px; }
+  .quip { padding: 3px 8px; font-size: 11px; }
+}
+
+/* a card per racer */
+.racer-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.racer-card { display: grid; gap: 12px; align-content: start; border-top: 4px solid var(--silk); }
+.racer-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.racer-head .legend { width: 48px; height: 48px; box-shadow: 0 0 0 3px var(--silk); }
+.racer-head h2 a { text-decoration: none; }
+.racer-head h2 a:hover { text-decoration: underline; }
+.racer-head .small { display: block; }
+.racer-rank { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 700; line-height: 1.2; }
+.racer-rank .rank-crest { width: 30px; height: 30px; }
+.racer-togo { margin: -8px 0 0; color: var(--ink-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+.racer-stats {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 8px; margin: 0; padding: 10px 0;
+  border-top: 1px solid var(--grid); border-bottom: 1px solid var(--grid);
+}
+.racer-stats dt { color: var(--muted); font-size: 11px; font-weight: 600; }
+.racer-stats dd { margin: 0; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.racer-label { display: block; margin-bottom: 6px; color: var(--ink-2); font-size: 12px; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chips .place { width: 24px; height: 24px; border-radius: 3px; font-size: 12px; }
+.crew { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.coach { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; text-decoration: none; }
+.coach:hover { text-decoration: underline; }
+.coach .legend { width: 28px; height: 28px; box-shadow: 0 0 0 2px var(--border); }
+.coach .legend .initial { font-size: 12px; }
+
+/* the climb chart */
+.chart .series.guess { stroke-dasharray: 3 5; }
+.chart .checker-a { fill: var(--surface); }
+.chart .checker-b { fill: var(--ink); }
+.chart .finish { opacity: 0.75; }
+.chart .tick.goal { fill: var(--t-master); font-weight: 700; }
+.chart-note { margin: 8px 0 0; color: var(--muted); font-size: 12px; }

@@ -51,6 +51,23 @@ each naming a week by its key (the week's first full day, e.g. `"2026-11-19"` fo
 - `"teamTotalsExcludedFrom"`: from this week on, the team page's totals (net LP, games, average, top 4 and 1st rate)
   leave the player out. They stay on the leaderboard, and earlier weeks are unchanged.
 
+**Race to Master.** An optional `race` in `config.json` adds an event tab: the racers' Little Legends on a track from
+Iron to a Master finish line, a card per racer (rank, LP left, race stats, recent placements and coaches), and a chart
+of everyone's climb. Players are named by their `name` in config. `from` is when the race starts (a date means
+midnight); only ranked games from then on count, or from a racer's rank reset if a new set starts later. The first to
+reach Master wins. Remove `race` to take the tab away.
+
+```json
+"race": {
+  "name": "Race to Masters",
+  "from": "2026-12-02",
+  "racers": [
+    { "player": "Aliya", "coaches": ["Neil", "Andrew"] },
+    { "player": "Vu", "coaches": ["Michael", "Edward"] }
+  ]
+}
+```
+
 **Trait, item and champion icons.** Each poll downloads icons (and in-game names) for any trait, item or champion
 that doesn't have one yet from [Community Dragon](https://communitydragon.org) into `site/img/traits/`, `items/` and `units/`
 (about once per set), so the site serves them itself. Anything Community Dragon doesn't list yet (say, a new set on its

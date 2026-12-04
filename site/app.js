@@ -912,15 +912,296 @@ async function renderPlayer(slug, weekKey, myId) {
     matchList(mine, slug, 20));
 }
 
+// ---------------------------------------------------------------- race to Master (config.race)
+// The race's own page: the racers as their Little Legends on a track from Iron to the Master finish line, a card per
+// racer with their coaches and race stats, and everyone's climb on one chart. Only games from the race's start count
+// (or from a racer's rank reset, if a new set began after it).
+
+const RACE_GOAL = APEX; // Master, on the ladder score scale
+const SILKS = 5; // racer colors, --silk-0 to --silk-4 in style.css, given out in config order
+let raceAnimated = false; // the racers dash to their spots once per page load, not on every live refresh
+
+const raceFrom = (race, p) => Math.max(race.start, ...(p.resets ?? []));
+const countWord = (n) => ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][n] ?? String(n);
+let fmtDay;
+const dayText = (t) => (fmtDay ??= new Intl.DateTimeFormat('en-US', { timeZone: site.timezone, month: 'short', day: 'numeric' })).format(t);
+
+/** The player's Little Legend in their newest game in `matches` (newest first), or null. */
+function legendOf(slug, matches) {
+  for (const m of matches) {
+    const e = m.entries.find((x) => x.player === slug);
+    if (e?.tactician) return e.tactician;
+  }
+  return null;
+}
+/** A round Little Legend portrait, or the player's initial when there's no picture. */
+function legendAvatar(p, tactician) {
+  tacticianIconSet ??= new Set(site.tacticianIcons ?? []);
+  const file = tactician ? tactician.replace(/[^A-Za-z0-9_]/g, '_') : null;
+  return h('span', { class: 'legend', 'aria-hidden': 'true' },
+    file && tacticianIconSet.has(file) ? h('img', { src: `img/tacticians/${file}.png`, alt: '' }) : h('span', { class: 'initial' }, p.name[0]));
+}
+
+/** Each racer's standing: rank score (null: unranked), finish time at Master, and their ranked race games (newest first). */
+function raceRacers(race, matches) {
+  return race.racers.map((r, i) => {
+    const p = player(r.slug);
+    const from = raceFrom(race, p);
+    const mine = matches.filter((m) => m.time >= from && m.entries.some((e) => e.player === r.slug));
+    const ranked = mine.filter((m) => m.queue === RANKED).map((m) => ({ time: m.time, place: m.entries.find((e) => e.player === r.slug).placement }));
+    const score = scoreOf(p.current);
+    const reached = p.history.find(([t, v]) => t >= from && v != null && v >= RACE_GOAL)?.[0];
+    return {
+      i, p, from, ranked, score,
+      others: mine.length - ranked.length,
+      finish: reached ?? (score != null && score >= RACE_GOAL ? Date.now() : null),
+      legend: legendOf(r.slug, matches),
+      coaches: r.coaches.map(player).filter(Boolean).map((c) => ({ p: c, legend: legendOf(c.slug, matches) })),
+    };
+  });
+}
+
+/** Finished racers first (earliest first), then by rank, then everyone who hasn't played a ranked game. */
+const raceOrder = (a, b) => (a.finish == null) - (b.finish == null) || (a.finish ?? 0) - (b.finish ?? 0) || (b.score ?? -1) - (a.score ?? -1);
+
+/** The race's state in one line, for the top of the page. */
+function raceHeadline(standing) {
+  const done = standing.filter((r) => r.finish != null);
+  if (done.length && done.length === standing.length) return 'Everyone made it to Master!';
+  if (done.length) return `${done[0].p.name} made it to Master first!`;
+  const going = standing.filter((r) => r.score != null);
+  if (!going.length) return 'On your marks: no ranked games yet';
+  if (going.length === 1) return `${going[0].p.name} is off and running`;
+  const [a, b] = going, gap = a.score - b.score;
+  if (gap === 0) return `${a.p.name} and ${b.p.name} are dead even`;
+  if (gap <= 25) return `${a.p.name} and ${b.p.name} are neck and neck, ${gap} LP apart`;
+  return `${a.p.name} leads ${b.p.name} by ${gap.toLocaleString()} LP`;
+}
+
+/** A few words on how a racer is doing lately, for their speech bubble on the track. */
+function raceQuip(r) {
+  if (r.finish != null) return `Made it! ${dayText(r.finish)}`;
+  if (!r.ranked.length) return r.others ? 'Warming up in normals' : 'Stretching at the start line';
+  const run = (ok) => { let n = 0; while (n < r.ranked.length && ok(r.ranked[n].place)) n++; return n; };
+  const firsts = run((x) => x === 1), top4 = run((x) => x <= 4), bottom = run((x) => x > 4);
+  if (firsts >= 2) return `${countWord(firsts)} 1sts in a row!`;
+  if (top4 >= 3) return `${countWord(top4)} top 4s in a row`;
+  if (firsts === 1) return 'Fresh off a 1st!';
+  if (bottom >= 4) return 'Preparing the elo slingshot';
+  if (bottom >= 2) return 'Limit Testing';
+  return 'Climbing steadily';
+}
+
+const flagIcon = () => s('svg', { class: 'flag-icon', viewBox: '0 0 20 20', 'aria-hidden': 'true' },
+  s('path', { class: 'pole', d: 'M4 2v16' }),
+  s('path', { class: 'cloth', d: 'M4.75 3h12v8.5h-12z' }),
+  s('path', { class: 'check', d: 'M4.75 3h3v2.83h-3zM10.75 3h3v2.83h-3zM7.75 5.83h3v2.84h-3zM13.75 5.83h3v2.84h-3zM4.75 8.67h3v2.83h-3zM10.75 8.67h3v2.83h-3z' }));
+const crownIcon = () => s('svg', { class: 'crown', viewBox: '0 0 24 18', 'aria-hidden': 'true' },
+  s('path', { d: 'M2.5 15.5 1.5 4.5l5.5 4.5L12 1.5 17 9l5.5-4.5-1 11z' }));
+
+/** The track: one lane per racer, Iron to Master, each racer's Little Legend at their rank with a trail behind it. */
+function raceTrack(race, standing) {
+  const animate = !raceAnimated && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  raceAnimated = true;
+  const started = Date.now() >= race.start;
+  const day = started ? Math.floor((Date.parse(new Intl.DateTimeFormat('en-CA', { timeZone: site.timezone }).format(Date.now()))
+    - Date.parse(new Intl.DateTimeFormat('en-CA', { timeZone: site.timezone }).format(race.start))) / 86400e3) + 1 : null;
+  const leader = standing[0]?.score != null ? standing[0] : null;
+  const lanes = standing.map((r, k) => {
+    const at = r.finish != null ? 1 : r.score == null ? 0 : Math.min(1, r.score / RACE_GOAL);
+    const toGo = r.score == null ? RACE_GOAL : Math.max(0, RACE_GOAL - r.score);
+    const where = r.finish != null ? `made it to Master on ${dayText(r.finish)}` : r.score == null ? 'no ranked games yet' : `${rankText(r.p.current)}, ${toGo.toLocaleString()} LP from Master`;
+    const lane = h('li', { class: `lane${at > 0.55 ? ' flip' : ''}`, style: `--silk: var(--silk-${r.i % SILKS}); --at: ${animate ? 0 : at}; --delay: ${k * 150}ms` },
+      h('div', { class: 'lane-who' },
+        r.score == null ? h('span', { class: 'place p8', title: 'No ranked games yet' }, '–') : h('span', { class: `place p${k + 1}` }, ordinal(k + 1)),
+        h('div', { class: 'lane-name' },
+          h('a', { href: playerHref(r.p.slug) }, r.p.name),
+          h('span', { class: 'lane-rank' }, rankCrest(r.p.current), rankText(r.p.current)))),
+      h('div', { class: 'road' },
+        h('span', { class: 'visually-hidden' }, `${r.p.name}: ${where}.`),
+        h('span', { class: 'trail', 'aria-hidden': 'true' }),
+        h('span', { class: 'token', title: `${r.p.name}: ${where}` },
+          legendAvatar(r.p, r.legend),
+          r === leader ? crownIcon() : null,
+          h('span', { class: 'quip' }, raceQuip(r)))));
+    if (animate) requestAnimationFrame(() => requestAnimationFrame(() => lane.style.setProperty('--at', at)));
+    return lane;
+  });
+  const tiers = TIERS.slice(0, 7);
+  return h('section', { class: `race-track${animate ? ' animate' : ''}`, 'aria-labelledby': 'race-title' },
+    h('div', { class: 'race-top' },
+      h('h1', { class: 'race-title', id: 'race-title' }, flagIcon(), race.name),
+      h('p', { class: 'race-day' }, started ? [h('b', {}, `Day ${day}`), ' · first to Master wins'] : `Starts ${dayText(race.start)} · first to Master wins`)),
+    h('p', { class: 'race-headline' }, raceHeadline(standing)),
+    h('ol', { class: 'lanes' }, lanes),
+    h('div', { class: 'lane-axis', 'aria-hidden': 'true' },
+      h('div', { class: 'road' },
+        tiers.map((t, i) => h('span', { class: 'mark', style: `left: ${((i + 0.5) / 7) * 100}%` }, rankCrest({ tier: t }), h('span', {}, title(t)))),
+        h('span', { class: 'mark goal', style: 'left: 100%' }, rankCrest({ tier: 'MASTER' }), h('span', {}, 'Master')))));
+}
+
+/** One racer's card: rank, LP left, race stats, recent placements and coaches. */
+function racerCard(r) {
+  const g = r.ranked, n = g.length;
+  const avgPlace = n ? g.reduce((x, y) => x + y.place, 0) / n : null;
+  const stat = (label, value) => h('div', {}, h('dt', {}, label), h('dd', {}, value));
+  const toGo = r.finish != null ? `Made it to Master on ${dayText(r.finish)}`
+    : r.score == null ? 'No ranked games yet' : `${(RACE_GOAL - r.score).toLocaleString()} LP to Master`;
+  return h('section', { class: 'card racer-card', style: `--silk: var(--silk-${r.i % SILKS})` },
+    h('div', { class: 'racer-head' },
+      legendAvatar(r.p, r.legend),
+      h('div', {},
+        h('h2', {}, h('a', { href: playerHref(r.p.slug) }, r.p.name)),
+        h('span', { class: 'muted small' }, r.p.riotId))),
+    h('div', { class: 'racer-rank' }, rankCrest(r.p.current), rankText(r.p.current)),
+    h('p', { class: 'racer-togo' }, toGo),
+    h('dl', { class: 'racer-stats' },
+      stat('Ranked games', n),
+      stat('Avg place', avg(avgPlace)),
+      stat('Top 4', pct(n ? (g.filter((x) => x.place <= 4).length / n) * 100 : null)),
+      stat('1sts', g.filter((x) => x.place === 1).length)),
+    h('div', { class: 'racer-form' },
+      h('span', { class: 'racer-label' }, n ? 'Recent games, newest first' : 'Recent games'),
+      n ? h('div', { class: 'chips' }, g.slice(0, 10).map((x) => h('span', { class: `place p${x.place}`, title: `${ordinal(x.place)} · ${fmtDateTime.format(x.time)}` }, x.place)))
+        : h('span', { class: 'muted small' }, 'None yet')),
+    h('div', { class: 'racer-crew' },
+      h('span', { class: 'racer-label' }, 'Coaches'),
+      r.coaches.length
+        ? h('div', { class: 'crew' }, r.coaches.map((c) => h('a', { class: 'coach', href: playerHref(c.p.slug) }, legendAvatar(c.p, c.legend), c.p.name)))
+        : h('span', { class: 'muted small' }, 'None listed')));
+}
+
+/** Everyone's rank over time since the race began, on one clock, with Master as the finish line along the top. */
+function raceChart(race, racers) {
+  const now = Date.now();
+  const series = racers.map((r) => {
+    const pts = r.p.history.filter(([t, v]) => t >= r.from && v != null);
+    const first = r.ranked.at(-1)?.time ?? null; // their first ranked game of the race
+    if (first == null && !pts.length) return null;
+    // Where they started: their rank when the race began (same set), else Iron IV 0 LP at their first game.
+    const setStart = Math.max(-Infinity, ...(r.p.resets ?? []));
+    const before = r.p.history.findLast(([t, v]) => t >= setStart && t < r.from && v != null);
+    if (before) return { r, pts: [[r.from, before[1], before[2]], ...pts], guess: false };
+    // Tracking began after their first race games (they joined the site mid-race): the line up to the first rank
+    // seen is a straight guess, drawn dashed.
+    const guess = first != null && pts.length > 0 && r.p.trackedSince != null && r.p.trackedSince > first;
+    return { r, pts: [[Math.min(first ?? Infinity, pts[0]?.[0] ?? Infinity), 0, 'IRON'], ...pts], guess };
+  }).filter(Boolean);
+  if (!series.length) return { chart: h('div', { class: 'empty-chart' }, 'The lines start with everyone’s first ranked games of the race.'), notes: [] };
+  const notes = [];
+  const later = racers.filter((r) => !series.some((x) => x.r === r)).map((r) => r.p.name);
+  if (later.length) notes.push(`${listJoin(later)} will show up after a first ranked game.`);
+  const guessed = series.filter((x) => x.guess).map((x) => x.r.p.name);
+  if (guessed.length) notes.push(`Dashed: tracking began after ${listJoin(guessed)}’s first race games, so that stretch is a straight line.`);
+
+  const chart = chartBox((box, W) => {
+    const H = 300, m = { l: 74, r: 78, t: 18, b: 28 };
+    const t0 = race.start, t1 = Math.max(now, ...series.map((x) => x.pts.at(-1)[0]));
+    const hi = Math.max(RACE_GOAL, ...series.flatMap((x) => x.pts.map(([, v]) => v))) + 40;
+    const X = (t) => m.l + ((t - t0) / (t1 - t0 || 1)) * (W - m.l - m.r);
+    const Y = (v) => m.t + (1 - v / hi) * (H - m.t - m.b);
+    const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img',
+      'aria-label': `Rank over time since the race began: ${series.map((x) => `${x.r.p.name} at ${x.r.score == null ? 'unranked' : rankText(x.r.p.current)}`).join(', ')}.` },
+      s('defs', {}, s('pattern', { id: 'race-checker', width: 8, height: 8, patternUnits: 'userSpaceOnUse' },
+        s('rect', { class: 'checker-a', width: 8, height: 8 }), s('rect', { class: 'checker-b', width: 4, height: 4 }), s('rect', { class: 'checker-b', x: 4, y: 4, width: 4, height: 4 }))));
+    // a faint band per tier, labeled at its floor; Master is the finish line, checkered
+    TIERS.slice(0, 7).forEach((t, i) => {
+      svg.append(s('rect', { class: 'band', x: m.l, y: Y((i + 1) * 400), width: W - m.l - m.r, height: Y(i * 400) - Y((i + 1) * 400), style: `fill: ${tierColor(t)}` }));
+      if (i) svg.append(s('line', { class: 'tierline', x1: m.l, x2: W - m.r, y1: Y(i * 400), y2: Y(i * 400) }));
+      svg.append(s('text', { class: 'tick', x: m.l - 8, y: Y(i * 400 + 200) + 4, 'text-anchor': 'end' }, title(t)));
+    });
+    svg.append(
+      s('rect', { class: 'finish', x: m.l, y: Y(RACE_GOAL) - 8, width: W - m.l - m.r, height: 8, fill: 'url(#race-checker)' }),
+      s('text', { class: 'tick goal', x: m.l - 8, y: Y(RACE_GOAL), 'text-anchor': 'end' }, 'Master'));
+    // a dashed line at each midnight, labeled with the date when there's room
+    let lastX = -Infinity;
+    for (let d = t0; d < t1; d += 86400e3) {
+      const x = X(d);
+      if (d > t0) svg.append(s('line', { class: 'weekline', x1: x, x2: x, y1: Y(RACE_GOAL), y2: H - m.b }));
+      const mid = Math.min(X(Math.min(d + 43200e3, t1)), W - m.r - 20);
+      if (mid - lastX < 54) continue;
+      svg.append(s('text', { class: 'tick', x: mid, y: H - 8, 'text-anchor': 'middle' }, dayText(d + 3600e3)));
+      lastX = mid;
+    }
+    svg.append(s('line', { class: 'baseline', x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }));
+    // the lines: smooth through each rank seen, then flat to now (a rank holds until the next game)
+    const ends = [];
+    for (const x of series) {
+      // points at the same moment would make the curve divide by zero: keep the later one
+      const P = [];
+      for (const [t, v] of x.pts) {
+        if (P.length && X(t) - P.at(-1)[0] < 0.01) P[P.length - 1] = [P.at(-1)[0], Y(v)];
+        else P.push([X(t), Y(v)]);
+      }
+      if (P.length < 2) P.unshift([P[0][0], Y(0)]);
+      const color = `var(--silk-${x.r.i % SILKS})`;
+      const solid = x.guess ? P.slice(1) : P;
+      if (x.guess) svg.append(s('path', { class: 'series guess', d: `M${P[0][0]},${P[0][1]}L${P[1][0]},${P[1][1]}`, style: `stroke: ${color}` }));
+      const last = P.at(-1);
+      svg.append(s('path', { class: 'series smooth', d: `${smoothPath(solid)}L${X(t1)},${last[1]}`, style: `stroke: ${color}` }));
+      ends.push({ x, y: last[1], color });
+    }
+    // name labels at the right edge, nudged apart so close racers don't overlap
+    ends.sort((a, b) => a.y - b.y);
+    ends.forEach((e, k) => { e.ly = k ? Math.max(e.y, ends[k - 1].ly + 15) : e.y; });
+    for (const e of ends) {
+      svg.append(s('circle', { class: 'dot', cx: X(t1), cy: e.y, r: 4, style: `fill: ${e.color}` }),
+        s('text', { class: 'endlabel', x: X(t1) + 10, y: e.ly + 4, style: `fill: ${e.color}` }, e.x.r.p.name));
+    }
+    // hover: everyone's rank at that moment
+    const cross = s('line', { class: 'crosshair', y1: m.t, y2: H - m.b, visibility: 'hidden' });
+    const hit = s('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent' });
+    hit.addEventListener('pointermove', (ev) => {
+      const rect = svg.getBoundingClientRect();
+      const px = Math.max(m.l, Math.min(W - m.r, ((ev.clientX - rect.left) / rect.width) * W));
+      const t = t0 + ((px - m.l) / (W - m.l - m.r)) * (t1 - t0);
+      cross.setAttribute('x1', px); cross.setAttribute('x2', px); cross.setAttribute('visibility', 'visible');
+      showTip([['tl', fmtDateTime.format(t)], ...series.map((x) => {
+        const at = x.pts.findLast(([pt]) => pt <= t);
+        const text = !at ? 'Not started' : at === x.pts[0] && x.guess ? 'Not tracked yet' : pointText(at[1], at[2]);
+        return ['tv', `${x.r.p.name}: ${text}`, `var(--silk-${x.r.i % SILKS})`];
+      })], ev.clientX, ev.clientY);
+    });
+    hit.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); hideTip(); });
+    svg.append(cross, hit);
+    box.replaceChildren(svg);
+  });
+  return { chart, notes };
+}
+
+async function renderRace(myId) {
+  const race = site.race;
+  if (!race?.racers.length) {
+    app.replaceChildren(h('p', { class: 'notice' }, 'There’s no race set up. Add one to ', h('code', {}, 'config.json'), ' (see the README).'));
+    return;
+  }
+  app.replaceChildren(h('p', { class: 'muted' }, 'Loading…'));
+  const weeks = await Promise.all(site.weeks.filter((w) => w.end > race.start).map((w) => loadWeek(w.key)));
+  if (myId !== renderId) return;
+  const matches = weeks.flatMap((w) => w.matches).sort((a, b) => b.time - a.time);
+  const racers = raceRacers(race, matches);
+  const standing = [...racers].sort(raceOrder);
+  const { chart, notes } = raceChart(race, racers);
+  app.replaceChildren(
+    raceTrack(race, standing),
+    h('div', { class: 'racer-cards' }, standing.map(racerCard)),
+    h('section', { class: 'card' },
+      h('h2', {}, 'The climb so far'),
+      h('p', { class: 'sub' }, 'Rank over time since the race began. Hover to compare.'),
+      chart,
+      notes.length ? h('p', { class: 'chart-note' }, notes.join(' ')) : null));
+}
+
 // ---------------------------------------------------------------- boot + routing
 
-/** Header tabs: Team, Recent games, then one per player. Links keep the week you're looking at. */
+/** Header tabs: Team, Recent games, the race (if any), then one per player. Links keep the week you're looking at. */
 function renderPages(route, slug, weekKey) {
   const nav = document.getElementById('pages');
   const players = [...site.players].sort((x, y) => x.name.localeCompare(y.name));
   nav.replaceChildren(
-    h('a', { href: teamHref(weekKey), 'aria-current': route !== 'player' && route !== 'recent' ? 'page' : null }, 'Team'),
+    h('a', { href: teamHref(weekKey), 'aria-current': !['player', 'recent', 'race'].includes(route) ? 'page' : null }, 'Team'),
     h('a', { href: '#/recent', 'aria-current': route === 'recent' ? 'page' : null }, 'Recent games'),
+    site.race?.racers.length ? h('a', { class: 'race-tab', href: '#/race', 'aria-current': route === 'race' ? 'page' : null }, flagIcon(), site.race.name) : null,
     h('span', { class: 'sep', 'aria-hidden': 'true' }),
     ...players.map((p) => h('a', { href: playerHref(p.slug, weekKey), 'aria-current': route === 'player' && slug === p.slug ? 'page' : null }, p.name)));
   nav.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -951,6 +1232,7 @@ async function render() {
   try {
     if (route === 'player') await renderPlayer(a, weekKey, myId);
     else if (route === 'recent') await renderRecent(myId);
+    else if (route === 'race') await renderRace(myId);
     else renderOverview(weekKey);
   } finally {
     if (myId === renderId) app.classList.remove('loading');

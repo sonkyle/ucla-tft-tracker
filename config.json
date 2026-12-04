@@ -13,6 +13,15 @@
     { "name": "Winter Quarter", "from": "2027-01-04", "weekStartsOn": 1, "weekStartsAt": "00:00" }
   ],
   "updateUrl": "https://tft-update.sonkyle0420.workers.dev",
+  "race": {
+    "name": "Race to Masters",
+    "from": "2026-12-02",
+    "racers": [
+      { "player": "Aliya", "coaches": ["Neil", "Andrew"] },
+      { "player": "Vu", "coaches": ["Michael", "Edward"] },
+      { "player": "Cynthia", "coaches": ["Alvin", "Will", "Jae Vin"] }
+    ]
+  },
   "players": [
     { "riotId": "UCLA Jhins3ng#NA2", "name": "Andrew" },
     { "riotId": "UCLA mcalmic#evil", "name": "Michael" },

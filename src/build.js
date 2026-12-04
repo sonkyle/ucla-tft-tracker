@@ -171,6 +171,15 @@ const site = {
     };
   }),
 };
+// The race to Master (config.race), for its own page. Players not resolved yet (no PUUID) are left out until they are.
+if (cfg.race) {
+  const listed = new Set(site.players.map((p) => p.slug));
+  site.race = {
+    name: cfg.race.name,
+    start: cfg.race.start,
+    racers: cfg.race.racers.filter((r) => listed.has(r.slug)).map((r) => ({ slug: r.slug, coaches: r.coaches.filter((c) => listed.has(c)) })),
+  };
+}
 for (const { snaps, games } of perPlayer) {
   const latest = Math.max(snaps.at(-1)?.t ?? 0, games.at(-1)?.time ?? 0);
   site.latestActivity = Math.max(site.latestActivity ?? 0, latest) || null;

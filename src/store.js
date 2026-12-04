@@ -133,6 +133,25 @@ export function loadConfig(file = path.join(ROOT, 'config.json')) {
     while (slugs.has(p.slug)) p.slug += '-2';
     slugs.add(p.slug);
   }
+  // Optional event: a race to Master between a few players, each with coaches. Players are named by their "name"
+  // above (any case). The race starts at `from` (a date means midnight) and gets its own page on the site.
+  if (cfg.race != null) {
+    const r = cfg.race;
+    if (!Array.isArray(r.racers) || !r.racers.length) throw new Error('race needs "racers", like [{ "player": "Aliya", "coaches": ["Neil"] }]');
+    const slugOf = (name, what) => {
+      const p = cfg.players.find((x) => x.name.toLowerCase() === String(name).trim().toLowerCase());
+      if (!p) throw new Error(`${what}: "${name}" isn't a player's name in config.json (names: ${cfg.players.map((x) => x.name).join(', ')})`);
+      return p.slug;
+    };
+    cfg.race = {
+      name: r.name || 'Race to Masters',
+      start: instant(r.from, 'race from'),
+      racers: r.racers.map((x, i) => ({
+        slug: slugOf(x.player, `race.racers[${i}].player`),
+        coaches: (x.coaches ?? []).map((c, j) => slugOf(c, `race.racers[${i}].coaches[${j}]`)),
+      })),
+    };
+  }
   return cfg;
 }
 

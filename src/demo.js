@@ -141,6 +141,15 @@ store.save();
 writeJson(path.join(DEMO, 'config.json'), {
   teamName: 'UCLA TFT (demo data)', platform: 'na1', timezone: 'America/Los_Angeles', weekStartsOn: 1,
   players: players.map((p) => ({ riotId: `${p.name}#UCLA`, name: p.name })),
+  race: {
+    name: 'Race to Masters',
+    from: new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(trackStart), // YYYY-MM-DD
+    racers: [
+      { player: NAMES[0], coaches: [NAMES[3], NAMES[4]] },
+      { player: NAMES[1], coaches: [NAMES[5], NAMES[6]] },
+      { player: NAMES[2], coaches: [NAMES[7], NAMES[8], NAMES[9]] },
+    ],
+  },
 }, 3);
 execFileSync(process.execPath, [
   path.join(ROOT, 'src', 'build.js'),

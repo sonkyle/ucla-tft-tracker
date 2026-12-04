@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeMatch } from '../src/store.js';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { loadConfig, normalizeMatch } from '../src/store.js';
 import zlib from 'node:zlib';
 import { idsInMatches, readPng, shrinkPng } from '../src/icons.js';
 
@@ -148,4 +151,32 @@ test('games saved before opponents were kept still work', () => {
   const old = normalizeMatch(raw, new Set(['team']));
   delete old.others;
   assert.ok(idsInMatches([old]).units.has('Unit_Team'));
+});
+
+// ---- config: the race to Master
+const raceConfig = (race) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tft-config-'));
+  const file = path.join(dir, 'config.json');
+  fs.writeFileSync(file, JSON.stringify({
+    timezone: 'America/Los_Angeles',
+    players: [{ riotId: 'A#1', name: 'Aliya' }, { riotId: 'B#1', name: 'Jae Vin' }, { riotId: 'C#1', name: 'Neil' }],
+    race,
+  }));
+  return file;
+};
+
+test('a race names its racers and coaches by player name, in any case, and starts at local midnight', () => {
+  const cfg = loadConfig(raceConfig({ from: '2026-12-02', racers: [{ player: 'aliya', coaches: ['Neil', 'JAE VIN'] }] }));
+  assert.deepEqual(cfg.race, {
+    name: 'Race to Masters',
+    start: Date.parse('2026-12-02T08:00:00Z'),
+    racers: [{ slug: 'aliya', coaches: ['neil', 'jae-vin'] }],
+  });
+});
+
+test('a race with a name that is not a player says which one', () => {
+  assert.throws(() => loadConfig(raceConfig({ from: '2026-12-02', racers: [{ player: 'Aliya', coaches: ['Andy'] }] })),
+    /race\.racers\[0\]\.coaches\[0\]: "Andy" isn't a player's name/);
+  assert.throws(() => loadConfig(raceConfig({ from: '2026-12-02', racers: [] })), /race needs "racers"/);
+  assert.throws(() => loadConfig(raceConfig({ racers: [{ player: 'Aliya' }] })), /race from/);
 });
