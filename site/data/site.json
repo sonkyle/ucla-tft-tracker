@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1796390121791,
+  "latestActivity": 1796397332480,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -1002,6 +1002,7 @@
     "e2809356_453d_4d59_a9b8_d6b719aa1b31",
     "e2cb006f_de80_48e1_b234_8b565f002a70",
     "e2e88924_c509_45cd_b9fb_22ea9ab7ee06",
+    "e37fbea4_2f86_40aa_82a6_83b3a91e3d24",
     "e561dda1_f3cc_4a77_b578_7ff29fbb9a30",
     "e5ae5ac5_1947_4058_8823_7837c4f50073",
     "e63221f9_06f5_423c_bfc2_b305f8853fa4",
@@ -2145,7 +2146,8 @@
     "3402fac3-f600-44a3-9df0-f450128169ab": "Kiko Mythical3",
     "e21eb479-f1ca-4619-b20e-88ffc28db5a1": "Chubby Choco Bun Bun",
     "6dcdc951-4e4b-4a24-876a-02c964f72b70": "Extra Spicy Nixie",
-    "2c75924d-744a-4f2c-bd07-0e4fbe715a4c": "Soul Fighter Sprite"
+    "2c75924d-744a-4f2c-bd07-0e4fbe715a4c": "Soul Fighter Sprite",
+    "e37fbea4-2f86-40aa-82a6-83b3a91e3d24": "Chubby Choco Bun Bun"
   },
   "unitCosts": {
     "DA_18_Akali_AD": 1,
@@ -2552,14 +2554,14 @@
       "slug": "rei",
       "name": "Rei",
       "riotId": "schuridae#tft",
-      "current": {"tier":"SILVER","rank":"IV","lp":88,"wins":3,"losses":2},
+      "current": {"tier":"SILVER","rank":"II","lp":24,"wins":4,"losses":2},
       "peak": {"tier":"EMERALD","rank":"IV","lp":77,"t":1795122921706},
       "trackedSince": 1795122921706,
-      "lpCoverage": {"games":5,"matched":0},
+      "lpCoverage": {"games":6,"matched":1},
       "firstWeek": "2026-11-19",
       "teamTotalsExcludedFrom": "2026-11-19",
-      "weeks": {"2026-12-02":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":5,"avg":4,"top4":60,"firsts":2,"eighths":1},"otherGames":0,"endRank":{"tier":"SILVER","rank":"IV","lp":88}},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}},"2026-11-19":{"lp":0,"partial":true,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}}},
-      "history": [[1795122921706,2077,"EMERALD"],[1796366723153,888,"SILVER"]],
+      "weeks": {"2026-12-02":{"lp":136,"partial":false,"fromGames":false,"ranked":{"games":6,"avg":3.5,"top4":66.7,"firsts":3,"eighths":1},"otherGames":0,"endRank":{"tier":"SILVER","rank":"II","lp":24}},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}},"2026-11-19":{"lp":0,"partial":true,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}}},
+      "history": [[1795122921706,2077,"EMERALD"],[1796366723153,888,"SILVER"],[1796397332480,1024,"SILVER"]],
       "resets": [1796210122662]
     },
     {
