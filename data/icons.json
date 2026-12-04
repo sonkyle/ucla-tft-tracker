@@ -1035,10 +1035,13 @@
     "9c41e7b2-864b-4ff9-9d52-4214ebed784f": "Tidepool Paddlemar",
     "0ba56eda-4793-48b1-ad78-49b17ecb327a": "Beatmaker Melisma",
     "2d1c9067-1df1-4e04-89c9-6c30a68fcacb": "Shadow Isles Hauntling",
-    "9805c064-d1b1-4043-bf64-a3c26880ac02": "Triumphant Tocker"
+    "9805c064-d1b1-4043-bf64-a3c26880ac02": "Triumphant Tocker",
+    "e561dda1-f3cc-4a77-b578-7ff29fbb9a30": "Fireborn Hauntling",
+    "6054d70b-e401-4bec-b350-f26865700c77": "Cheeper Featherknight",
+    "71a1fe2e-8185-4c9a-8bc1-5542f287d524": "Void Siege Minion"
   },
   "missing": {
-    "DA_GlitterBomb19_Emblem": 1796356836009
+    "DA_GlitterBomb19_Emblem": 1796364047109
   },
   "costs": {
     "DA_18_Akali_AD": 1,
