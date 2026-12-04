@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1796415319422,
+  "latestActivity": 1796417122467,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -2568,14 +2568,14 @@
       "slug": "vu",
       "name": "Vu",
       "riotId": "UCLA duv#rfrmd",
-      "current": {"tier":"SILVER","rank":"I","lp":47,"wins":9,"losses":1},
+      "current": {"tier":"SILVER","rank":"I","lp":37,"wins":9,"losses":2},
       "peak": {"tier":"SILVER","rank":"I","lp":47,"t":1796390121791},
       "trackedSince": 1796372123564,
       "lpCoverage": {"games":2,"matched":2},
       "firstWeek": "2026-12-02",
       "teamTotalsExcludedFrom": "2026-12-02",
-      "weeks": {"2026-12-02":{"lp":122,"partial":true,"fromGames":false,"ranked":{"games":10,"avg":1.9,"top4":90,"firsts":4,"eighths":0},"otherGames":4,"endRank":{"tier":"SILVER","rank":"I","lp":47}}},
-      "history": [[1796372123564,1025,"SILVER"],[1796379324301,1091,"SILVER"],[1796390121791,1147,"SILVER"]],
+      "weeks": {"2026-12-02":{"lp":112,"partial":true,"fromGames":false,"ranked":{"games":10,"avg":1.9,"top4":90,"firsts":4,"eighths":0},"otherGames":4,"endRank":{"tier":"SILVER","rank":"I","lp":37}}},
+      "history": [[1796372123564,1025,"SILVER"],[1796379324301,1091,"SILVER"],[1796390121791,1147,"SILVER"],[1796417122467,1137,"SILVER"]],
       "resets": []
     }
   ],
