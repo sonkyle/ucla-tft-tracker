@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1796427023182,
+  "latestActivity": 1796427920041,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -817,6 +817,7 @@
     "930b63ed_9a14_4722_aa5e_d4a84c28b0bf",
     "932ca011_77bc_41f7_9941_6719c5998bc2",
     "9398b970_d03e_4491_b564_01fc903cfe73",
+    "93fe3959_b385_4cf4_ade9_6b23a1c5113a",
     "941ca716_20e8_4d82_ae19_b055b85baa82",
     "941f37bb_7938_4f65_86c9_520c2d911542",
     "94676cb6_1166_494b_8827_9cb8a6f88a31",
@@ -871,6 +872,7 @@
     "a6f8fb43_3803_4293_8697_c0e8963b4001",
     "a7099e44_70c0_4f2e_b87e_12635c33decf",
     "a74b4f53_30b0_4186_8170_b0d6d221cc39",
+    "a8ecaa17_1b36_427f_8732_4ee689b0b9a8",
     "a9578385_8126_4a9c_b1f8_a367c4b3d798",
     "a9d00460_7cd2_4f6a_8669_21d6eb2838e9",
     "aa4e9432_f693_46cf_97f3_5ad087b1d47a",
@@ -2185,7 +2187,9 @@
     "ec1178d7-c055-4f64-9cb8-fff010f29f25": "Forgotten Nimblefoot",
     "cd485b63-f4db-44ef-b3b4-424ce10bc043": "Star Nemesis Scuttle",
     "e5090f8f-eb26-4ee4-b83d-425360e67a15": "Sugarcone Duckbill",
-    "29c391fd-63ea-47cc-a8d5-440f5ce5cbc6": "Sugarcone Squink"
+    "29c391fd-63ea-47cc-a8d5-440f5ce5cbc6": "Sugarcone Squink",
+    "93fe3959-b385-4cf4-ade9-6b23a1c5113a": "Dango Bee",
+    "a8ecaa17-1b36-427f-8732-4ee689b0b9a8": "Firecracker Ao Shin"
   },
   "unitCosts": {
     "DA_18_Akali_AD": 1,
@@ -2497,10 +2501,10 @@
       "current": {"tier":"SILVER","rank":"I","lp":0,"wins":11,"losses":7},
       "peak": {"tier":"PLATINUM","rank":"IV","lp":56,"t":1795739422221},
       "trackedSince": 1793873589498,
-      "lpCoverage": {"games":32,"matched":27},
+      "lpCoverage": {"games":33,"matched":28},
       "firstWeek": null,
       "teamTotalsExcludedFrom": "2026-11-19",
-      "weeks": {"2026-12-02":{"lp":493,"partial":false,"fromGames":false,"ranked":{"games":17,"avg":3.65,"top4":64.7,"firsts":3,"eighths":1},"otherGames":3,"endRank":{"tier":"SILVER","rank":"I","lp":0}},"2026-11-26":{"lp":-9,"partial":false,"fromGames":false,"ranked":{"games":2,"avg":5,"top4":50,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"PLATINUM","rank":"IV","lp":37}},"2026-11-19":{"lp":115,"partial":false,"fromGames":false,"ranked":{"games":6,"avg":3.5,"top4":66.7,"firsts":1,"eighths":0},"otherGames":2,"endRank":{"tier":"PLATINUM","rank":"IV","lp":46}},"2026-11-12":{"lp":80,"partial":false,"fromGames":false,"ranked":{"games":5,"avg":4.2,"top4":60,"firsts":1,"eighths":0},"otherGames":2,"endRank":{"tier":"GOLD","rank":"I","lp":31}},"2026-11-04":{"lp":25,"partial":false,"fromGames":true,"ranked":{"games":2,"avg":4.5,"top4":50,"firsts":1,"eighths":1},"otherGames":0,"endRank":{"tier":"GOLD","rank":"II","lp":51}},"2026-10-28":{"lp":-74,"partial":false,"fromGames":true,"ranked":{"games":9,"avg":5.44,"top4":33.3,"firsts":0,"eighths":1},"otherGames":3,"endRank":{"tier":"GOLD","rank":"II","lp":26}},"2026-10-21":{"lp":263,"partial":false,"fromGames":true,"ranked":{"games":10,"avg":3.5,"top4":60,"firsts":3,"eighths":2},"otherGames":1,"endRank":{"tier":"GOLD","rank":"I","lp":0}}},
+      "weeks": {"2026-12-02":{"lp":493,"partial":false,"fromGames":false,"ranked":{"games":18,"avg":3.83,"top4":61.1,"firsts":3,"eighths":1},"otherGames":3,"endRank":{"tier":"SILVER","rank":"I","lp":0}},"2026-11-26":{"lp":-9,"partial":false,"fromGames":false,"ranked":{"games":2,"avg":5,"top4":50,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"PLATINUM","rank":"IV","lp":37}},"2026-11-19":{"lp":115,"partial":false,"fromGames":false,"ranked":{"games":6,"avg":3.5,"top4":66.7,"firsts":1,"eighths":0},"otherGames":2,"endRank":{"tier":"PLATINUM","rank":"IV","lp":46}},"2026-11-12":{"lp":80,"partial":false,"fromGames":false,"ranked":{"games":5,"avg":4.2,"top4":60,"firsts":1,"eighths":0},"otherGames":2,"endRank":{"tier":"GOLD","rank":"I","lp":31}},"2026-11-04":{"lp":25,"partial":false,"fromGames":true,"ranked":{"games":2,"avg":4.5,"top4":50,"firsts":1,"eighths":1},"otherGames":0,"endRank":{"tier":"GOLD","rank":"II","lp":51}},"2026-10-28":{"lp":-74,"partial":false,"fromGames":true,"ranked":{"games":9,"avg":5.44,"top4":33.3,"firsts":0,"eighths":1},"otherGames":3,"endRank":{"tier":"GOLD","rank":"II","lp":26}},"2026-10-21":{"lp":263,"partial":false,"fromGames":true,"ranked":{"games":10,"avg":3.5,"top4":60,"firsts":3,"eighths":2},"otherGames":1,"endRank":{"tier":"GOLD","rank":"I","lp":0}}},
       "history": [[1792794771964,1237,"GOLD"],[1792794771764,1303,"GOLD"],[1792801648229,1370,"GOLD"],[1792884610913,1328,"GOLD"],[1792905984678,1376,"GOLD"],[1793064831695,1445,"GOLD"],[1793139488168,1435,"GOLD"],[1793141206173,1400,"GOLD"],[1793143462384,1454,"GOLD"],[1793166629081,1505,"GOLD"],[1793168627823,1500,"GOLD"],[1793310704684,1475,"GOLD"],[1793395350157,1446,"GOLD"],[1793397443210,1456,"GOLD"],[1793424391688,1428,"GOLD"],[1793580970156,1418,"GOLD"],[1793745418076,1432,"GOLD"],[1793747340011,1400,"GOLD"],[1793749099930,1375,"GOLD"],[1793760321912,1426,"GOLD"],[1794287168439,1492,"GOLD"],[1794350426712,1451,"GOLD"],[1794867443236,1520,"GOLD"],[1794882048513,1552,"GOLD"],[1794899887502,1520,"GOLD"],[1795051848558,1500,"GOLD"],[1795054248288,1531,"GOLD"],[1795422721716,1544,"GOLD"],[1795424874248,1534,"GOLD"],[1795426878651,1524,"GOLD"],[1795429680894,1567,"GOLD"],[1795432391448,1636,"PLATINUM"],[1795469874420,1646,"PLATINUM"],[1795738898135,1656,"PLATINUM"],[1795763464893,1637,"PLATINUM"],[1796337022704,607,"BRONZE"],[1796338841570,709,"BRONZE"],[1796341521969,700,"BRONZE"],[1796344233876,675,"BRONZE"],[1796354121279,665,"BRONZE"],[1796355921531,689,"BRONZE"],[1796358623338,764,"BRONZE"],[1796360425475,916,"SILVER"],[1796365823710,1026,"SILVER"],[1796418920078,1003,"SILVER"],[1796420720057,1000,"SILVER"],[1796423424955,1069,"SILVER"],[1796426121328,1104,"SILVER"],[1796427023182,1100,"SILVER"]],
       "resets": [1796210122662]
     },
@@ -2606,14 +2610,14 @@
       "slug": "vu",
       "name": "Vu",
       "riotId": "UCLA duv#rfrmd",
-      "current": {"tier":"SILVER","rank":"I","lp":51,"wins":10,"losses":4},
-      "peak": {"tier":"SILVER","rank":"I","lp":71,"t":1796419825386},
+      "current": {"tier":"GOLD","rank":"IV","lp":24,"wins":11,"losses":4},
+      "peak": {"tier":"GOLD","rank":"IV","lp":24,"t":1796427920041},
       "trackedSince": 1796372123564,
-      "lpCoverage": {"games":6,"matched":6},
+      "lpCoverage": {"games":7,"matched":7},
       "firstWeek": "2026-12-02",
       "teamTotalsExcludedFrom": "2026-12-02",
-      "weeks": {"2026-12-02":{"lp":126,"partial":true,"fromGames":false,"ranked":{"games":14,"avg":2.64,"top4":71.4,"firsts":4,"eighths":0},"otherGames":4,"endRank":{"tier":"SILVER","rank":"I","lp":51}}},
-      "history": [[1796372123564,1025,"SILVER"],[1796379324301,1091,"SILVER"],[1796390121791,1147,"SILVER"],[1796417122467,1137,"SILVER"],[1796419825386,1171,"SILVER"],[1796423424955,1161,"SILVER"],[1796425225402,1151,"SILVER"]],
+      "weeks": {"2026-12-02":{"lp":199,"partial":true,"fromGames":false,"ranked":{"games":15,"avg":2.53,"top4":73.3,"firsts":5,"eighths":0},"otherGames":4,"endRank":{"tier":"GOLD","rank":"IV","lp":24}}},
+      "history": [[1796372123564,1025,"SILVER"],[1796379324301,1091,"SILVER"],[1796390121791,1147,"SILVER"],[1796417122467,1137,"SILVER"],[1796419825386,1171,"SILVER"],[1796423424955,1161,"SILVER"],[1796425225402,1151,"SILVER"],[1796427920041,1224,"GOLD"]],
       "resets": []
     }
   ],
