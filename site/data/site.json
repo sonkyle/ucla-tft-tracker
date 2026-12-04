@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1796346923012,
+  "latestActivity": 1796348724961,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -680,6 +680,7 @@
     "6499cafd_ece3_4412_92c6_59c9705654d1",
     "671c2050_a557_4bb7_a33e_0904ecd36409",
     "67b2e7fb_8402_4fcf_8410_d5cbc431a11a",
+    "67cba3eb_f530_4940_a6c3_535e8ac9da80",
     "67d000a4_7624_4b0f_991d_eae9c90f92cc",
     "67d16bdf_f2e6_4a24_95c3_1876ef728ece",
     "680e0c8f_1fe1_462f_9e1c_d1fa913a8a07",
@@ -2041,7 +2042,8 @@
     "fe2d6bb3-7760-492b-b8bd-e66c29f3f563": "Senna Unbound",
     "df39e72b-c7b2-44d6-b33a-04a8d8c20414": "Hexgold Umbra",
     "87c783d7-3449-42dd-8050-4d7c58ad6457": "Victorious Craggle",
-    "72c0ff05-4fcc-4453-a575-7d2f39e2c2cd": "Nightbringer Shork"
+    "72c0ff05-4fcc-4453-a575-7d2f39e2c2cd": "Nightbringer Shork",
+    "67cba3eb-f530-4940-a6c3-535e8ac9da80": "Goodest Duckbill"
   },
   "unitCosts": {
     "DA_18_Akali_AD": 1,
@@ -2406,14 +2408,14 @@
       "slug": "hyo",
       "name": "Hyo",
       "riotId": "UCLA hyomaker#hyo",
-      "current": {"tier":"GOLD","rank":"IV","lp":90,"wins":8,"losses":6},
+      "current": {"tier":"GOLD","rank":"IV","lp":74,"wins":8,"losses":7},
       "peak": {"tier":"DIAMOND","rank":"III","lp":56,"t":1795584623314},
       "trackedSince": 1793873654047,
-      "lpCoverage": {"games":36,"matched":31},
+      "lpCoverage": {"games":37,"matched":32},
       "firstWeek": null,
       "teamTotalsExcludedFrom": null,
-      "weeks": {"2026-12-02":{"lp":111,"partial":false,"fromGames":false,"ranked":{"games":14,"avg":4.14,"top4":57.1,"firsts":2,"eighths":1},"otherGames":0,"endRank":{"tier":"GOLD","rank":"IV","lp":90}},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"DIAMOND","rank":"III","lp":56}},"2026-11-19":{"lp":32,"partial":false,"fromGames":false,"ranked":{"games":1,"avg":2,"top4":100,"firsts":0,"eighths":0},"otherGames":7,"endRank":{"tier":"DIAMOND","rank":"III","lp":56}},"2026-11-12":{"lp":194,"partial":false,"fromGames":false,"ranked":{"games":17,"avg":4.41,"top4":64.7,"firsts":4,"eighths":6},"otherGames":2,"endRank":{"tier":"DIAMOND","rank":"III","lp":24}},"2026-11-04":{"lp":78,"partial":false,"fromGames":true,"ranked":{"games":4,"avg":3.25,"top4":75,"firsts":0,"eighths":0},"otherGames":2,"endRank":{"tier":"EMERALD","rank":"I","lp":30}},"2026-10-28":{"lp":68,"partial":false,"fromGames":true,"ranked":{"games":12,"avg":4.33,"top4":50,"firsts":2,"eighths":1},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"II","lp":52}},"2026-10-21":{"lp":156,"partial":false,"fromGames":true,"ranked":{"games":7,"avg":3.29,"top4":71.4,"firsts":2,"eighths":0},"otherGames":8,"endRank":{"tier":"EMERALD","rank":"III","lp":84}}},
-      "history": [[1792643851066,2028,"EMERALD"],[1792643845466,2069,"EMERALD"],[1792654912978,2096,"EMERALD"],[1792656984508,2062,"EMERALD"],[1792985654919,2072,"EMERALD"],[1793050663244,2135,"EMERALD"],[1793058799430,2194,"EMERALD"],[1793060922838,2184,"EMERALD"],[1793179098065,2240,"EMERALD"],[1793181200167,2220,"EMERALD"],[1793249810201,2200,"EMERALD"],[1793251982757,2238,"EMERALD"],[1793256310949,2262,"EMERALD"],[1793347031041,2226,"EMERALD"],[1793349211140,2282,"EMERALD"],[1793351372246,2272,"EMERALD"],[1793353533055,2248,"EMERALD"],[1793689182246,2269,"EMERALD"],[1793702003028,2234,"EMERALD"],[1793704401685,2252,"EMERALD"],[1793939029976,2273,"EMERALD"],[1793944175798,2312,"EMERALD"],[1794203815648,2302,"EMERALD"],[1794206689158,2330,"EMERALD"],[1794524973416,2300,"EMERALD"],[1794527020045,2310,"EMERALD"],[1794529137148,2320,"EMERALD"],[1794605092070,2300,"EMERALD"],[1794606863187,2275,"EMERALD"],[1794697554867,2310,"EMERALD"],[1794700967047,2359,"EMERALD"],[1794730471258,2406,"DIAMOND"],[1794733305088,2454,"DIAMOND"],[1794797102118,2409,"DIAMOND"],[1794798379311,2400,"DIAMOND"],[1794900660506,2410,"DIAMOND"],[1794902915714,2457,"DIAMOND"],[1794907091343,2477,"DIAMOND"],[1794909262339,2488,"DIAMOND"],[1794911786710,2524,"DIAMOND"],[1795583904939,2556,"DIAMOND"],[1796290224040,1179,"SILVER"],[1796292932617,1169,"SILVER"],[1796294721024,1183,"SILVER"],[1796297426461,1249,"GOLD"],[1796334322667,1224,"GOLD"],[1796336125737,1237,"GOLD"],[1796338841570,1227,"GOLD"],[1796340624907,1240,"GOLD"],[1796342430179,1230,"GOLD"],[1796346920717,1290,"GOLD"]],
+      "weeks": {"2026-12-02":{"lp":95,"partial":false,"fromGames":false,"ranked":{"games":15,"avg":4.27,"top4":53.3,"firsts":2,"eighths":1},"otherGames":0,"endRank":{"tier":"GOLD","rank":"IV","lp":74}},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"DIAMOND","rank":"III","lp":56}},"2026-11-19":{"lp":32,"partial":false,"fromGames":false,"ranked":{"games":1,"avg":2,"top4":100,"firsts":0,"eighths":0},"otherGames":7,"endRank":{"tier":"DIAMOND","rank":"III","lp":56}},"2026-11-12":{"lp":194,"partial":false,"fromGames":false,"ranked":{"games":17,"avg":4.41,"top4":64.7,"firsts":4,"eighths":6},"otherGames":2,"endRank":{"tier":"DIAMOND","rank":"III","lp":24}},"2026-11-04":{"lp":78,"partial":false,"fromGames":true,"ranked":{"games":4,"avg":3.25,"top4":75,"firsts":0,"eighths":0},"otherGames":2,"endRank":{"tier":"EMERALD","rank":"I","lp":30}},"2026-10-28":{"lp":68,"partial":false,"fromGames":true,"ranked":{"games":12,"avg":4.33,"top4":50,"firsts":2,"eighths":1},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"II","lp":52}},"2026-10-21":{"lp":156,"partial":false,"fromGames":true,"ranked":{"games":7,"avg":3.29,"top4":71.4,"firsts":2,"eighths":0},"otherGames":8,"endRank":{"tier":"EMERALD","rank":"III","lp":84}}},
+      "history": [[1792643851066,2028,"EMERALD"],[1792643845466,2069,"EMERALD"],[1792654912978,2096,"EMERALD"],[1792656984508,2062,"EMERALD"],[1792985654919,2072,"EMERALD"],[1793050663244,2135,"EMERALD"],[1793058799430,2194,"EMERALD"],[1793060922838,2184,"EMERALD"],[1793179098065,2240,"EMERALD"],[1793181200167,2220,"EMERALD"],[1793249810201,2200,"EMERALD"],[1793251982757,2238,"EMERALD"],[1793256310949,2262,"EMERALD"],[1793347031041,2226,"EMERALD"],[1793349211140,2282,"EMERALD"],[1793351372246,2272,"EMERALD"],[1793353533055,2248,"EMERALD"],[1793689182246,2269,"EMERALD"],[1793702003028,2234,"EMERALD"],[1793704401685,2252,"EMERALD"],[1793939029976,2273,"EMERALD"],[1793944175798,2312,"EMERALD"],[1794203815648,2302,"EMERALD"],[1794206689158,2330,"EMERALD"],[1794524973416,2300,"EMERALD"],[1794527020045,2310,"EMERALD"],[1794529137148,2320,"EMERALD"],[1794605092070,2300,"EMERALD"],[1794606863187,2275,"EMERALD"],[1794697554867,2310,"EMERALD"],[1794700967047,2359,"EMERALD"],[1794730471258,2406,"DIAMOND"],[1794733305088,2454,"DIAMOND"],[1794797102118,2409,"DIAMOND"],[1794798379311,2400,"DIAMOND"],[1794900660506,2410,"DIAMOND"],[1794902915714,2457,"DIAMOND"],[1794907091343,2477,"DIAMOND"],[1794909262339,2488,"DIAMOND"],[1794911786710,2524,"DIAMOND"],[1795583904939,2556,"DIAMOND"],[1796290224040,1179,"SILVER"],[1796292932617,1169,"SILVER"],[1796294721024,1183,"SILVER"],[1796297426461,1249,"GOLD"],[1796334322667,1224,"GOLD"],[1796336125737,1237,"GOLD"],[1796338841570,1227,"GOLD"],[1796340624907,1240,"GOLD"],[1796342430179,1230,"GOLD"],[1796346920717,1290,"GOLD"],[1796348724961,1274,"GOLD"]],
       "resets": [1796210122662]
     },
     {
