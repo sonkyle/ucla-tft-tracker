@@ -2578,5 +2578,14 @@
       "history": [[1796372123564,1025,"SILVER"],[1796379324301,1091,"SILVER"],[1796390121791,1147,"SILVER"]],
       "resets": []
     }
-  ]
+  ],
+  "race": {
+    "name": "Race to Masters",
+    "start": 1796198400000,
+    "racers": [
+      {"slug":"aliya","coaches":["neil","andrew"]},
+      {"slug":"vu","coaches":["michael","edward"]},
+      {"slug":"cynthia","coaches":["alvin","will","jae-vin"]}
+    ]
+  }
 }
