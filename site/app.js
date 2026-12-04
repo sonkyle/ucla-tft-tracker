@@ -981,7 +981,7 @@ function raceHeadline(standing) {
 /** A few words on how a racer is doing lately, for their speech bubble on the track. */
 function raceQuip(r) {
   if (r.finish != null) return `Made it! ${dayText(r.finish)}`;
-  if (!r.ranked.length) return r.others ? 'Warming up in normals' : 'Stretching at the start line';
+  if (!r.ranked.length) return r.others ? 'Being overly employed' : 'Stretching at the start line';
   const run = (ok) => { let n = 0; while (n < r.ranked.length && ok(r.ranked[n].place)) n++; return n; };
   const firsts = run((x) => x === 1), top4 = run((x) => x <= 4), bottom = run((x) => x > 4);
   if (firsts >= 2) return `${countWord(firsts)} 1sts in a row!`;
