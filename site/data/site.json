@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1796389230090,
+  "latestActivity": 1796390121791,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -547,6 +547,7 @@
     "2bba1e3b_6b2a_44a2_829c_fd563c74aab1",
     "2bf76851_6efc_4e6f_bb82_73cb19d5ece8",
     "2c4f22ff_2f51_4d1f_b9e3_2b54551f9f89",
+    "2c75924d_744a_4f2c_bd07_0e4fbe715a4c",
     "2d1c9067_1df1_4e04_89c9_6c30a68fcacb",
     "2da36fa7_9b58_4992_a72f_c36dcc75ab58",
     "2e1b1417_7712_469e_9b60_a0097f6bb5fa",
@@ -2143,7 +2144,8 @@
     "53ef0330-83be-4529-a4d6-42f7db044a6c": "Bunana Bun Bun",
     "3402fac3-f600-44a3-9df0-f450128169ab": "Kiko Mythical3",
     "e21eb479-f1ca-4619-b20e-88ffc28db5a1": "Chubby Choco Bun Bun",
-    "6dcdc951-4e4b-4a24-876a-02c964f72b70": "Extra Spicy Nixie"
+    "6dcdc951-4e4b-4a24-876a-02c964f72b70": "Extra Spicy Nixie",
+    "2c75924d-744a-4f2c-bd07-0e4fbe715a4c": "Soul Fighter Sprite"
   },
   "unitCosts": {
     "DA_18_Akali_AD": 1,
@@ -2564,14 +2566,14 @@
       "slug": "vu",
       "name": "Vu",
       "riotId": "UCLA duv#rfrmd",
-      "current": {"tier":"SILVER","rank":"II","lp":91,"wins":8,"losses":1},
-      "peak": {"tier":"SILVER","rank":"II","lp":91,"t":1796379324301},
+      "current": {"tier":"SILVER","rank":"I","lp":47,"wins":9,"losses":1},
+      "peak": {"tier":"SILVER","rank":"I","lp":47,"t":1796390121791},
       "trackedSince": 1796372123564,
-      "lpCoverage": {"games":1,"matched":1},
+      "lpCoverage": {"games":2,"matched":2},
       "firstWeek": "2026-12-02",
       "teamTotalsExcludedFrom": "2026-12-02",
-      "weeks": {"2026-12-02":{"lp":66,"partial":true,"fromGames":false,"ranked":{"games":9,"avg":2,"top4":88.9,"firsts":3,"eighths":0},"otherGames":4,"endRank":{"tier":"SILVER","rank":"II","lp":91}}},
-      "history": [[1796372123564,1025,"SILVER"],[1796379324301,1091,"SILVER"]],
+      "weeks": {"2026-12-02":{"lp":122,"partial":true,"fromGames":false,"ranked":{"games":10,"avg":1.9,"top4":90,"firsts":4,"eighths":0},"otherGames":4,"endRank":{"tier":"SILVER","rank":"I","lp":47}}},
+      "history": [[1796372123564,1025,"SILVER"],[1796379324301,1091,"SILVER"],[1796390121791,1147,"SILVER"]],
       "resets": []
     }
   ]
