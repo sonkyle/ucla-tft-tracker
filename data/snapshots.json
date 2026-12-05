@@ -43,7 +43,8 @@
     {"t":1796430621771,"tier":"GOLD","rank":"I","lp":41,"wins":12,"losses":4},
     {"t":1796432428525,"tier":"GOLD","rank":"I","lp":98,"wins":13,"losses":4},
     {"t":1796434224007,"tier":"GOLD","rank":"I","lp":71,"wins":13,"losses":5},
-    {"t":1796436027263,"tier":"GOLD","rank":"I","lp":46,"wins":13,"losses":6}
+    {"t":1796436027263,"tier":"GOLD","rank":"I","lp":46,"wins":13,"losses":6},
+    {"t":1796510720328,"tier":"GOLD","rank":"I","lp":8,"wins":13,"losses":7}
   ],
   "yNMXTPsjjAgjq_9LeMXHfMsfMAybLwAZS-61lChqhM9cNaYpkjsGPTyOJs1UVMeGuyQXYXRNy3yCnw": [
     {"t":1793873589498,"tier":"GRANDMASTER","rank":"I","lp":688,"wins":152,"losses":100},
@@ -116,7 +117,8 @@
     {"t":1796461894411,"tier":"PLATINUM","rank":"II","lp":37,"wins":20,"losses":11},
     {"t":1796464832762,"tier":"PLATINUM","rank":"II","lp":47,"wins":21,"losses":11},
     {"t":1796466622554,"tier":"PLATINUM","rank":"II","lp":37,"wins":21,"losses":12},
-    {"t":1796508917995,"tier":"PLATINUM","rank":"II","lp":27,"wins":21,"losses":13}
+    {"t":1796508917995,"tier":"PLATINUM","rank":"II","lp":27,"wins":21,"losses":13},
+    {"t":1796510720328,"tier":"PLATINUM","rank":"II","lp":0,"wins":21,"losses":14}
   ],
   "HfAbyhL7SHm5clayOBrDsCtzZyrygkKpW1BJ5uCTzDpdf50yukGUutvj2UrMjvQ6mQcsEAsJnvn3OQ": [
     {"t":1793873589498,"tier":"MASTER","rank":"I","lp":55,"wins":147,"losses":127},
@@ -604,7 +606,8 @@
     {"t":1796355921531,"tier":"GOLD","rank":"IV","lp":64,"wins":6,"losses":5},
     {"t":1796357722750,"tier":"GOLD","rank":"IV","lp":48,"wins":6,"losses":6},
     {"t":1796360425475,"tier":"GOLD","rank":"III","lp":35,"wins":7,"losses":6},
-    {"t":1796508917995,"tier":"GOLD","rank":"III","lp":19,"wins":7,"losses":7}
+    {"t":1796508917995,"tier":"GOLD","rank":"III","lp":19,"wins":7,"losses":7},
+    {"t":1796510720328,"tier":"GOLD","rank":"III","lp":32,"wins":8,"losses":7}
   ],
   "ePs-Y8DndPU2416m6go87Wbzo_vT7Htj89w2E6J8FYV38d-ZjW4uaLEduDzX2a6s49QufqdhOGBtfw": [
     {"t":1793873589498,"tier":"DIAMOND","rank":"II","lp":44,"wins":66,"losses":42},
