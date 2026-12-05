@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1796492725034,
+  "latestActivity": 1796492979311,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -2685,10 +2685,10 @@
       "current": {"tier":"GOLD","rank":"IV","lp":46,"wins":12,"losses":6},
       "peak": {"tier":"GOLD","rank":"IV","lp":74,"t":1796490927394},
       "trackedSince": 1796372123564,
-      "lpCoverage": {"games":9,"matched":9},
+      "lpCoverage": {"games":10,"matched":10},
       "firstWeek": "2026-12-02",
       "teamTotalsExcludedFrom": "2026-12-02",
-      "weeks": {"2026-12-02":{"lp":221,"partial":true,"fromGames":false,"ranked":{"games":17,"avg":2.65,"top4":70.6,"firsts":6,"eighths":0},"otherGames":4,"endRank":{"tier":"GOLD","rank":"IV","lp":46}}},
+      "weeks": {"2026-12-02":{"lp":221,"partial":true,"fromGames":false,"ranked":{"games":18,"avg":2.89,"top4":66.7,"firsts":6,"eighths":0},"otherGames":4,"endRank":{"tier":"GOLD","rank":"IV","lp":46}}},
       "history": [[1796372123564,1025,"SILVER"],[1796379324301,1091,"SILVER"],[1796390121791,1147,"SILVER"],[1796417122467,1137,"SILVER"],[1796419825386,1171,"SILVER"],[1796423424955,1161,"SILVER"],[1796425225402,1151,"SILVER"],[1796427920041,1224,"GOLD"],[1796488223589,1206,"GOLD"],[1796490927394,1274,"GOLD"],[1796492725034,1246,"GOLD"]],
       "resets": []
     }
