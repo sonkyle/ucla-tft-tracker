@@ -1095,10 +1095,12 @@
     "49945a79-d28b-4047-a102-cfce7eefe718": "Arcade Gloop",
     "7ab8e00a-a3d2-45cb-98fc-ec38b05752a1": "Murder of Raptors",
     "5e263fc2-de04-4102-aa30-b09f617522f2": "Flametongue Poggles",
-    "9a9f246f-026e-4b8b-b849-7d0eefaac82a": "Koi Dowsie"
+    "9a9f246f-026e-4b8b-b849-7d0eefaac82a": "Koi Dowsie",
+    "dcd5062b-0bc0-46d5-a414-620dcb7f2e0d": "Choncc",
+    "35e42857-a179-4574-bc7f-e30188241a4d": "Orcus Starmaw"
   },
   "missing": {
-    "DA_GlitterBomb19_Emblem": 1796426130575
+    "DA_GlitterBomb19_Emblem": 1796433330667
   },
   "costs": {
     "DA_18_Akali_AD": 1,
