@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1796499024310,
+  "latestActivity": 1796499915073,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -916,6 +916,7 @@
     "acc611d2_a068_45ae_b523_ad9c745bbe03",
     "ad464e8e_30f6_4ae9_8dc4_e198f040970c",
     "adba32a5_fec6_463e_9219_3143c62d469c",
+    "af36c3f4_6377_47ca_abe9_943f92335cf3",
     "af3e15ea_84ca_4cac_aced_a5399264fecd",
     "af514c99_5ab1_47eb_bcce_b3f1b87ec33a",
     "b068977d_d3ec_4bd3_b9e7_34484f520f53",
@@ -1042,6 +1043,7 @@
     "df515967_ff92_4905_a863_3dbf785261d9",
     "df9aaacd_a073_4e79_ad0f_7668a8e80216",
     "dfeccb5b_0753_4058_a082_b76e7f43e41f",
+    "e05960be_0add_4aa6_842d_1be017e7dd81",
     "e0dabd7f_6f9c_4b89_a73d_587c3493cea6",
     "e0fca644_deac_4fa6_a661_dbeacee41cdf",
     "e11fc781_0df7_4087_acd1_57264abefe58",
@@ -2263,7 +2265,9 @@
     "e908b4f0-c432-4c0d-b6ac-984b2c13c7ea": "Tropical Silverwing",
     "023144c0-80e7-445e-846e-82b0883b9ada": "Extra Spicy Dowsie",
     "22896e58-71e8-44e4-b866-7c1298848014": "Star Guardian Whisker",
-    "14e40985-35bb-4a61-9376-4d5896906bb2": "Extra Spicy Pufflet"
+    "14e40985-35bb-4a61-9376-4d5896906bb2": "Extra Spicy Pufflet",
+    "af36c3f4-6377-47ca-abe9-943f92335cf3": "Victorious Hauntling",
+    "e05960be-0add-4aa6-842d-1be017e7dd81": "Corrupted Shisa"
   },
   "unitCosts": {
     "DA_18_Akali_AD": 1,
@@ -2684,14 +2688,14 @@
       "slug": "vu",
       "name": "Vu",
       "riotId": "UCLA duv#rfrmd",
-      "current": {"tier":"GOLD","rank":"IV","lp":87,"wins":14,"losses":6},
-      "peak": {"tier":"GOLD","rank":"IV","lp":87,"t":1796497223641},
+      "current": {"tier":"GOLD","rank":"III","lp":36,"wins":15,"losses":6},
+      "peak": {"tier":"GOLD","rank":"III","lp":36,"t":1796499915073},
       "trackedSince": 1796372123564,
-      "lpCoverage": {"games":12,"matched":12},
+      "lpCoverage": {"games":13,"matched":13},
       "firstWeek": "2026-12-02",
       "teamTotalsExcludedFrom": "2026-12-02",
-      "weeks": {"2026-12-02":{"lp":262,"partial":true,"fromGames":false,"ranked":{"games":20,"avg":2.95,"top4":70,"firsts":6,"eighths":0},"otherGames":4,"endRank":{"tier":"GOLD","rank":"IV","lp":87}}},
-      "history": [[1796372123564,1025,"SILVER"],[1796379324301,1091,"SILVER"],[1796390121791,1147,"SILVER"],[1796417122467,1137,"SILVER"],[1796419825386,1171,"SILVER"],[1796423424955,1161,"SILVER"],[1796425225402,1151,"SILVER"],[1796427920041,1224,"GOLD"],[1796488223589,1206,"GOLD"],[1796490927394,1274,"GOLD"],[1796492725034,1246,"GOLD"],[1796495428776,1277,"GOLD"],[1796497223641,1287,"GOLD"]],
+      "weeks": {"2026-12-02":{"lp":311,"partial":true,"fromGames":false,"ranked":{"games":21,"avg":2.9,"top4":71.4,"firsts":6,"eighths":0},"otherGames":4,"endRank":{"tier":"GOLD","rank":"III","lp":36}}},
+      "history": [[1796372123564,1025,"SILVER"],[1796379324301,1091,"SILVER"],[1796390121791,1147,"SILVER"],[1796417122467,1137,"SILVER"],[1796419825386,1171,"SILVER"],[1796423424955,1161,"SILVER"],[1796425225402,1151,"SILVER"],[1796427920041,1224,"GOLD"],[1796488223589,1206,"GOLD"],[1796490927394,1274,"GOLD"],[1796492725034,1246,"GOLD"],[1796495428776,1277,"GOLD"],[1796497223641,1287,"GOLD"],[1796499915073,1336,"GOLD"]],
       "resets": []
     }
   ],
