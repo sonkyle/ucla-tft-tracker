@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1796440523581,
+  "latestActivity": 1796449520699,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -518,6 +518,7 @@
     "1aa131be_707d_45b5_ab50_e97399349421",
     "1aa982cd_7fcc_4bab_be7b_9e38ddcd9c93",
     "1b860b17_e947_4151_9456_ae38097bb6fb",
+    "1c89b051_b87e_4e1a_8d21_2361788964b0",
     "1d454cd7_5445_4fec_a1aa_afe34fb1c2ce",
     "1d645360_b2e4_4ec3_a17d_733021ffe81a",
     "1dda44fa_5511_4e9f_9cda_eb7f1f5f1b38",
@@ -2221,7 +2222,8 @@
     "8ba9b10a-621d-42ad-8e9e-df259e8a4c30": "Starmaw",
     "0475ae61-61c8-4a5e-bbb4-e5f8ff5e23b6": "K/DA ALL OUT Featherknight",
     "f7433135-1070-4b0c-bd8a-eafa0cde84b3": "TFTAvatar EDM",
-    "d281335f-165a-41d2-9c44-24346728c7d4": "Wise Old Dango"
+    "d281335f-165a-41d2-9c44-24346728c7d4": "Wise Old Dango",
+    "1c89b051-b87e-4e1a-8d21-2361788964b0": "Liu Li Prancie"
   },
   "unitCosts": {
     "DA_18_Akali_AD": 1,
@@ -2628,14 +2630,14 @@
       "slug": "rei",
       "name": "Rei",
       "riotId": "schuridae#tft",
-      "current": {"tier":"SILVER","rank":"II","lp":14,"wins":4,"losses":3},
+      "current": {"tier":"SILVER","rank":"II","lp":99,"wins":5,"losses":3},
       "peak": {"tier":"EMERALD","rank":"IV","lp":77,"t":1795122921706},
       "trackedSince": 1795122921706,
-      "lpCoverage": {"games":7,"matched":2},
+      "lpCoverage": {"games":8,"matched":3},
       "firstWeek": "2026-11-19",
       "teamTotalsExcludedFrom": "2026-11-19",
-      "weeks": {"2026-12-02":{"lp":126,"partial":false,"fromGames":false,"ranked":{"games":7,"avg":3.71,"top4":57.1,"firsts":3,"eighths":1},"otherGames":0,"endRank":{"tier":"SILVER","rank":"II","lp":14}},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}},"2026-11-19":{"lp":0,"partial":true,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}}},
-      "history": [[1795122921706,2077,"EMERALD"],[1796366723153,888,"SILVER"],[1796397332480,1024,"SILVER"],[1796412626147,1014,"SILVER"]],
+      "weeks": {"2026-12-02":{"lp":211,"partial":false,"fromGames":false,"ranked":{"games":8,"avg":3.5,"top4":62.5,"firsts":3,"eighths":1},"otherGames":0,"endRank":{"tier":"SILVER","rank":"II","lp":99}},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}},"2026-11-19":{"lp":0,"partial":true,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}}},
+      "history": [[1795122921706,2077,"EMERALD"],[1796366723153,888,"SILVER"],[1796397332480,1024,"SILVER"],[1796412626147,1014,"SILVER"],[1796449520699,1099,"SILVER"]],
       "resets": [1796210122662]
     },
     {
