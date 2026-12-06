@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1796562028795,
+  "latestActivity": 1796563822987,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -775,6 +775,7 @@
     "6dcdc951_4e4b_4a24_876a_02c964f72b70",
     "6ec31615_18fc_4395_b09e_5d74a9517ef0",
     "6f3f9e25_6e91_436c_8621_5c74ee136635",
+    "6fb1cd6b_add3_4909_a58b_21f7455e4c3a",
     "7000c704_efb4_493c_8a27_5523efca8865",
     "70cb12c4_13c5_4451_a17a_b36250826bc3",
     "71370065_3d53_4eae_b991_6f09fe477f11",
@@ -2367,7 +2368,8 @@
     "ce5ffff5-b556-46dd-81d6-bbbcc9ede84b": "Petal Dancer Tocker",
     "1609526b-de67-41b8-9fa3-0156ad5f6425": "Bounty Hunter Fenroar",
     "00a9860c-3bd5-41db-9926-f78c796a700d": "Birthday Cakespirit",
-    "0efe5f90-04cf-4ce2-a417-c0c203315faa": "Splash Town Choncc"
+    "0efe5f90-04cf-4ce2-a417-c0c203315faa": "Splash Town Choncc",
+    "6fb1cd6b-add3-4909-a58b-21f7455e4c3a": "Elderwood Silkee"
   },
   "unitCosts": {
     "DA_18_Akali_AD": 1,
@@ -2732,14 +2734,14 @@
       "slug": "hyo",
       "name": "Hyo",
       "riotId": "UCLA hyomaker#hyo",
-      "current": {"tier":"GOLD","rank":"II","lp":0,"wins":17,"losses":15},
+      "current": {"tier":"GOLD","rank":"II","lp":48,"wins":18,"losses":15},
       "peak": {"tier":"DIAMOND","rank":"III","lp":56,"t":1795584623314},
       "trackedSince": 1793873654047,
-      "lpCoverage": {"games":54,"matched":49},
+      "lpCoverage": {"games":55,"matched":50},
       "firstWeek": null,
       "teamTotalsExcludedFrom": null,
-      "weeks": {"2026-12-02":{"lp":221,"partial":false,"fromGames":false,"ranked":{"games":32,"avg":4.56,"top4":53.1,"firsts":5,"eighths":6},"otherGames":0,"endRank":{"tier":"GOLD","rank":"II","lp":0}},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"DIAMOND","rank":"III","lp":56}},"2026-11-19":{"lp":32,"partial":false,"fromGames":false,"ranked":{"games":1,"avg":2,"top4":100,"firsts":0,"eighths":0},"otherGames":7,"endRank":{"tier":"DIAMOND","rank":"III","lp":56}},"2026-11-12":{"lp":194,"partial":false,"fromGames":false,"ranked":{"games":17,"avg":4.41,"top4":64.7,"firsts":4,"eighths":6},"otherGames":2,"endRank":{"tier":"DIAMOND","rank":"III","lp":24}},"2026-11-04":{"lp":78,"partial":false,"fromGames":true,"ranked":{"games":4,"avg":3.25,"top4":75,"firsts":0,"eighths":0},"otherGames":2,"endRank":{"tier":"EMERALD","rank":"I","lp":30}},"2026-10-28":{"lp":68,"partial":false,"fromGames":true,"ranked":{"games":12,"avg":4.33,"top4":50,"firsts":2,"eighths":1},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"II","lp":52}},"2026-10-21":{"lp":156,"partial":false,"fromGames":true,"ranked":{"games":7,"avg":3.29,"top4":71.4,"firsts":2,"eighths":0},"otherGames":8,"endRank":{"tier":"EMERALD","rank":"III","lp":84}}},
-      "history": [[1792643851066,2028,"EMERALD"],[1792643845466,2069,"EMERALD"],[1792654912978,2096,"EMERALD"],[1792656984508,2062,"EMERALD"],[1792985654919,2072,"EMERALD"],[1793050663244,2135,"EMERALD"],[1793058799430,2194,"EMERALD"],[1793060922838,2184,"EMERALD"],[1793179098065,2240,"EMERALD"],[1793181200167,2220,"EMERALD"],[1793249810201,2200,"EMERALD"],[1793251982757,2238,"EMERALD"],[1793256310949,2262,"EMERALD"],[1793347031041,2226,"EMERALD"],[1793349211140,2282,"EMERALD"],[1793351372246,2272,"EMERALD"],[1793353533055,2248,"EMERALD"],[1793689182246,2269,"EMERALD"],[1793702003028,2234,"EMERALD"],[1793704401685,2252,"EMERALD"],[1793939029976,2273,"EMERALD"],[1793944175798,2312,"EMERALD"],[1794203815648,2302,"EMERALD"],[1794206689158,2330,"EMERALD"],[1794524973416,2300,"EMERALD"],[1794527020045,2310,"EMERALD"],[1794529137148,2320,"EMERALD"],[1794605092070,2300,"EMERALD"],[1794606863187,2275,"EMERALD"],[1794697554867,2310,"EMERALD"],[1794700967047,2359,"EMERALD"],[1794730471258,2406,"DIAMOND"],[1794733305088,2454,"DIAMOND"],[1794797102118,2409,"DIAMOND"],[1794798379311,2400,"DIAMOND"],[1794900660506,2410,"DIAMOND"],[1794902915714,2457,"DIAMOND"],[1794907091343,2477,"DIAMOND"],[1794909262339,2488,"DIAMOND"],[1794911786710,2524,"DIAMOND"],[1795583904939,2556,"DIAMOND"],[1796290224040,1179,"SILVER"],[1796292932617,1169,"SILVER"],[1796294721024,1183,"SILVER"],[1796297426461,1249,"GOLD"],[1796334322667,1224,"GOLD"],[1796336125737,1237,"GOLD"],[1796338841570,1227,"GOLD"],[1796340624907,1240,"GOLD"],[1796342430179,1230,"GOLD"],[1796346920717,1290,"GOLD"],[1796348724961,1274,"GOLD"],[1796355024527,1285,"GOLD"],[1796356829356,1248,"GOLD"],[1796358623338,1285,"GOLD"],[1796360425475,1297,"GOLD"],[1796362235580,1270,"GOLD"],[1796364042483,1232,"GOLD"],[1796365823710,1200,"GOLD"],[1796522423188,1271,"GOLD"],[1796524226117,1301,"GOLD"],[1796526918401,1370,"GOLD"],[1796528720270,1352,"GOLD"],[1796530518703,1424,"GOLD"],[1796553024608,1400,"GOLD"],[1796555720332,1432,"GOLD"],[1796557526726,1458,"GOLD"],[1796559318927,1439,"GOLD"],[1796561119756,1400,"GOLD"]],
+      "weeks": {"2026-12-02":{"lp":269,"partial":false,"fromGames":false,"ranked":{"games":33,"avg":4.48,"top4":54.5,"firsts":5,"eighths":6},"otherGames":0,"endRank":{"tier":"GOLD","rank":"II","lp":48}},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"DIAMOND","rank":"III","lp":56}},"2026-11-19":{"lp":32,"partial":false,"fromGames":false,"ranked":{"games":1,"avg":2,"top4":100,"firsts":0,"eighths":0},"otherGames":7,"endRank":{"tier":"DIAMOND","rank":"III","lp":56}},"2026-11-12":{"lp":194,"partial":false,"fromGames":false,"ranked":{"games":17,"avg":4.41,"top4":64.7,"firsts":4,"eighths":6},"otherGames":2,"endRank":{"tier":"DIAMOND","rank":"III","lp":24}},"2026-11-04":{"lp":78,"partial":false,"fromGames":true,"ranked":{"games":4,"avg":3.25,"top4":75,"firsts":0,"eighths":0},"otherGames":2,"endRank":{"tier":"EMERALD","rank":"I","lp":30}},"2026-10-28":{"lp":68,"partial":false,"fromGames":true,"ranked":{"games":12,"avg":4.33,"top4":50,"firsts":2,"eighths":1},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"II","lp":52}},"2026-10-21":{"lp":156,"partial":false,"fromGames":true,"ranked":{"games":7,"avg":3.29,"top4":71.4,"firsts":2,"eighths":0},"otherGames":8,"endRank":{"tier":"EMERALD","rank":"III","lp":84}}},
+      "history": [[1792643851066,2028,"EMERALD"],[1792643845466,2069,"EMERALD"],[1792654912978,2096,"EMERALD"],[1792656984508,2062,"EMERALD"],[1792985654919,2072,"EMERALD"],[1793050663244,2135,"EMERALD"],[1793058799430,2194,"EMERALD"],[1793060922838,2184,"EMERALD"],[1793179098065,2240,"EMERALD"],[1793181200167,2220,"EMERALD"],[1793249810201,2200,"EMERALD"],[1793251982757,2238,"EMERALD"],[1793256310949,2262,"EMERALD"],[1793347031041,2226,"EMERALD"],[1793349211140,2282,"EMERALD"],[1793351372246,2272,"EMERALD"],[1793353533055,2248,"EMERALD"],[1793689182246,2269,"EMERALD"],[1793702003028,2234,"EMERALD"],[1793704401685,2252,"EMERALD"],[1793939029976,2273,"EMERALD"],[1793944175798,2312,"EMERALD"],[1794203815648,2302,"EMERALD"],[1794206689158,2330,"EMERALD"],[1794524973416,2300,"EMERALD"],[1794527020045,2310,"EMERALD"],[1794529137148,2320,"EMERALD"],[1794605092070,2300,"EMERALD"],[1794606863187,2275,"EMERALD"],[1794697554867,2310,"EMERALD"],[1794700967047,2359,"EMERALD"],[1794730471258,2406,"DIAMOND"],[1794733305088,2454,"DIAMOND"],[1794797102118,2409,"DIAMOND"],[1794798379311,2400,"DIAMOND"],[1794900660506,2410,"DIAMOND"],[1794902915714,2457,"DIAMOND"],[1794907091343,2477,"DIAMOND"],[1794909262339,2488,"DIAMOND"],[1794911786710,2524,"DIAMOND"],[1795583904939,2556,"DIAMOND"],[1796290224040,1179,"SILVER"],[1796292932617,1169,"SILVER"],[1796294721024,1183,"SILVER"],[1796297426461,1249,"GOLD"],[1796334322667,1224,"GOLD"],[1796336125737,1237,"GOLD"],[1796338841570,1227,"GOLD"],[1796340624907,1240,"GOLD"],[1796342430179,1230,"GOLD"],[1796346920717,1290,"GOLD"],[1796348724961,1274,"GOLD"],[1796355024527,1285,"GOLD"],[1796356829356,1248,"GOLD"],[1796358623338,1285,"GOLD"],[1796360425475,1297,"GOLD"],[1796362235580,1270,"GOLD"],[1796364042483,1232,"GOLD"],[1796365823710,1200,"GOLD"],[1796522423188,1271,"GOLD"],[1796524226117,1301,"GOLD"],[1796526918401,1370,"GOLD"],[1796528720270,1352,"GOLD"],[1796530518703,1424,"GOLD"],[1796553024608,1400,"GOLD"],[1796555720332,1432,"GOLD"],[1796557526726,1458,"GOLD"],[1796559318927,1439,"GOLD"],[1796561119756,1400,"GOLD"],[1796563822987,1448,"GOLD"]],
       "resets": [1796210122662]
     },
     {
@@ -2788,14 +2790,14 @@
       "slug": "vu",
       "name": "Vu",
       "riotId": "UCLA duv#rfrmd",
-      "current": {"tier":"GOLD","rank":"II","lp":0,"wins":16,"losses":7},
-      "peak": {"tier":"GOLD","rank":"II","lp":10,"t":1796517520088},
+      "current": {"tier":"GOLD","rank":"II","lp":73,"wins":17,"losses":7},
+      "peak": {"tier":"GOLD","rank":"II","lp":73,"t":1796563822987},
       "trackedSince": 1796372123564,
-      "lpCoverage": {"games":15,"matched":15},
+      "lpCoverage": {"games":16,"matched":16},
       "firstWeek": "2026-12-02",
       "teamTotalsExcludedFrom": "2026-12-02",
-      "weeks": {"2026-12-02":{"lp":375,"partial":true,"fromGames":false,"ranked":{"games":23,"avg":3,"top4":69.6,"firsts":7,"eighths":0},"otherGames":8,"endRank":{"tier":"GOLD","rank":"II","lp":0}}},
-      "history": [[1796372123564,1025,"SILVER"],[1796379324301,1091,"SILVER"],[1796390121791,1147,"SILVER"],[1796417122467,1137,"SILVER"],[1796419825386,1171,"SILVER"],[1796423424955,1161,"SILVER"],[1796425225402,1151,"SILVER"],[1796427920041,1224,"GOLD"],[1796488223589,1206,"GOLD"],[1796490927394,1274,"GOLD"],[1796492725034,1246,"GOLD"],[1796495428776,1277,"GOLD"],[1796497223641,1287,"GOLD"],[1796499915073,1336,"GOLD"],[1796517520088,1410,"GOLD"],[1796562028795,1400,"GOLD"]],
+      "weeks": {"2026-12-02":{"lp":448,"partial":true,"fromGames":false,"ranked":{"games":24,"avg":2.92,"top4":70.8,"firsts":8,"eighths":0},"otherGames":8,"endRank":{"tier":"GOLD","rank":"II","lp":73}}},
+      "history": [[1796372123564,1025,"SILVER"],[1796379324301,1091,"SILVER"],[1796390121791,1147,"SILVER"],[1796417122467,1137,"SILVER"],[1796419825386,1171,"SILVER"],[1796423424955,1161,"SILVER"],[1796425225402,1151,"SILVER"],[1796427920041,1224,"GOLD"],[1796488223589,1206,"GOLD"],[1796490927394,1274,"GOLD"],[1796492725034,1246,"GOLD"],[1796495428776,1277,"GOLD"],[1796497223641,1287,"GOLD"],[1796499915073,1336,"GOLD"],[1796517520088,1410,"GOLD"],[1796562028795,1400,"GOLD"],[1796563822987,1473,"GOLD"]],
       "resets": []
     }
   ],
