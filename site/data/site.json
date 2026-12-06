@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1796573729755,
+  "latestActivity": 1796573898081,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -1163,6 +1163,7 @@
     "f6caf72b_7539_4389_a9f4_e28132337f28",
     "f713fb65_c4fd_499d_a135_80022f80fab3",
     "f7433135_1070_4b0c_bd8a_eafa0cde84b3",
+    "f76d081b_ecd5_4556_8042_2a6494e0f6e7",
     "f789c950_3c86_4772_b1c0_6ade21fe1433",
     "f8a8c5c9_7355_4ca8_be02_296a5322c4a1",
     "f9279d93_ffb4_4dfb_8a33_99c7e50f4086",
@@ -2369,7 +2370,8 @@
     "1609526b-de67-41b8-9fa3-0156ad5f6425": "Bounty Hunter Fenroar",
     "00a9860c-3bd5-41db-9926-f78c796a700d": "Birthday Cakespirit",
     "0efe5f90-04cf-4ce2-a417-c0c203315faa": "Splash Town Choncc",
-    "6fb1cd6b-add3-4909-a58b-21f7455e4c3a": "Elderwood Silkee"
+    "6fb1cd6b-add3-4909-a58b-21f7455e4c3a": "Elderwood Silkee",
+    "f76d081b-ecd5-4556-8042-2a6494e0f6e7": "Hextech Gloop"
   },
   "unitCosts": {
     "DA_18_Akali_AD": 1,
@@ -2779,10 +2781,10 @@
       "current": {"tier":"GOLD","rank":"IV","lp":11,"wins":8,"losses":7},
       "peak": {"tier":"EMERALD","rank":"IV","lp":77,"t":1795122921706},
       "trackedSince": 1795122921706,
-      "lpCoverage": {"games":14,"matched":9},
+      "lpCoverage": {"games":15,"matched":10},
       "firstWeek": "2026-11-19",
       "teamTotalsExcludedFrom": "2026-11-19",
-      "weeks": {"2026-12-02":{"lp":323,"partial":false,"fromGames":false,"ranked":{"games":14,"avg":4,"top4":57.1,"firsts":3,"eighths":2},"otherGames":0,"endRank":{"tier":"GOLD","rank":"IV","lp":11}},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}},"2026-11-19":{"lp":0,"partial":true,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}}},
+      "weeks": {"2026-12-02":{"lp":323,"partial":false,"fromGames":false,"ranked":{"games":15,"avg":4.07,"top4":53.3,"firsts":3,"eighths":2},"otherGames":0,"endRank":{"tier":"GOLD","rank":"IV","lp":11}},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}},"2026-11-19":{"lp":0,"partial":true,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}}},
       "history": [[1795122921706,2077,"EMERALD"],[1796366723153,888,"SILVER"],[1796397332480,1024,"SILVER"],[1796412626147,1014,"SILVER"],[1796449520699,1099,"SILVER"],[1796451326248,1079,"SILVER"],[1796454919984,1156,"SILVER"],[1796488223589,1197,"SILVER"],[1796490927394,1183,"SILVER"],[1796499024310,1254,"GOLD"],[1796512518998,1221,"GOLD"],[1796573729755,1211,"GOLD"]],
       "resets": [1796210122662]
     },
@@ -2790,14 +2792,14 @@
       "slug": "vu",
       "name": "Vu",
       "riotId": "UCLA duv#rfrmd",
-      "current": {"tier":"GOLD","rank":"II","lp":73,"wins":17,"losses":7},
-      "peak": {"tier":"GOLD","rank":"II","lp":73,"t":1796563822987},
+      "current": {"tier":"GOLD","rank":"II","lp":99,"wins":18,"losses":7},
+      "peak": {"tier":"GOLD","rank":"II","lp":99,"t":1796573898081},
       "trackedSince": 1796372123564,
       "lpCoverage": {"games":16,"matched":16},
       "firstWeek": "2026-12-02",
       "teamTotalsExcludedFrom": "2026-12-02",
-      "weeks": {"2026-12-02":{"lp":448,"partial":true,"fromGames":false,"ranked":{"games":24,"avg":2.92,"top4":70.8,"firsts":8,"eighths":0},"otherGames":8,"endRank":{"tier":"GOLD","rank":"II","lp":73}}},
-      "history": [[1796372123564,1025,"SILVER"],[1796379324301,1091,"SILVER"],[1796390121791,1147,"SILVER"],[1796417122467,1137,"SILVER"],[1796419825386,1171,"SILVER"],[1796423424955,1161,"SILVER"],[1796425225402,1151,"SILVER"],[1796427920041,1224,"GOLD"],[1796488223589,1206,"GOLD"],[1796490927394,1274,"GOLD"],[1796492725034,1246,"GOLD"],[1796495428776,1277,"GOLD"],[1796497223641,1287,"GOLD"],[1796499915073,1336,"GOLD"],[1796517520088,1410,"GOLD"],[1796562028795,1400,"GOLD"],[1796563822987,1473,"GOLD"]],
+      "weeks": {"2026-12-02":{"lp":474,"partial":true,"fromGames":false,"ranked":{"games":24,"avg":2.92,"top4":70.8,"firsts":8,"eighths":0},"otherGames":8,"endRank":{"tier":"GOLD","rank":"II","lp":99}}},
+      "history": [[1796372123564,1025,"SILVER"],[1796379324301,1091,"SILVER"],[1796390121791,1147,"SILVER"],[1796417122467,1137,"SILVER"],[1796419825386,1171,"SILVER"],[1796423424955,1161,"SILVER"],[1796425225402,1151,"SILVER"],[1796427920041,1224,"GOLD"],[1796488223589,1206,"GOLD"],[1796490927394,1274,"GOLD"],[1796492725034,1246,"GOLD"],[1796495428776,1277,"GOLD"],[1796497223641,1287,"GOLD"],[1796499915073,1336,"GOLD"],[1796517520088,1410,"GOLD"],[1796562028795,1400,"GOLD"],[1796563822987,1473,"GOLD"],[1796573898081,1499,"GOLD"]],
       "resets": []
     }
   ],
