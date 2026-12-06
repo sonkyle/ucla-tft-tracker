@@ -126,7 +126,8 @@
     {"t":1796528720270,"tier":"PLATINUM","rank":"II","lp":94,"wins":23,"losses":16},
     {"t":1796530518703,"tier":"PLATINUM","rank":"II","lp":50,"wins":23,"losses":17},
     {"t":1796533228518,"tier":"PLATINUM","rank":"II","lp":79,"wins":24,"losses":17},
-    {"t":1796535021563,"tier":"PLATINUM","rank":"I","lp":8,"wins":25,"losses":17}
+    {"t":1796535021563,"tier":"PLATINUM","rank":"I","lp":8,"wins":25,"losses":17},
+    {"t":1796541319462,"tier":"PLATINUM","rank":"I","lp":0,"wins":25,"losses":18}
   ],
   "HfAbyhL7SHm5clayOBrDsCtzZyrygkKpW1BJ5uCTzDpdf50yukGUutvj2UrMjvQ6mQcsEAsJnvn3OQ": [
     {"t":1793873589498,"tier":"MASTER","rank":"I","lp":55,"wins":147,"losses":127},
@@ -504,7 +505,8 @@
     {"t":1796520434967,"tier":"SILVER","rank":"II","lp":75,"wins":12,"losses":11},
     {"t":1796522784791,"tier":"SILVER","rank":"I","lp":64,"wins":13,"losses":11},
     {"t":1796535021563,"tier":"GOLD","rank":"IV","lp":20,"wins":14,"losses":11},
-    {"t":1796539528085,"tier":"GOLD","rank":"IV","lp":0,"wins":14,"losses":12}
+    {"t":1796539528085,"tier":"GOLD","rank":"IV","lp":0,"wins":14,"losses":12},
+    {"t":1796541319462,"tier":"GOLD","rank":"IV","lp":55,"wins":15,"losses":12}
   ],
   "wT5nh9hzQIHuWKVcT6XzpHioPeJ5Y9v0Vdr7vJ5wN9YZ6U4duwIlRtvVUIhxDSChV3NG0mWoct4czg": [
     {"t":1793873589498,"tier":"DIAMOND","rank":"II","lp":44,"wins":56,"losses":27},
@@ -576,7 +578,8 @@
     {"t":1796532318006,"tier":"GOLD","rank":"I","lp":70,"wins":15,"losses":11},
     {"t":1796534123144,"tier":"GOLD","rank":"I","lp":42,"wins":15,"losses":12},
     {"t":1796535919334,"tier":"GOLD","rank":"I","lp":1,"wins":15,"losses":13},
-    {"t":1796537720871,"tier":"GOLD","rank":"I","lp":0,"wins":15,"losses":14}
+    {"t":1796537720871,"tier":"GOLD","rank":"I","lp":0,"wins":15,"losses":14},
+    {"t":1796541319462,"tier":"GOLD","rank":"I","lp":68,"wins":16,"losses":14}
   ],
   "ZA_UvOuPIl5E5nGeEitoMxHuWgBdLLF1YQTlNUqXy8BzaV33zQyHPmsQLqGzb_PcofmIKvlg7JfFiA": [
     {"t":1793873589498,"tier":"MASTER","rank":"I","lp":111,"wins":124,"losses":101},
