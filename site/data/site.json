@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1796573975407,
+  "latestActivity": 1796576425735,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -2792,14 +2792,14 @@
       "slug": "vu",
       "name": "Vu",
       "riotId": "UCLA duv#rfrmd",
-      "current": {"tier":"GOLD","rank":"II","lp":99,"wins":18,"losses":7},
-      "peak": {"tier":"GOLD","rank":"II","lp":99,"t":1796573898081},
+      "current": {"tier":"GOLD","rank":"I","lp":9,"wins":19,"losses":7},
+      "peak": {"tier":"GOLD","rank":"I","lp":9,"t":1796576425735},
       "trackedSince": 1796372123564,
-      "lpCoverage": {"games":17,"matched":17},
+      "lpCoverage": {"games":18,"matched":18},
       "firstWeek": "2026-12-02",
       "teamTotalsExcludedFrom": "2026-12-02",
-      "weeks": {"2026-12-02":{"lp":474,"partial":true,"fromGames":false,"ranked":{"games":25,"avg":2.92,"top4":72,"firsts":8,"eighths":0},"otherGames":8,"endRank":{"tier":"GOLD","rank":"II","lp":99}}},
-      "history": [[1796372123564,1025,"SILVER"],[1796379324301,1091,"SILVER"],[1796390121791,1147,"SILVER"],[1796417122467,1137,"SILVER"],[1796419825386,1171,"SILVER"],[1796423424955,1161,"SILVER"],[1796425225402,1151,"SILVER"],[1796427920041,1224,"GOLD"],[1796488223589,1206,"GOLD"],[1796490927394,1274,"GOLD"],[1796492725034,1246,"GOLD"],[1796495428776,1277,"GOLD"],[1796497223641,1287,"GOLD"],[1796499915073,1336,"GOLD"],[1796517520088,1410,"GOLD"],[1796562028795,1400,"GOLD"],[1796563822987,1473,"GOLD"],[1796573898081,1499,"GOLD"]],
+      "weeks": {"2026-12-02":{"lp":484,"partial":true,"fromGames":false,"ranked":{"games":26,"avg":2.96,"top4":73.1,"firsts":8,"eighths":0},"otherGames":8,"endRank":{"tier":"GOLD","rank":"I","lp":9}}},
+      "history": [[1796372123564,1025,"SILVER"],[1796379324301,1091,"SILVER"],[1796390121791,1147,"SILVER"],[1796417122467,1137,"SILVER"],[1796419825386,1171,"SILVER"],[1796423424955,1161,"SILVER"],[1796425225402,1151,"SILVER"],[1796427920041,1224,"GOLD"],[1796488223589,1206,"GOLD"],[1796490927394,1274,"GOLD"],[1796492725034,1246,"GOLD"],[1796495428776,1277,"GOLD"],[1796497223641,1287,"GOLD"],[1796499915073,1336,"GOLD"],[1796517520088,1410,"GOLD"],[1796562028795,1400,"GOLD"],[1796563822987,1473,"GOLD"],[1796573898081,1499,"GOLD"],[1796576425735,1509,"GOLD"]],
       "resets": []
     }
   ],
