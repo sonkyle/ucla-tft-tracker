@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1796670028184,
+  "latestActivity": 1796670272668,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -683,6 +683,7 @@
     "4de10c0b_a837_46a8_8091_8b88f5d1462e",
     "4e22d7b1_1632_4d34_818e_e254d8b8de9c",
     "4e4b310e_079a_487d_8ad5_7cbcac8e0d08",
+    "4fe1676a_f867_4c42_a29a_2638253ba536",
     "50360d72_1f59_4817_84b3_76c3cd8d4203",
     "507e80f2_42e2_4355_a4cd_167f280b740a",
     "50891d73_0465_4076_99c2_f5e372e4647c",
@@ -2433,7 +2434,8 @@
     "664d44c1-8640-4bc1-84d3-239cbafb221a": "Legionnaire Craggle",
     "9f756223-fe56-4ea1-9221-f5011bad94fe": "Victorious Silverwing",
     "bc1173d2-b21c-4403-9068-37d22c28350e": "Waffle Dowsie",
-    "4db6ad37-680a-4adb-9be1-8ee60d9e96c7": "Shurima Knife Hound"
+    "4db6ad37-680a-4adb-9be1-8ee60d9e96c7": "Shurima Knife Hound",
+    "4fe1676a-f867-4c42-a29a-2638253ba536": "Disco Umbra"
   },
   "unitCosts": {
     "DA_18_Akali_AD": 1,
@@ -2857,10 +2859,10 @@
       "current": {"tier":"GOLD","rank":"I","lp":37,"wins":28,"losses":14},
       "peak": {"tier":"GOLD","rank":"I","lp":86,"t":1796668227058},
       "trackedSince": 1796372123564,
-      "lpCoverage": {"games":33,"matched":33},
+      "lpCoverage": {"games":34,"matched":34},
       "firstWeek": "2026-12-02",
       "teamTotalsExcludedFrom": "2026-12-02",
-      "weeks": {"2026-12-02":{"lp":512,"partial":true,"fromGames":false,"ranked":{"games":41,"avg":3.54,"top4":68.3,"firsts":9,"eighths":1},"otherGames":8,"endRank":{"tier":"GOLD","rank":"I","lp":37}}},
+      "weeks": {"2026-12-02":{"lp":512,"partial":true,"fromGames":false,"ranked":{"games":42,"avg":3.64,"top4":66.7,"firsts":9,"eighths":2},"otherGames":8,"endRank":{"tier":"GOLD","rank":"I","lp":37}}},
       "history": [[1796372123564,1025,"SILVER"],[1796379324301,1091,"SILVER"],[1796390121791,1147,"SILVER"],[1796417122467,1137,"SILVER"],[1796419825386,1171,"SILVER"],[1796423424955,1161,"SILVER"],[1796425225402,1151,"SILVER"],[1796427920041,1224,"GOLD"],[1796488223589,1206,"GOLD"],[1796490927394,1274,"GOLD"],[1796492725034,1246,"GOLD"],[1796495428776,1277,"GOLD"],[1796497223641,1287,"GOLD"],[1796499915073,1336,"GOLD"],[1796517520088,1410,"GOLD"],[1796562028795,1400,"GOLD"],[1796563822987,1473,"GOLD"],[1796573898081,1499,"GOLD"],[1796576425735,1509,"GOLD"],[1796578236283,1500,"GOLD"],[1796580801856,1527,"GOLD"],[1796582717924,1537,"GOLD"],[1796584521261,1507,"GOLD"],[1796587227727,1517,"GOLD"],[1796589023727,1500,"GOLD"],[1796626796576,1530,"GOLD"],[1796628306485,1520,"GOLD"],[1796630213811,1500,"GOLD"],[1796633119857,1475,"GOLD"],[1796634920002,1485,"GOLD"],[1796636718941,1547,"GOLD"],[1796638809789,1557,"GOLD"],[1796641101571,1567,"GOLD"],[1796668227058,1586,"GOLD"],[1796670028184,1537,"GOLD"]],
       "resets": []
     }
