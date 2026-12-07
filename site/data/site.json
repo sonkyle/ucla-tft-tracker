@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1796617832418,
+  "latestActivity": 1796618089190,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -2670,7 +2670,7 @@
       "slug": "michael",
       "name": "Michael",
       "riotId": "UCLA mcalmic#evil",
-      "current": {"tier":"EMERALD","rank":"IV","lp":0,"wins":30,"losses":27},
+      "current": {"tier":"EMERALD","rank":"IV","lp":0,"wins":30,"losses":28},
       "peak": {"tier":"GRANDMASTER","rank":"I","lp":722,"t":1794105017934},
       "trackedSince": 1793873589498,
       "lpCoverage": {"games":89,"matched":84},
