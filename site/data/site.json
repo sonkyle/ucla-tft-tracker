@@ -2599,9 +2599,9 @@
     "DA_Akali_TrueDamage19": 5
   },
   "apexCutoffs": {
-    "grandmaster": 200,
+    "grandmaster": 351,
     "challenger": 500,
-    "t": null
+    "t": 1796664627550
   },
   "terms": [
     {
