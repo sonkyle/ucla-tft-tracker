@@ -152,7 +152,8 @@
     {"t":1796629521175,"tier":"EMERALD","rank":"IV","lp":84,"wins":32,"losses":30},
     {"t":1796631325237,"tier":"EMERALD","rank":"III","lp":35,"wins":33,"losses":30},
     {"t":1796634027434,"tier":"EMERALD","rank":"III","lp":92,"wins":34,"losses":30},
-    {"t":1796679920297,"tier":"EMERALD","rank":"II","lp":46,"wins":35,"losses":30}
+    {"t":1796679920297,"tier":"EMERALD","rank":"II","lp":46,"wins":35,"losses":30},
+    {"t":1796689827008,"tier":"EMERALD","rank":"II","lp":36,"wins":35,"losses":31}
   ],
   "HfAbyhL7SHm5clayOBrDsCtzZyrygkKpW1BJ5uCTzDpdf50yukGUutvj2UrMjvQ6mQcsEAsJnvn3OQ": [
     {"t":1793873589498,"tier":"MASTER","rank":"I","lp":55,"wins":147,"losses":127},
@@ -581,7 +582,8 @@
     {"t":1796638520197,"tier":"GOLD","rank":"IV","lp":31,"wins":17,"losses":21},
     {"t":1796641101571,"tier":"GOLD","rank":"IV","lp":21,"wins":17,"losses":22},
     {"t":1796684430430,"tier":"GOLD","rank":"IV","lp":31,"wins":18,"losses":22},
-    {"t":1796687118714,"tier":"GOLD","rank":"IV","lp":41,"wins":19,"losses":22}
+    {"t":1796687118714,"tier":"GOLD","rank":"IV","lp":41,"wins":19,"losses":22},
+    {"t":1796689827008,"tier":"GOLD","rank":"IV","lp":64,"wins":20,"losses":22}
   ],
   "wT5nh9hzQIHuWKVcT6XzpHioPeJ5Y9v0Vdr7vJ5wN9YZ6U4duwIlRtvVUIhxDSChV3NG0mWoct4czg": [
     {"t":1793873589498,"tier":"DIAMOND","rank":"II","lp":44,"wins":56,"losses":27},
@@ -760,7 +762,8 @@
     {"t":1796635830350,"tier":"PLATINUM","rank":"IV","lp":71,"wins":19,"losses":16},
     {"t":1796685319735,"tier":"PLATINUM","rank":"III","lp":1,"wins":20,"losses":16},
     {"t":1796687118714,"tier":"PLATINUM","rank":"III","lp":0,"wins":20,"losses":17},
-    {"t":1796688919943,"tier":"PLATINUM","rank":"IV","lp":75,"wins":20,"losses":18}
+    {"t":1796688919943,"tier":"PLATINUM","rank":"IV","lp":75,"wins":20,"losses":18},
+    {"t":1796689827008,"tier":"PLATINUM","rank":"IV","lp":33,"wins":20,"losses":19}
   ],
   "ePs-Y8DndPU2416m6go87Wbzo_vT7Htj89w2E6J8FYV38d-ZjW4uaLEduDzX2a6s49QufqdhOGBtfw": [
     {"t":1793873589498,"tier":"DIAMOND","rank":"II","lp":44,"wins":66,"losses":42},
