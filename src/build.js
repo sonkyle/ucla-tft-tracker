@@ -10,7 +10,7 @@ import path from 'node:path';
 import { ROOT, arg, loadConfig, DataStore, writeJson } from './store.js';
 import { listIcons } from './icons.js';
 import {
-  RANKED_QUEUE, attributeLp, elimTime, matchTime, ladderScore, weeklySummary, mergeLp, rankHistory, rankPoints, rankResets, parseRank,
+  RANKED_QUEUE, APEX_TIERS, attributeLp, elimTime, matchTime, ladderScore, weeklySummary, mergeLp, rankHistory, rankPoints, rankResets, parseRank,
 } from './stats.js';
 
 const cfg = loadConfig(arg('config', path.join(ROOT, 'config.json')));
@@ -114,17 +114,15 @@ function termOf(week) {
 // The "Check for new games" button's worker (worker/update-button.js); no button without it.
 if (cfg.updateUrl && !/^https:\/\/\S+$/.test(cfg.updateUrl)) throw new Error(`updateUrl "${cfg.updateUrl}" must be an https:// URL`);
 
-// LP needed for Grandmaster / Challenger. Riot's minimums (200 and 500 LP) are what a set starts with, before
-// anyone is in those tiers; after that the polled estimates take over (never below the minimums). Estimates from
-// before the latest rank reset are last set's and are ignored. t: when the estimates were made (null: minimums only).
-const CUTOFF_MINIMUMS = { grandmaster: 200, challenger: 500 };
+// LP needed for Grandmaster / Challenger, from the last ladder check (src/poll.js): the LP of the 750th / 250th
+// player, never below the minimum (200 / 500 LP). A check from before the latest rank reset is last set's and is
+// ignored, leaving the minimums. t: when the ladder was checked (null: minimums only, no check this set yet).
 function apexCutoffs() {
   const c = store.cutoffs.t > Math.max(0, ...perPlayer.flatMap((x) => x.resets)) ? store.cutoffs : {};
-  const estimated = c.grandmaster != null || c.challenger != null;
   return {
-    grandmaster: Math.max(CUTOFF_MINIMUMS.grandmaster, c.grandmaster ?? 0),
-    challenger: Math.max(CUTOFF_MINIMUMS.challenger, c.challenger ?? 0),
-    t: estimated ? c.t : null,
+    grandmaster: Math.max(APEX_TIERS.grandmaster.minLp, c.grandmaster ?? 0),
+    challenger: Math.max(APEX_TIERS.challenger.minLp, c.challenger ?? 0),
+    t: c.t ?? null,
   };
 }
 

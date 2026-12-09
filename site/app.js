@@ -269,6 +269,7 @@ function matchCard(m, focus, seen) {
     h('div', { class: 'match-head' },
       h('span', { class: 'queue', title: `Queue ID ${m.queue}` }, queueName(m.queue)),
       h('span', {}, fmtDateTime.format(m.time)),
+      agoBadge(m.time),
       h('span', {}, duration(m.length)),
       m.patch ? h('span', {}, `Patch ${m.patch}`) : null,
       m.lobby > 1 ? lobbyButton(m) : null),
@@ -605,27 +606,26 @@ function rankChart(p, at = Date.now()) {
 const isApexScore = (v) => v >= APEX;
 /**
  * [fromScore, toScore, tier] for every tier on the ladder score scale. Iron-Diamond are fixed
- * 400-point tiers; Grandmaster/Challenger start at today's estimated LP cutoffs (site.apexCutoffs).
+ * 400-point tiers; Grandmaster/Challenger start at today's LP cutoffs (site.apexCutoffs).
  */
 function tierBands() {
   const bands = TIERS.slice(0, 7).map((t, i) => [i * 400, i * 400 + 400, t]);
-  // Early in a set either cutoff can be unknown (null); bands are drawn only for the known ones.
   const gm = site.apexCutoffs?.grandmaster ?? null, ch = site.apexCutoffs?.challenger ?? null;
   const apex = [[APEX, 'MASTER'], gm != null && [APEX + gm, 'GRANDMASTER'], ch != null && [APEX + ch, 'CHALLENGER']].filter(Boolean);
   return [...bands, ...apex.map(([from, tier], i) => [from, apex[i + 1]?.[0] ?? Infinity, tier])];
 }
 /**
- * "[icon] Grandmaster 311 LP · [icon] Challenger 688 LP" for a card header, from today's estimated
+ * "[icon] Grandmaster 311 LP · [icon] Challenger 688 LP" for a card header, from today's
  * cutoffs. `prefix` (e.g. "Cutoffs:") goes in front when the card doesn't make the meaning obvious.
  */
 function apexCutoffNote(prefix) {
   const c = site.apexCutoffs;
   if (!c) return null;
-  // Early in a set one of them can still be unknown (null); only the known ones are shown.
   const parts = [['GRANDMASTER', c.grandmaster], ['CHALLENGER', c.challenger]].filter(([, lp]) => lp != null)
     .map(([tier, lp]) => h('span', { class: 'cutoff' }, rankCrest({ tier }), h('b', {}, title(tier)), ` ${lp} LP`));
-  const note = c.t ? `Ladder cutoffs, estimated ${agoText(c.t)}. They move daily.`
-    : 'The minimum LP for each tier, which is the cutoff at the start of a set. They’ll update as players reach Grandmaster and Challenger.';
+  const rule = 'Challenger is ranks 1–250 on the ladder and Grandmaster ranks 251–750, but Challenger also needs at least '
+    + '500 LP and Grandmaster 200. When the 250th or 750th player has less than that, the cutoff is the minimum.';
+  const note = c.t ? `Ladder cutoffs, checked ${agoText(c.t)}. They move daily. ${rule}` : rule;
   return h('span', { class: 'cutoffs', title: note },
     prefix ? h('span', {}, prefix) : null, parts.flatMap((x, i) => (i ? [h('span', { 'aria-hidden': 'true' }, '·'), x] : [x])));
 }
@@ -1286,14 +1286,26 @@ async function fetchStatus() {
   }
 }
 
-function agoText(t) {
-  const min = Math.floor((Date.now() - t) / 60e3);
+/** "5 minutes ago". With `seconds`, under a minute counts seconds ("12 seconds ago") instead of "just now". */
+function agoText(t, { seconds = false } = {}) {
+  const sec = Math.floor((Date.now() - t) / 1e3), min = Math.floor(sec / 60);
+  if (seconds && min < 1 && sec >= 1) return `${sec} second${sec === 1 ? '' : 's'} ago`;
   if (min < 1) return 'just now';
   if (min < 60) return `${min} minute${min === 1 ? '' : 's'} ago`;
   const hr = Math.floor(min / 60);
   if (hr < 24) return `${hr} hour${hr === 1 ? '' : 's'} ago`;
   const d = Math.floor(hr / 24);
   return `${d} day${d === 1 ? '' : 's'} ago`;
+}
+
+/** "12 minutes ago" next to a game's time (its end), kept current by tickAgo. */
+const agoBadge = (t) => h('span', { class: 'ago', 'data-t': t, title: 'When the game ended' }, agoText(t, { seconds: true }));
+function tickAgo() {
+  if (document.hidden) return;
+  for (const el of document.querySelectorAll('.ago[data-t]')) {
+    const text = agoText(Number(el.dataset.t), { seconds: true });
+    if (el.textContent !== text) el.textContent = text;
+  }
 }
 
 function showUpdated() {
@@ -1427,6 +1439,7 @@ async function boot() {
   let t;
   window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => redraws.forEach((f) => f()), 150); });
   render();
+  setInterval(tickAgo, 1e3);
   setInterval(checkForUpdate, CHECK_EVERY_MS);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && Date.now() - lastCheck > 30e3) checkForUpdate();

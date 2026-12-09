@@ -6,7 +6,7 @@
 import path from 'node:path';
 import { RiotClient } from './riot.js';
 import { ROOT, arg, loadEnv, loadConfig, DataStore, normalizeMatch, writeJson } from './store.js';
-import { RANKED_QUEUE, matchTime, apexCutoff } from './stats.js';
+import { RANKED_QUEUE, matchTime, apexCutoffs } from './stats.js';
 import { fetchProfileLp } from './tactics.js';
 import { syncIcons, idsInMatches } from './icons.js';
 
@@ -69,13 +69,12 @@ for (const p of active) {
 if (now - (store.cutoffs.t ?? 0) >= 12 * 3600e3) {
   try {
     const lps = async (tier) => ((await riot.apexLeague(tier))?.entries ?? []).map((e) => e.leaguePoints);
-    const [m, gm, ch] = [await lps('master'), await lps('grandmaster'), await lps('challenger')];
-    const grandmaster = apexCutoff(m, gm), challenger = apexCutoff(gm, ch);
-    // Early in a set, Grandmaster or Challenger can still be empty: that cutoff is saved as null (unknown), so last
-    // set's number isn't kept around. The site shows whichever is known.
+    const all = [...await lps('master'), ...await lps('grandmaster'), ...await lps('challenger')];
+    // LP of the 750th / 250th player, but never below 200 LP for Grandmaster and 500 for Challenger (early in a set,
+    // the minimums).
+    const { grandmaster, challenger } = apexCutoffs(all);
     store.cutoffs = { t: now, grandmaster, challenger };
-    const lp = (v) => (v == null ? 'unknown yet' : `~${v} LP`);
-    log(`cutoffs Grandmaster ${lp(grandmaster)}, Challenger ${lp(challenger)}`);
+    log(`cutoffs Grandmaster ${grandmaster} LP, Challenger ${challenger} LP (${all.length} players in Master+)`);
   } catch (err) {
     console.warn(`! apex cutoff lookup failed: ${err.message}`);
   }

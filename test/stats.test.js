@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseProfile, profileUrl } from '../src/tactics.js';
 import {
-  ladderScore, attributeLp, mergeLp, rankHistory, rankPoints, rankResets, apexCutoff, parseRank, weekOf, weekOfFrom, weekFromKey, weekRange, weekSchedule, weeklySummary, elimTime, matchTime, RANKED_QUEUE,
+  ladderScore, attributeLp, mergeLp, rankHistory, rankPoints, rankResets, apexCutoffs, parseRank, weekOf, weekOfFrom, weekFromKey, weekRange, weekSchedule, weeklySummary, elimTime, matchTime, RANKED_QUEUE,
 } from '../src/stats.js';
 
 const TZ = 'America/Los_Angeles';
@@ -251,11 +251,19 @@ test('rank history keeps the tier, so apex tiers at the same LP stay apart', () 
   assert.deepEqual(rankHistory(snaps, []).map(([, , tier]) => tier), ['MASTER', 'GRANDMASTER']);
 });
 
-test('apex cutoff picks the LP that misplaces the fewest players', () => {
-  // lists overlap because Riot only re-sorts the tiers daily
-  assert.equal(apexCutoff([0, 100, 200, 300, 450], [180, 400, 500, 600]), 401); // 301..500 all misplace 2
-  assert.equal(apexCutoff([0, 50], [100, 200]), 76); // 51..100 all clean
-  assert.equal(apexCutoff([], [100]), null);
+test('apex cutoffs: LP of rank 250 / 750, never below 500 / 200', () => {
+  const ladder = (...groups) => groups.flatMap(([n, lp]) => Array(n).fill(lp));
+  // start of a set: nobody in Master+, or too few players for rank 250 or 750 to exist
+  assert.deepEqual(apexCutoffs([]), { grandmaster: 200, challenger: 500 });
+  assert.deepEqual(apexCutoffs([467, 409, 337, 240, 220, 199, 0]), { grandmaster: 200, challenger: 500 });
+  // only 10 players with 500+ LP: Challenger stays at its minimum, but Grandmaster is still rank 750's LP
+  const early = ladder([10, 600], [490, 400], [10, 300], [250, 250], [100, 50]);
+  assert.deepEqual(apexCutoffs(early), { grandmaster: 250, challenger: 500 });
+  // later in a set: Challenger is the 250th player, Grandmaster the 750th
+  const late = ladder([249, 1000], [1, 800], [499, 500], [1, 450], [300, 100]);
+  assert.deepEqual(apexCutoffs(late), { grandmaster: 450, challenger: 800 });
+  // rank 750 has 150 LP: below Grandmaster's minimum, so the cutoff is 200
+  assert.deepEqual(apexCutoffs(ladder([250, 900], [499, 300], [100, 150])), { grandmaster: 200, challenger: 900 });
 });
 
 test('rank at end of week uses the latest known rank, including per-game ranks from before tracking', () => {

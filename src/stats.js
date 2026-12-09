@@ -201,21 +201,24 @@ export function rankHistory(snaps, games, ranks = {}) {
 }
 
 /**
- * Estimated LP cutoff between two apex tiers, from the LP of everyone in each.
- * Riot re-sorts Master/Grandmaster/Challenger about once a day, so the lists overlap;
- * this picks the LP that misplaces the fewest players.
+ * Challenger is ladder ranks 1-250 and Grandmaster 251-750, by LP. Each also has a minimum: a player
+ * ranked 5th with 450 LP isn't Challenger.
  */
-export function apexCutoff(lowerLps, upperLps) {
-  if (!lowerLps.length || !upperLps.length) return null;
-  const lower = [...lowerLps].sort((a, b) => a - b), upper = [...upperLps].sort((a, b) => a - b);
-  const countBelow = (arr, c) => { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m] < c) lo = m + 1; else hi = m; } return lo; };
-  let bestErr = Infinity, tieLo = null, tieHi = null;
-  for (const c of new Set([...upper, ...lower.map((x) => x + 1)])) {
-    const err = (lower.length - countBelow(lower, c)) + countBelow(upper, c);
-    if (err < bestErr) { bestErr = err; tieLo = tieHi = c; }
-    else if (err === bestErr) { tieLo = Math.min(tieLo, c); tieHi = Math.max(tieHi, c); }
-  }
-  return Math.round((tieLo + tieHi) / 2); // middle of the equally good range
+export const APEX_TIERS = {
+  challenger: { lastRank: 250, minLp: 500 },
+  grandmaster: { lastRank: 750, minLp: 200 },
+};
+
+/**
+ * LP needed for Grandmaster and Challenger, from the LP of everyone in Master, Grandmaster and Challenger.
+ * Riot re-sorts those tiers about once a day, so this ranks everyone by LP instead of trusting the tier lists.
+ * The cutoff is the LP of the tier's last rank (750th / 250th), or the minimum when that's lower or nobody
+ * holds that rank yet.
+ */
+export function apexCutoffs(lps) {
+  const sorted = [...lps].sort((a, b) => b - a);
+  const cutoff = ({ lastRank, minLp }) => Math.max(minLp, sorted[lastRank - 1] ?? 0);
+  return { grandmaster: cutoff(APEX_TIERS.grandmaster), challenger: cutoff(APEX_TIERS.challenger) };
 }
 
 /**
