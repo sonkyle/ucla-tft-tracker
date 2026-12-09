@@ -7,7 +7,10 @@
 // Only ids without an icon or name are looked up, so Community Dragon's big data file (~24 MB) is
 // downloaded about once per set. Ids it doesn't list are looked up in Riot's Data Dragon instead (see
 // ddragonInfo), and anything neither has is retried: every 2 hours for its first 3 days (a new set's
-// data can show up a few hours after launch), then daily.
+// data can show up a few hours after launch), then daily. Tacticians (Little Legends) are the other way
+// round: Data Dragon's art first, Community Dragon's when Data Dragon doesn't have one (see syncIcons).
+//
+// A saved icon is never downloaded again. To replace one, delete its file; the next poll fetches it.
 //
 //   node src/icons.js      fetch whatever is missing for every trait and item in data/
 
@@ -39,8 +42,11 @@ async function get(url) {
 }
 
 // ---- shrinking tactician art
-// Community Dragon's tactician art is a 512x344 splash (about 260 KB), but the site only shows it as a small circle.
-// A 96x96 center crop is about 20 KB. Done here because the project has no image library to lean on.
+// Tactician art is a 512x344 splash (Community Dragon) or a 512x512 square of the same art (Data Dragon, about 500 KB),
+// but the site only shows it as a small circle. A 96x96 center crop is about 20 KB. Data Dragon's square shows more
+// around the Little Legend, so only its middle 344x344 is kept, to frame it like Community Dragon's.
+// Done here because the project has no image library to lean on.
+const DDRAGON_TACTICIAN_CROP = 344 / 512;
 
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const PNG_CHANNELS = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 }; // by PNG color type
@@ -88,9 +94,9 @@ export function readPng(buf) {
   return { w, h, rgba };
 }
 
-/** The image's center square, averaged down to size x size. */
-function squareThumb({ w, h, rgba }, size) {
-  const side = Math.min(w, h), left = (w - side) >> 1, top = (h - side) >> 1, out = Buffer.alloc(size * size * 4);
+/** The image's center square, averaged down to size x size. `crop` < 1 keeps only that much of the square's middle. */
+function squareThumb({ w, h, rgba }, size, crop = 1) {
+  const side = Math.round(Math.min(w, h) * crop), left = (w - side) >> 1, top = (h - side) >> 1, out = Buffer.alloc(size * size * 4);
   for (let dy = 0, o = 0; dy < size; dy++) {
     const y0 = top + Math.floor(dy * side / size), y1 = top + Math.ceil((dy + 1) * side / size);
     for (let dx = 0; dx < size; dx++, o += 4) {
@@ -134,10 +140,10 @@ function writePng(size, rgba) {
 }
 
 /** A size x size version of a larger PNG. Anything it can't read, or that's already small, comes back unchanged. */
-export function shrinkPng(buf, size = TACTICIAN_PX) {
+export function shrinkPng(buf, size = TACTICIAN_PX, crop = 1) {
   try {
     const img = readPng(buf);
-    return img && Math.max(img.w, img.h) > size ? writePng(size, squareThumb(img, size)) : buf;
+    return img && Math.max(img.w, img.h) > size ? writePng(size, squareThumb(img, size, crop)) : buf;
   } catch {
     return buf;
   }
@@ -145,7 +151,8 @@ export function shrinkPng(buf, size = TACTICIAN_PX) {
 
 /**
  * Names, gold costs and icon URLs from Riot's Data Dragon: { id -> { name, cost, url } } for champions,
- * traits and items. Used for ids Community Dragon doesn't list, e.g. a new set on its first day.
+ * traits and items (by default). Used for ids Community Dragon doesn't list, e.g. a new set on its first day.
+ * With files = ['tft-tactician']: Little Legends, keyed by Riot's item id ("6082"); cost is their tier.
  *
  * Written for both Data Dragon formats. Today's files are keyed by long paths
  * ("Maps/Shipping/Map22/Sets/TFTSet18/Shop/DA_CrimsonRaptor18") with the id inside each entry; from
@@ -155,10 +162,10 @@ export function shrinkPng(buf, size = TACTICIAN_PX) {
  * - image.full can be "" for things with no image, so that means "no icon", not a URL;
  * - sprite sheets and the sprite/x/y/w/h fields are gone; images are img/<image.group>/<file>.
  */
-export async function ddragonInfo() {
+export async function ddragonInfo(files = ['tft-champion', 'tft-trait', 'tft-item']) {
   const version = (await (await get(`${DDRAGON}/api/versions.json`)).json())[0];
   const info = new Map();
-  for (const file of ['tft-champion', 'tft-trait', 'tft-item']) {
+  for (const file of files) {
     let data;
     try {
       data = (await (await get(`${DDRAGON}/cdn/${version}/data/en_US/${file}.json`)).json()).data ?? {};
@@ -227,13 +234,25 @@ export async function syncIcons(ids, imgDir, state, now = Date.now()) {
     }
   }
   if (todo.some(([kind]) => kind === 'tacticians')) {
-    // Tacticians (Little Legends), keyed by the match data's companion content_ID. Their only icon is a
-    // splash image ("/lol-game-data/assets/ASSETS/Loadouts/Companions/X.png"); the site crops it to a circle.
+    // Tacticians (Little Legends), keyed by the match data's companion content_ID, which Community Dragon's
+    // companions.json maps to Riot's item id. Art and name come from Data Dragon's tft-tactician.json (by item
+    // id) when it has them: Community Dragon's splash for a Little Legend can be a grey "FPO" placeholder sketch
+    // (Dec 2026: 8 of them, some years old), and its names can be internal ("PenguKnight TFTOpen3").
+    // Community Dragon's splash ("/lol-game-data/assets/ASSETS/.../X.png") is the fallback.
+    let ddragon = new Map();
+    try {
+      ddragon = await ddragonInfo(['tft-tactician']);
+    } catch (err) {
+      console.warn(`! Data Dragon tacticians: ${err.message}`);
+    }
     const base = `${CDRAGON}/plugins/rcp-be-lol-game-data/global/default`;
     for (const c of await (await get(`${base}/v1/companions.json`)).json()) {
       if (!c.contentId || info.has(c.contentId)) continue;
+      const dd = ddragon.get(String(c.itemId));
       const rel = (c.loadoutsIcon ?? '').replace(/^\/lol-game-data\/assets\//i, '').toLowerCase();
-      info.set(c.contentId, { name: c.name, url: rel ? `${base}/${rel}` : null });
+      info.set(c.contentId, dd?.url
+        ? { name: dd.name ?? c.name, url: dd.url, crop: DDRAGON_TACTICIAN_CROP }
+        : { name: c.name, url: rel ? `${base}/${rel}` : null });
     }
   }
 
@@ -260,7 +279,7 @@ export async function syncIcons(ids, imgDir, state, now = Date.now()) {
     try {
       fs.mkdirSync(path.dirname(file), { recursive: true });
       const bytes = Buffer.from(await (await get(url)).arrayBuffer());
-      fs.writeFileSync(file, shrinkPng(bytes, MAX_PX[kind]));
+      fs.writeFileSync(file, shrinkPng(bytes, MAX_PX[kind], entry?.crop));
       found(id);
       saved++;
     } catch {

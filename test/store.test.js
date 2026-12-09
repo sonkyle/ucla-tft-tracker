@@ -125,6 +125,14 @@ test('a wide tactician image becomes a small square of its center', () => {
   for (const [x, y] of [[0, 0], [1, 0], [0, 1], [1, 1]]) assert.deepEqual(pixelAt(out, x, y), GREEN);
 });
 
+test('a crop keeps only the middle of the square (Data Dragon tactician art)', () => {
+  const square = makePng(9, 9, 6, (x, y) => (x >= 3 && x < 6 && y >= 3 && y < 6 ? GREEN : RED));
+  const out = readPng(shrinkPng(square, 1, 1 / 3));
+  assert.deepEqual([out.w, out.h], [1, 1]);
+  assert.deepEqual(pixelAt(out, 0, 0), GREEN);
+  assert.notDeepEqual(pixelAt(readPng(shrinkPng(square, 1)), 0, 0), GREEN); // uncropped, the red edge mixes in
+});
+
 test('colors average when shrinking, and transparent pixels add no color', () => {
   const clear = [0, 0, 0, 0];
   const out = readPng(shrinkPng(makePng(4, 4, 6, (x) => (x % 2 ? clear : RED)), 2));
