@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1796941699678,
+  "latestActivity": 1796942720243,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -2968,7 +2968,7 @@
       "slug": "hyo",
       "name": "Hyo",
       "riotId": "UCLA hyomaker#hyo",
-      "current": {"tier":"PLATINUM","rank":"IV","lp":0,"wins":23,"losses":18},
+      "current": {"tier":"PLATINUM","rank":"IV","lp":0,"wins":23,"losses":19},
       "peak": {"tier":"DIAMOND","rank":"III","lp":56,"t":1795584623314},
       "trackedSince": 1793873654047,
       "lpCoverage": {"games":63,"matched":58},
