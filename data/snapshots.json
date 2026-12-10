@@ -316,7 +316,8 @@
     {"t":1796853626907,"tier":"EMERALD","rank":"IV","lp":65,"wins":29,"losses":15},
     {"t":1796855851475,"tier":"EMERALD","rank":"III","lp":8,"wins":30,"losses":15},
     {"t":1796859024983,"tier":"EMERALD","rank":"III","lp":0,"wins":30,"losses":16},
-    {"t":1796860835670,"tier":"EMERALD","rank":"IV","lp":75,"wins":30,"losses":17}
+    {"t":1796860835670,"tier":"EMERALD","rank":"IV","lp":75,"wins":30,"losses":17},
+    {"t":1796861723059,"tier":"EMERALD","rank":"IV","lp":42,"wins":30,"losses":18}
   ],
   "78wVO7InLeAlkK44t7GRVSr_Vih3WG4z8IUJzIZ-EaDHs6VEH5QCdl5sWC8UMyPgAgKszAiD-JkWZA": [
     {"t":1793873589498,"tier":"DIAMOND","rank":"I","lp":65,"wins":90,"losses":75},
@@ -896,7 +897,8 @@
     {"t":1796801998973,"tier":"PLATINUM","rank":"II","lp":69,"wins":21,"losses":14},
     {"t":1796804123366,"tier":"PLATINUM","rank":"I","lp":36,"wins":22,"losses":14},
     {"t":1796806826694,"tier":"PLATINUM","rank":"I","lp":46,"wins":23,"losses":14},
-    {"t":1796807732343,"tier":"PLATINUM","rank":"I","lp":1,"wins":23,"losses":15}
+    {"t":1796807732343,"tier":"PLATINUM","rank":"I","lp":1,"wins":23,"losses":15},
+    {"t":1796861723059,"tier":"PLATINUM","rank":"I","lp":49,"wins":24,"losses":15}
   ],
   "6zT2icgAYs1g63nsVs1P6BHtMVpjAKsBjbhAQREE-eVADnN-uMpF9GrFxm_jrQR5bmq5t7ZFjMaEPw": [
     {"t":1793873589498,"tier":"DIAMOND","rank":"III","lp":24,"wins":96,"losses":86},
@@ -1019,7 +1021,8 @@
     {"t":1796563822987,"tier":"GOLD","rank":"II","lp":48,"wins":18,"losses":15},
     {"t":1796854529866,"tier":"GOLD","rank":"II","lp":38,"wins":18,"losses":16},
     {"t":1796856323559,"tier":"GOLD","rank":"I","lp":2,"wins":19,"losses":16},
-    {"t":1796859024983,"tier":"GOLD","rank":"I","lp":29,"wins":20,"losses":16}
+    {"t":1796859024983,"tier":"GOLD","rank":"I","lp":29,"wins":20,"losses":16},
+    {"t":1796861723059,"tier":"GOLD","rank":"I","lp":92,"wins":21,"losses":16}
   ],
   "J4ME8qwmyrhqpd2DbYEZB17YcyZ1Co16mJ-k_TZj0AHoM92JCJfRp4AkGoQl2G481391aWITMYSV6g": [
     {"t":1795122921706,"tier":"GOLD","rank":"I","lp":67,"wins":30,"losses":25},
