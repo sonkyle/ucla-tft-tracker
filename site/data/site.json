@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1797091239793,
+  "latestActivity": 1797104720314,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -3066,14 +3066,14 @@
       "slug": "rei",
       "name": "Rei",
       "riotId": "schuridae#tft",
-      "current": {"tier":"GOLD","rank":"III","lp":22,"wins":10,"losses":8},
+      "current": {"tier":"GOLD","rank":"II","lp":7,"wins":11,"losses":8},
       "peak": {"tier":"EMERALD","rank":"IV","lp":77,"t":1795122921706},
       "trackedSince": 1795122921706,
-      "lpCoverage": {"games":18,"matched":13},
+      "lpCoverage": {"games":19,"matched":14},
       "firstWeek": "2026-11-19",
       "teamTotalsExcludedFrom": "2026-11-19",
-      "weeks": {"2026-12-02":{"lp":434,"partial":false,"fromGames":false,"ranked":{"games":18,"avg":3.94,"top4":55.6,"firsts":4,"eighths":2},"otherGames":0,"endRank":{"tier":"GOLD","rank":"III","lp":22}},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}},"2026-11-19":{"lp":0,"partial":true,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}}},
-      "history": [[1795122921706,2077,"EMERALD"],[1796366723153,888,"SILVER"],[1796397332480,1024,"SILVER"],[1796412626147,1014,"SILVER"],[1796449520699,1099,"SILVER"],[1796451326248,1079,"SILVER"],[1796454919984,1156,"SILVER"],[1796488223589,1197,"SILVER"],[1796490927394,1183,"SILVER"],[1796499024310,1254,"GOLD"],[1796512518998,1221,"GOLD"],[1796573729755,1211,"GOLD"],[1797050727861,1249,"GOLD"],[1797054319177,1338,"GOLD"],[1797091239793,1322,"GOLD"]],
+      "weeks": {"2026-12-02":{"lp":519,"partial":false,"fromGames":false,"ranked":{"games":19,"avg":3.79,"top4":57.9,"firsts":5,"eighths":2},"otherGames":0,"endRank":{"tier":"GOLD","rank":"II","lp":7}},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}},"2026-11-19":{"lp":0,"partial":true,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}}},
+      "history": [[1795122921706,2077,"EMERALD"],[1796366723153,888,"SILVER"],[1796397332480,1024,"SILVER"],[1796412626147,1014,"SILVER"],[1796449520699,1099,"SILVER"],[1796451326248,1079,"SILVER"],[1796454919984,1156,"SILVER"],[1796488223589,1197,"SILVER"],[1796490927394,1183,"SILVER"],[1796499024310,1254,"GOLD"],[1796512518998,1221,"GOLD"],[1796573729755,1211,"GOLD"],[1797050727861,1249,"GOLD"],[1797054319177,1338,"GOLD"],[1797091239793,1322,"GOLD"],[1797104720314,1407,"GOLD"]],
       "resets": [1796210122662]
     },
     {
