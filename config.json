@@ -17,7 +17,7 @@
     "name": "Race to Masters",
     "from": "2026-12-02",
     "racers": [
-      { "player": "Aliya", "coaches": ["Neil", "Andrew"] },
+      { "player": "Aliya", "coaches": ["Neil", "Andrew", "George"] },
       { "player": "Vu", "coaches": ["Michael", "Edward"] },
       { "player": "Cynthia", "coaches": ["Alvin", "Will", "Jae Vin"] }
     ]
@@ -29,7 +29,7 @@
     { "riotId": "UCLA dude kisser#8888", "name": "Edward", "endRanks": { "2026-10-14": "D4 8", "2026-10-21": "D3 26" } },
     { "riotId": "UCLA TheSky#jlfan", "name": "Will", "endRanks": { "2026-10-14": "GM 367" } },
     { "riotId": "UCLA meiybox#00000", "name": "Aliya", "teamTotalsExcludedFrom": "2026-11-19" },
-    { "riotId": "UCLA MotherYoshi#BIG8", "name": "Alvin", "teamTotalsExcludedFrom": "2026-11-19" },
+    { "riotId": "UCLA MotherYoshi#BIG8", "name": "Alvin" },
     { "riotId": "UCLAKermithefrog#Frog", "name": "Jae Vin" },
     { "riotId": "UCLA What#8888", "name": "Neil", "endRanks": { "2026-10-14": "E3 75" } },
     { "riotId": "UCLA hyomaker#hyo", "name": "Hyo" },
