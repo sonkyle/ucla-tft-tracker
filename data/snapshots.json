@@ -65,7 +65,8 @@
     {"t":1796959823207,"tier":"PLATINUM","rank":"I","lp":1,"wins":24,"losses":14},
     {"t":1796963421710,"tier":"PLATINUM","rank":"I","lp":29,"wins":25,"losses":14},
     {"t":1796965227361,"tier":"PLATINUM","rank":"I","lp":10,"wins":25,"losses":15},
-    {"t":1797043518796,"tier":"PLATINUM","rank":"I","lp":72,"wins":26,"losses":15}
+    {"t":1797043518796,"tier":"PLATINUM","rank":"I","lp":72,"wins":26,"losses":15},
+    {"t":1797046232220,"tier":"EMERALD","rank":"IV","lp":16,"wins":27,"losses":15}
   ],
   "yNMXTPsjjAgjq_9LeMXHfMsfMAybLwAZS-61lChqhM9cNaYpkjsGPTyOJs1UVMeGuyQXYXRNy3yCnw": [
     {"t":1793873589498,"tier":"GRANDMASTER","rank":"I","lp":688,"wins":152,"losses":100},
@@ -191,7 +192,8 @@
     {"t":1796957119409,"tier":"EMERALD","rank":"I","lp":84,"wins":46,"losses":38},
     {"t":1796972429514,"tier":"EMERALD","rank":"I","lp":74,"wins":46,"losses":39},
     {"t":1796975123927,"tier":"DIAMOND","rank":"IV","lp":11,"wins":47,"losses":39},
-    {"t":1797041718267,"tier":"DIAMOND","rank":"IV","lp":21,"wins":48,"losses":39}
+    {"t":1797041718267,"tier":"DIAMOND","rank":"IV","lp":21,"wins":48,"losses":39},
+    {"t":1797046232220,"tier":"DIAMOND","rank":"IV","lp":31,"wins":49,"losses":39}
   ],
   "HfAbyhL7SHm5clayOBrDsCtzZyrygkKpW1BJ5uCTzDpdf50yukGUutvj2UrMjvQ6mQcsEAsJnvn3OQ": [
     {"t":1793873589498,"tier":"MASTER","rank":"I","lp":55,"wins":147,"losses":127},
@@ -1121,7 +1123,8 @@
     {"t":1796973324439,"tier":"PLATINUM","rank":"II","lp":47,"wins":37,"losses":28},
     {"t":1797022831590,"tier":"PLATINUM","rank":"II","lp":73,"wins":38,"losses":28},
     {"t":1797042622009,"tier":"PLATINUM","rank":"II","lp":98,"wins":39,"losses":28},
-    {"t":1797044287794,"tier":"PLATINUM","rank":"I","lp":8,"wins":40,"losses":28}
+    {"t":1797044287794,"tier":"PLATINUM","rank":"I","lp":8,"wins":40,"losses":28},
+    {"t":1797046232220,"tier":"PLATINUM","rank":"I","lp":0,"wins":40,"losses":29}
   ],
   "ViVxXqksCNHyuyDRK3hRjXXOkTbdsUmLQDjsO0usYikT9DQVKZzy0eG0a3n3NlJ-ASHXY7oJMH9UrQ": [
     {"t":1793873654047,"tier":"EMERALD","rank":"II","lp":52,"wins":43,"losses":32},
