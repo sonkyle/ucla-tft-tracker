@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1797290123500,
+  "latestActivity": 1797291033636,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -805,6 +805,7 @@
     "647b5b12_8d39_4005_b26a_941cb59a6478",
     "6499cafd_ece3_4412_92c6_59c9705654d1",
     "64e80a08_bdbb_447e_8ae2_2570a1c1a016",
+    "65da11c9_a549_47fa_851f_1b887760a561",
     "664d44c1_8640_4bc1_84d3_239cbafb221a",
     "6718e4d2_9e1e_4880_893e_49a4c8ff452d",
     "671c2050_a557_4bb7_a33e_0904ecd36409",
@@ -2701,7 +2702,8 @@
     "6f85915b-f83a-4b2f-ae36-07c1f2641713": "Heartache Cuppy",
     "490ca8fd-efbd-4ce5-a68e-48f257a94db5": "Diamond Dust Pengu",
     "0d2de95a-cbf1-4ec2-859e-0b4a6e902546": "Tocker",
-    "abd30659-3f17-4dc9-a9c5-3379c23413b9": "Super Noctero"
+    "abd30659-3f17-4dc9-a9c5-3379c23413b9": "Super Noctero",
+    "65da11c9-a549-47fa-851f-1b887760a561": "Fruity Smoothie Umbra"
   },
   "unitCosts": {
     "DA_18_Akali_AD": 1,
@@ -3101,14 +3103,14 @@
       "slug": "cynthia",
       "name": "Cynthia",
       "riotId": "UCLA Radish#nom",
-      "current": null,
+      "current": {"tier":"BRONZE","rank":"I","lp":66,"wins":2,"losses":3},
       "peak": {"tier":"PLATINUM","rank":"III","lp":50,"t":1795894224412},
       "trackedSince": 1795122921706,
-      "lpCoverage": {"games":24,"matched":20},
+      "lpCoverage": {"games":25,"matched":20},
       "firstWeek": "2026-11-19",
       "teamTotalsExcludedFrom": "2026-11-19",
-      "weeks": {"2026-12-13":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":2,"avg":6,"top4":0,"firsts":0,"eighths":0},"otherGames":0,"endRank":null,"unranked":true},"2026-12-02":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":2,"avg":3.5,"top4":50,"firsts":1,"eighths":0},"otherGames":2,"endRank":null,"unranked":true},"2026-11-26":{"lp":92,"partial":false,"fromGames":false,"ranked":{"games":8,"avg":4,"top4":50,"firsts":1,"eighths":1},"otherGames":0,"endRank":{"tier":"PLATINUM","rank":"III","lp":40}},"2026-11-19":{"lp":81,"partial":false,"fromGames":true,"ranked":{"games":12,"avg":4.58,"top4":33.3,"firsts":3,"eighths":1},"otherGames":0,"endRank":{"tier":"PLATINUM","rank":"IV","lp":48}}},
-      "history": [[1795122921706,1567,"GOLD"],[1795420122896,1548,"GOLD"],[1795494691018,1587,"GOLD"],[1795496916122,1645,"PLATINUM"],[1795553544193,1626,"PLATINUM"],[1795556252066,1616,"PLATINUM"],[1795558388190,1606,"PLATINUM"],[1795592592638,1661,"PLATINUM"],[1795594480192,1640,"PLATINUM"],[1795645336302,1600,"PLATINUM"],[1795672230862,1648,"PLATINUM"],[1795680079845,1667,"PLATINUM"],[1795730621036,1701,"PLATINUM"],[1795738314871,1700,"PLATINUM"],[1795742446358,1735,"PLATINUM"],[1795816346306,1713,"PLATINUM"],[1795852953578,1703,"PLATINUM"],[1795893815253,1750,"PLATINUM"],[1795991343409,1740,"PLATINUM"]],
+      "weeks": {"2026-12-13":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":3,"avg":4.33,"top4":33.3,"firsts":1,"eighths":0},"otherGames":0,"endRank":{"tier":"BRONZE","rank":"I","lp":66}},"2026-12-02":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":2,"avg":3.5,"top4":50,"firsts":1,"eighths":0},"otherGames":2,"endRank":null,"unranked":true},"2026-11-26":{"lp":92,"partial":false,"fromGames":false,"ranked":{"games":8,"avg":4,"top4":50,"firsts":1,"eighths":1},"otherGames":0,"endRank":{"tier":"PLATINUM","rank":"III","lp":40}},"2026-11-19":{"lp":81,"partial":false,"fromGames":true,"ranked":{"games":12,"avg":4.58,"top4":33.3,"firsts":3,"eighths":1},"otherGames":0,"endRank":{"tier":"PLATINUM","rank":"IV","lp":48}}},
+      "history": [[1795122921706,1567,"GOLD"],[1795420122896,1548,"GOLD"],[1795494691018,1587,"GOLD"],[1795496916122,1645,"PLATINUM"],[1795553544193,1626,"PLATINUM"],[1795556252066,1616,"PLATINUM"],[1795558388190,1606,"PLATINUM"],[1795592592638,1661,"PLATINUM"],[1795594480192,1640,"PLATINUM"],[1795645336302,1600,"PLATINUM"],[1795672230862,1648,"PLATINUM"],[1795680079845,1667,"PLATINUM"],[1795730621036,1701,"PLATINUM"],[1795738314871,1700,"PLATINUM"],[1795742446358,1735,"PLATINUM"],[1795816346306,1713,"PLATINUM"],[1795852953578,1703,"PLATINUM"],[1795893815253,1750,"PLATINUM"],[1795991343409,1740,"PLATINUM"],[1797291033636,766,"BRONZE"]],
       "resets": [1796210122662]
     },
     {
