@@ -200,7 +200,8 @@
     {"t":1797130828380,"tier":"DIAMOND","rank":"IV","lp":75,"wins":51,"losses":41},
     {"t":1797273923990,"tier":"DIAMOND","rank":"III","lp":13,"wins":52,"losses":41},
     {"t":1797278428721,"tier":"DIAMOND","rank":"III","lp":0,"wins":52,"losses":42},
-    {"t":1797280224478,"tier":"DIAMOND","rank":"III","lp":24,"wins":53,"losses":42}
+    {"t":1797280224478,"tier":"DIAMOND","rank":"III","lp":24,"wins":53,"losses":42},
+    {"t":1797282927968,"tier":"DIAMOND","rank":"III","lp":14,"wins":53,"losses":43}
   ],
   "HfAbyhL7SHm5clayOBrDsCtzZyrygkKpW1BJ5uCTzDpdf50yukGUutvj2UrMjvQ6mQcsEAsJnvn3OQ": [
     {"t":1793873589498,"tier":"MASTER","rank":"I","lp":55,"wins":147,"losses":127},
@@ -1255,7 +1256,8 @@
     {"t":1797226223798,"tier":"PLATINUM","rank":"I","lp":46,"wins":46,"losses":37},
     {"t":1797228030158,"tier":"PLATINUM","rank":"I","lp":56,"wins":47,"losses":37},
     {"t":1797229815516,"tier":"PLATINUM","rank":"I","lp":32,"wins":47,"losses":38},
-    {"t":1797280224478,"tier":"PLATINUM","rank":"I","lp":65,"wins":48,"losses":38}
+    {"t":1797280224478,"tier":"PLATINUM","rank":"I","lp":65,"wins":48,"losses":38},
+    {"t":1797282927968,"tier":"PLATINUM","rank":"I","lp":75,"wins":49,"losses":38}
   ],
   "ViVxXqksCNHyuyDRK3hRjXXOkTbdsUmLQDjsO0usYikT9DQVKZzy0eG0a3n3NlJ-ASHXY7oJMH9UrQ": [
     {"t":1793873654047,"tier":"EMERALD","rank":"II","lp":52,"wins":43,"losses":32},
