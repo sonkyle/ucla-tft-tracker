@@ -809,7 +809,8 @@
     {"t":1797405333807,"tier":"DIAMOND","rank":"II","lp":67,"wins":69,"losses":51},
     {"t":1797407122534,"tier":"DIAMOND","rank":"II","lp":38,"wins":69,"losses":52},
     {"t":1797412522362,"tier":"DIAMOND","rank":"II","lp":73,"wins":70,"losses":52},
-    {"t":1797459321024,"tier":"DIAMOND","rank":"II","lp":52,"wins":70,"losses":53}
+    {"t":1797459321024,"tier":"DIAMOND","rank":"II","lp":52,"wins":70,"losses":53},
+    {"t":1797462029269,"tier":"DIAMOND","rank":"I","lp":3,"wins":71,"losses":53}
   ],
   "BQYAZo1-1ZCgztBTp9wSYLL6suZjNSYhnzeuESiKZYp0qldysaD-5GSgZsBvuzgUHk9RwDCQa3CP-Q": [
     {"t":1793873589498,"tier":"GOLD","rank":"II","lp":26,"wins":25,"losses":19},
@@ -1390,7 +1391,8 @@
     {"t":1797405333807,"tier":"PLATINUM","rank":"I","lp":63,"wins":54,"losses":43},
     {"t":1797407122534,"tier":"PLATINUM","rank":"I","lp":53,"wins":54,"losses":44},
     {"t":1797457544846,"tier":"PLATINUM","rank":"I","lp":43,"wins":54,"losses":45},
-    {"t":1797460234387,"tier":"PLATINUM","rank":"I","lp":92,"wins":55,"losses":45}
+    {"t":1797460234387,"tier":"PLATINUM","rank":"I","lp":92,"wins":55,"losses":45},
+    {"t":1797462029269,"tier":"EMERALD","rank":"IV","lp":13,"wins":56,"losses":45}
   ],
   "ViVxXqksCNHyuyDRK3hRjXXOkTbdsUmLQDjsO0usYikT9DQVKZzy0eG0a3n3NlJ-ASHXY7oJMH9UrQ": [
     {"t":1793873654047,"tier":"EMERALD","rank":"II","lp":52,"wins":43,"losses":32},
@@ -1500,7 +1502,8 @@
     {"t":1797397230086,"tier":"SILVER","rank":"I","lp":23,"wins":9,"losses":8},
     {"t":1797404434509,"tier":"SILVER","rank":"I","lp":7,"wins":9,"losses":9},
     {"t":1797406227429,"tier":"SILVER","rank":"I","lp":47,"wins":10,"losses":9},
-    {"t":1797408033202,"tier":"SILVER","rank":"I","lp":31,"wins":10,"losses":10}
+    {"t":1797408033202,"tier":"SILVER","rank":"I","lp":31,"wins":10,"losses":10},
+    {"t":1797462029269,"tier":"SILVER","rank":"I","lp":66,"wins":11,"losses":10}
   ],
   "4WMD9YNRafg4ptBnaHeq8fb9MgUJaTA9InADp7c8Gm-qadAJ3nAtIjtPKoVeyXzdphXMJIy5Iwv9Aw": [
     {"t":1795122921706,"tier":"EMERALD","rank":"IV","lp":77,"wins":72,"losses":63},
