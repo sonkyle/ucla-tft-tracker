@@ -3287,7 +3287,7 @@
       "lpCoverage": {"games":0,"matched":0},
       "firstWeek": "2026-12-13",
       "teamTotalsExcludedFrom": null,
-      "weeks": {"2026-12-13":{"lp":0,"partial":true,"fromGames":false,"ranked":{"games":32,"avg":3.84,"top4":65.6,"firsts":5,"eighths":2},"otherGames":0,"endRank":{"tier":"DIAMOND","rank":"III","lp":0}}},
+      "weeks": {"2026-12-13":{"lp":451,"partial":false,"fromGames":false,"ranked":{"games":32,"avg":3.84,"top4":65.6,"firsts":5,"eighths":2},"otherGames":0,"endRank":{"tier":"DIAMOND","rank":"III","lp":0},"fromRanks":true}},
       "history": [[1797494834867,2500,"DIAMOND"]],
       "resets": []
     }
