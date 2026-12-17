@@ -173,9 +173,11 @@ export function mergeLp(ranked, lpByMatch, ext) {
 }
 
 /**
- * Rank-over-time points [[t, ladderScore, tier]] for the chart. Where tactics.tools has each game's
- * rank before/after, that's one point per game (so the line matches the weekly LP bars);
- * our own rank checks fill in before and after that stretch. Repeated values are dropped.
+ * Rank-over-time points [[t, ladderScore, tier]] for the chart. Where tactics.tools or MetaTFT has
+ * each game's rank before/after, that's one point per game (so the line matches the weekly LP bars).
+ * Each unbroken run of such games replaces our own rank checks during it; the rank checks stay
+ * everywhere else (between runs: games neither source has, a new set's rank reset). Repeated values
+ * are dropped.
  *
  * @param snaps  player's snapshots sorted by t
  * @param games  [{id, time, e}] the player's ranked games (e = elimination time)
@@ -186,13 +188,19 @@ export function rankHistory(snaps, games, ranks = {}) {
   // share one LP scale, so the score alone can't say which of them a point is.
   const point = (t, tier, rank, lp) => [t, ladderScore({ tier, rank, lp }), tier];
   let pts = snaps.filter((s) => s.tier).map((s) => point(s.t, s.tier, s.rank, s.lp));
-  const covered = games.filter((g) => ranks[g.id]).sort((a, b) => a.e - b.e);
-  if (covered.length) {
-    const start = covered[0].time, end = covered.at(-1).e;
+  const runs = [];
+  let run = null;
+  for (const g of [...games].sort((a, b) => a.e - b.e)) {
+    if (!ranks[g.id]) run = null; // a game with no per-game rank ends the run
+    else if (run) run.push(g);
+    else runs.push((run = [g]));
+  }
+  for (const r of runs) {
+    const start = r[0].time, end = r.at(-1).e;
     pts = [
       ...pts.filter(([t]) => t < start),
-      point(start, ...ranks[covered[0].id].before),
-      ...covered.map((g) => point(g.e, ...ranks[g.id].after)),
+      point(start, ...ranks[r[0].id].before),
+      ...r.map((g) => point(g.e, ...ranks[g.id].after)),
       ...pts.filter(([t]) => t > end),
     ];
   }

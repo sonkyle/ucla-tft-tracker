@@ -30,16 +30,23 @@ and matches each change to the game that caused it:
   cutoffs start over at Riot's minimums (200 and 500 LP), and switch to the polled estimates once those tiers have
   players. The estimates never show below the minimums.
 
-**Per-game LP from tactics.tools.** [tactics.tools](https://tactics.tools) records LP for each game and lists it,
-by Riot match ID, on each player's public profile. Each poll reads that page for players who have recent ranked
-games with no exact LP (at most once per player every 20 minutes) and saves the numbers to `data/external-lp.json`.
-The build uses them for:
+**Per-game LP from tactics.tools and MetaTFT.** [tactics.tools](https://tactics.tools) records LP for each game and
+lists it, by Riot match ID, on each player's public profile. [MetaTFT](https://www.metatft.com)'s public profile API
+lists a player's games this set and their rank after each one (missing for a set's first 4 games, and now and then for
+one game when two finish close together). Each poll asks tactics.tools, then MetaTFT for whatever tactics.tools
+doesn't have, for players who have recent ranked games with no exact LP (at most once per player every 20 minutes
+each), and saves the numbers and each game's rank before/after to `data/external-lp.json`. (tactics.tools stopped
+updating at the end of Set 18, so in Set 19 these come from MetaTFT; in Dec 2026 its numbers matched our own exact
+ones on all 1,090 games both had.) The build uses them for:
 - games inside a combined change (any game it doesn't cover gets what's left of the total, which is exact when only one is left);
 - weeks the rank checks don't fully cover (before tracking started), when every ranked game that week has a number.
   These weeks don't include decay.
 
-tactics.tools only lists about a player's last 50 games, so LP for older games still shows "—".
-Set `"tacticsTools": false` in `config.json` to turn this off.
+- the rank-over-time chart: one point per game where a game's rank before and after are known (e.g. for a player
+  added mid-week, from their first game on the site instead of the first rank check).
+
+tactics.tools only lists about a player's last 50 games, and MetaTFT only the current set, so LP for older games still
+shows "—". Set `"tacticsTools": false` or `"metatft": false` in `config.json` to turn either off.
 
 **Filling a gap by hand.** If no source knows a player's rank at the end of some week, add it to that player in
 `config.json`, keyed by the week's start date: `"endRanks": { "2026-10-21": "D3 26" }`. Short (`D3 26`, `GM 512`)
@@ -191,6 +198,7 @@ src/build.js         data/ -> site/data/ (LP attribution, weekly roll-ups)
 src/stats.js         ladder math, week math, LP attribution (unit-tested)
 src/riot.js          Riot API client (rate limits, retries)
 src/tactics.js       per-game LP from tactics.tools profiles
+src/metatft.js       per-game LP and rank from MetaTFT's profile API (for games tactics.tools doesn't have)
 src/icons.js         trait/item/champion icons + names from Community Dragon (Data Dragon as backup) -> site/img/
 data/                stored snapshots and trimmed match data (committed)
 site/                the static website (index.html, app.js, style.css, data/)

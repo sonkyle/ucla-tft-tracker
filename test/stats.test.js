@@ -243,6 +243,21 @@ test('rank history uses per-game ranks where known and rank checks outside that 
   assert.deepEqual(rankHistory(snaps, games, {}).map(([t]) => t), [100, 1000, 2000]);
 });
 
+test('rank history keeps the rank checks between runs of per-game ranks', () => {
+  // a and c have per-game ranks (say, from two different sources); b, between them, has none
+  const snaps = [snap(100, 'GOLD', 'II', 0, 5), snap(550, 'GOLD', 'II', 70, 7), snap(2000, 'GOLD', 'I', 20, 8)];
+  const games = [{ id: 'a', time: 200, e: 300 }, { id: 'b', time: 400, e: 500 }, { id: 'c', time: 600, e: 700 }];
+  const ranks = {
+    a: { before: ['GOLD', 'II', 0], after: ['GOLD', 'II', 40] },
+    c: { before: ['GOLD', 'II', 70], after: ['GOLD', 'I', 20] },
+  };
+  const g = (div, lp) => ladderScore({ tier: 'GOLD', rank: div, lp });
+  // the 550 check (after b) stays; one stretch from a to c would have dropped it
+  assert.deepEqual(rankHistory(snaps, games, ranks), [
+    [100, g('II', 0), 'GOLD'], [300, g('II', 40), 'GOLD'], [550, g('II', 70), 'GOLD'], [700, g('I', 20), 'GOLD'],
+  ]);
+});
+
 test('rank history keeps the tier, so apex tiers at the same LP stay apart', () => {
   const snaps = [
     { t: 1, tier: 'MASTER', rank: 'I', lp: 500, wins: 0, losses: 1 },

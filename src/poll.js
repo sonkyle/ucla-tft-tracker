@@ -8,6 +8,7 @@ import { RiotClient } from './riot.js';
 import { ROOT, arg, loadEnv, loadConfig, DataStore, normalizeMatch, writeJson } from './store.js';
 import { RANKED_QUEUE, matchTime, apexCutoffs } from './stats.js';
 import { fetchProfileLp } from './tactics.js';
+import { fetchMetaTftLp } from './metatft.js';
 import { syncIcons, idsInMatches } from './icons.js';
 
 const PAGE = 20;
@@ -185,31 +186,53 @@ let refreshed = 0;
   if (refreshed) log(`games re-downloaded ${refreshed} older match(es)${stale.length > refreshed ? `, ${stale.length - refreshed} left for next run` : ''}`);
 }
 
-// 4. Per-game LP from tactics.tools, to fill in games whose LP Riot can't give us
-//    (see src/tactics.js). Only players with recent ranked games still missing a
-//    number are fetched, each at most every 20 minutes. Failures are warnings only.
+// 4. Per-game LP (and rank before/after) from tactics.tools, then MetaTFT for games tactics.tools doesn't have,
+//    to fill in games whose LP Riot can't give us (see src/tactics.js, src/metatft.js). Only players with recent
+//    ranked games still missing a number are fetched, each source at most every 20 minutes. MetaTFT is asked
+//    again only once a missing game has finished since its last answer (plus time for it to see the new rank),
+//    so games it never has (a set's first 4) don't refetch it. Failures are warnings only.
 let lpFilled = 0;
-if (cfg.tacticsTools !== false) {
-  const RECENT = 3 * 24 * 3600e3, MIN_GAP = 20 * 60e3;
+{
+  const RECENT = 3 * 24 * 3600e3, MIN_GAP = 20 * 60e3, METATFT_LAG = 30 * 60e3;
   for (const p of active) {
     const ext = (store.externalLp[p.puuid] ??= { fetchedAt: 0, games: {} });
-    const missing = [...store.matches.values()].filter((m) =>
+    const missing = () => [...store.matches.values()].filter((m) =>
       m.players[p.puuid] && m.queue === RANKED_QUEUE && matchTime(m) > now - RECENT && !(m.id in ext.games));
     // `ranks` was added later; data saved before then is fetched once more to get it.
     const stale = !ext.fetchedAt || !ext.ranks;
-    if (!stale && (!missing.length || now - ext.fetchedAt < MIN_GAP)) continue;
-    try {
-      const { games, ranks } = await fetchProfileLp(p.gameName, p.tagLine, cfg.platform);
-      const before = Object.keys(ext.games).length;
-      Object.assign(ext.games, games);
-      ext.ranks = Object.assign(ext.ranks ?? {}, ranks);
-      ext.fetchedAt = now;
-      const added = Object.keys(ext.games).length - before;
-      lpFilled += added;
-      if (added) log(`lp    ${p.name}: ${added} game(s) from tactics.tools`);
-    } catch (err) {
-      ext.fetchedAt = now; // don't retry a failing page every run
-      console.warn(`! tactics.tools lookup failed for ${p.name}: ${err.message}`);
+    if (cfg.tacticsTools !== false && (stale || (missing().length && now - ext.fetchedAt >= MIN_GAP))) {
+      try {
+        const { games, ranks } = await fetchProfileLp(p.gameName, p.tagLine, cfg.platform);
+        const before = Object.keys(ext.games).length;
+        Object.assign(ext.games, games);
+        ext.ranks = Object.assign(ext.ranks ?? {}, ranks);
+        ext.fetchedAt = now;
+        const added = Object.keys(ext.games).length - before;
+        lpFilled += added;
+        if (added) log(`lp    ${p.name}: ${added} game(s) from tactics.tools`);
+      } catch (err) {
+        ext.fetchedAt = now; // don't retry a failing page every run
+        console.warn(`! tactics.tools lookup failed for ${p.name}: ${err.message}`);
+      }
+    }
+    const lastAsked = ext.metatftAt ?? 0;
+    if (cfg.metatft !== false && now - lastAsked >= MIN_GAP && missing().some((m) => matchTime(m) > lastAsked - METATFT_LAG)) {
+      try {
+        const { games, ranks } = await fetchMetaTftLp(p.gameName, p.tagLine, cfg.platform);
+        ext.ranks ??= {};
+        let added = 0;
+        for (const [id, lp] of Object.entries(games)) {
+          if (id in ext.games) continue; // tactics.tools' number stays
+          ext.games[id] = lp;
+          ext.ranks[id] = ranks[id];
+          added++;
+        }
+        lpFilled += added;
+        if (added) log(`lp    ${p.name}: ${added} game(s) from MetaTFT`);
+      } catch (err) {
+        console.warn(`! MetaTFT lookup failed for ${p.name}: ${err.message}`);
+      }
+      ext.metatftAt = now;
     }
   }
 }
@@ -224,5 +247,5 @@ try {
 }
 
 store.save();
-log(`done: ${snapsAdded} rank change(s), ${fetched} new match(es), ${lpFilled} LP value(s) from tactics.tools, ${riot.requests} API calls`);
+log(`done: ${snapsAdded} rank change(s), ${fetched} new match(es), ${lpFilled} LP value(s) from tactics.tools / MetaTFT, ${riot.requests} API calls`);
 if (errors && errors >= active.length) process.exit(1);
