@@ -1415,7 +1415,8 @@
     "6c1f47f1-9f13-4d90-aee4-a914baf87da4": "Soul Fighter Whisker"
   },
   "missing": {
-    "DA_GlitterBomb19_Emblem": 1797465643693
+    "DA_GlitterBomb19_Emblem": 1797465643693,
+    "070b9072-e43b-4749-a7a2-bffbc9225f3e": 1797497129705
   },
   "costs": {
     "DA_18_Akali_AD": 1,
@@ -1581,6 +1582,7 @@
     "DA_Akali_TrueDamage19": 5
   },
   "missingSince": {
-    "DA_GlitterBomb19_Emblem": 1796341529591
+    "DA_GlitterBomb19_Emblem": 1796341529591,
+    "070b9072-e43b-4749-a7a2-bffbc9225f3e": 1797497129705
   }
 }
