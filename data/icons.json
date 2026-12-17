@@ -1416,7 +1416,8 @@
   },
   "missing": {
     "DA_GlitterBomb19_Emblem": 1797465643693,
-    "070b9072-e43b-4749-a7a2-bffbc9225f3e": 1797512445948
+    "070b9072-e43b-4749-a7a2-bffbc9225f3e": 1797512445948,
+    "73bb687f-05e2-43ec-afa4-ee2f16ef7d6a": 1797516040346
   },
   "costs": {
     "DA_18_Akali_AD": 1,
@@ -1583,6 +1584,7 @@
   },
   "missingSince": {
     "DA_GlitterBomb19_Emblem": 1796341529591,
-    "070b9072-e43b-4749-a7a2-bffbc9225f3e": 1797497129705
+    "070b9072-e43b-4749-a7a2-bffbc9225f3e": 1797497129705,
+    "73bb687f-05e2-43ec-afa4-ee2f16ef7d6a": 1797516040346
   }
 }
