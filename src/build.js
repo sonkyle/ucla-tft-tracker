@@ -53,7 +53,14 @@ for (const p of players) {
   }
   if (snaps.length) earliest = Math.min(earliest, snaps[0].t);
   if (games.length) earliest = Math.min(earliest, games[0].time);
-  const history = rankHistory(snaps, ranked, store.externalLp[puuid]?.ranks);
+  // The rank chart also uses per-game ranks for games that aren't on the site (from before the player's first
+  // week; MetaTFT says when they ended), so a player added mid-set has a line from the set's start. Only the chart.
+  const ext = store.externalLp[puuid] ?? {};
+  const onSite = new Set(ranked.map((g) => g.id));
+  const offSite = Object.entries(ext.times ?? {})
+    .filter(([id, t]) => !onSite.has(id) && ext.ranks?.[id] && t >= (cfg.trackFromMs ?? 0))
+    .map(([id, t]) => ({ id, time: t, e: t }));
+  const history = rankHistory(snaps, [...ranked, ...offSite], ext.ranks);
   if (history.length) earliest = Math.min(earliest, history[0][0]);
   const points = rankPoints(snaps, ranked, store.externalLp[puuid]?.ranks);
   perPlayer.push({ p, snaps, games, transitions, gameLp, history, points, resets: rankResets(snaps) });

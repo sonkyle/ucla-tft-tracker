@@ -215,11 +215,14 @@ let lpFilled = 0;
         console.warn(`! tactics.tools lookup failed for ${p.name}: ${err.message}`);
       }
     }
+    // `times` (when each game ended, for the rank chart) was added later; data saved before then is fetched once more.
     const lastAsked = ext.metatftAt ?? 0;
-    if (cfg.metatft !== false && now - lastAsked >= MIN_GAP && missing().some((m) => matchTime(m) > lastAsked - METATFT_LAG)) {
+    if (cfg.metatft !== false && now - lastAsked >= MIN_GAP
+      && (!ext.times || missing().some((m) => matchTime(m) > lastAsked - METATFT_LAG))) {
       try {
-        const { games, ranks } = await fetchMetaTftLp(p.gameName, p.tagLine, cfg.platform);
+        const { games, ranks, times } = await fetchMetaTftLp(p.gameName, p.tagLine, cfg.platform);
         ext.ranks ??= {};
+        ext.times = Object.assign(ext.times ?? {}, times);
         let added = 0;
         for (const [id, lp] of Object.entries(games)) {
           if (id in ext.games) continue; // tactics.tools' number stays

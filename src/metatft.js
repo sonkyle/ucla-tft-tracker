@@ -17,16 +17,17 @@ export function profileApiUrl(gameName, tagLine, platform) {
 }
 
 /**
- * Per-game LP out of a MetaTFT profile, in tactics.tools' format:
- *   { games: { matchId: lpDelta }, ranks: { matchId: { before: [tier, div, lp], after: [...] } } }
+ * Per-game LP out of a MetaTFT profile, in tactics.tools' format, plus when each game ended:
+ *   { games: { matchId: lpDelta }, ranks: { matchId: { before: [tier, div, lp], after: [...] } }, times: { matchId: ms } }
+ * The times let the rank chart use games that aren't stored (from before a player's first week on the site).
  * Empty when the profile's games and ranks don't line up; null when it isn't a profile at all.
  */
 export function parseMetaTftProfile(profile) {
   const changes = profile?.ranked_rating_changes, matches = profile?.matches;
   if (!Array.isArray(changes) || !Array.isArray(matches)) return null;
-  const games = {}, ranks = {};
+  const games = {}, ranks = {}, times = {};
   const ranked = changes.filter((r) => r?.queue_id === RANKED && r.tft_set_name && Number.isInteger(r.num_games));
-  if (!ranked.length) return { games, ranks };
+  if (!ranked.length) return { games, ranks, times };
   // The current set is the newest entry's (timestamps are ISO strings, so they sort as text).
   const set = ranked.reduce((a, b) => (String(b.created_timestamp) > String(a.created_timestamp) ? b : a)).tft_set_name;
   const rankAfter = new Map();
@@ -37,15 +38,16 @@ export function parseMetaTftProfile(profile) {
   const setGames = matches
     .filter((m) => m?.queue_id === RANKED && m.tft_set === set && typeof m.riot_match_id === 'string' && Number.isFinite(m.match_timestamp))
     .sort((a, b) => a.match_timestamp - b.match_timestamp);
-  if (!rankAfter.size || setGames.length !== Math.max(...rankAfter.keys())) return { games, ranks };
+  if (!rankAfter.size || setGames.length !== Math.max(...rankAfter.keys())) return { games, ranks, times };
   const score = ([tier, rank, lp]) => ladderScore({ tier, rank, lp });
   setGames.forEach((m, i) => {
     const before = rankAfter.get(i), after = rankAfter.get(i + 1);
     if (!before || !after) return;
     games[m.riot_match_id] = score(after) - score(before);
     ranks[m.riot_match_id] = { before, after };
+    times[m.riot_match_id] = m.match_timestamp; // the game's end (game start + its length)
   });
-  return { games, ranks };
+  return { games, ranks, times };
 }
 
 export async function fetchMetaTftLp(gameName, tagLine, platform) {

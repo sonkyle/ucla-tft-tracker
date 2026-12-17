@@ -58,7 +58,8 @@ even if tracking started partway through that week. MetaTFT's profile API
 
 **Adding a player mid-season, or leaving one out of the team totals.** Two optional per-player settings in `config.json`,
 each naming a week by its key (the week's first full day, e.g. `"2026-11-19"` for Week 9):
-- `"firstWeek"`: the player shows up on the site from this week on. Their games from before it aren't fetched or shown.
+- `"firstWeek"`: the player shows up on the site from this week on. Their games from before it aren't fetched or shown,
+  but their rank chart still starts at the beginning of the set where MetaTFT has their rank after each game.
 - `"teamTotalsExcludedFrom"`: from this week on, the team page's totals (net LP, games, average, top 4 and 1st rate)
   leave the player out. They stay on the leaderboard, and earlier weeks are unchanged.
 
