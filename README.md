@@ -43,7 +43,11 @@ Set `"tacticsTools": false` in `config.json` to turn this off.
 
 **Filling a gap by hand.** If no source knows a player's rank at the end of some week, add it to that player in
 `config.json`, keyed by the week's start date: `"endRanks": { "2026-10-21": "D3 26" }`. Short (`D3 26`, `GM 512`)
-and long (`Diamond III 26 LP`) forms both work, and a hand-entered rank wins over computed ones.
+and long (`Diamond III 26 LP`) forms both work, and a hand-entered rank wins over computed ones. A rank for the week
+before a player's first week on the site is their starting rank: their first week's net LP is then counted from it,
+even if tracking started partway through that week. MetaTFT's profile API
+(`api.metatft.com/public/profile/lookup_by_riotid/NA1/<name>/<tag>`) lists a player's rank after each game
+(`ranked_rating_changes`, by number of games played), which is one place to look one up.
 
 **Adding a player mid-season, or leaving one out of the team totals.** Two optional per-player settings in `config.json`,
 each naming a week by its key (the week's first full day, e.g. `"2026-11-19"` for Week 9):

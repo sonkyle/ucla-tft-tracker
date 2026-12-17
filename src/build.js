@@ -66,6 +66,12 @@ const shiftKey = (key, days) => {
   const [y, m, d] = key.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
 };
+// The calendar week just before `key`. Not always 7 days earlier: Finals Week ran 11 days (key 2026-12-02), and
+// the week after it is 2026-12-13. Weeks before the calendar's first are assumed to be 7 days.
+const weekBefore = (key) => {
+  const start = weeks.find((w) => w.key === key)?.start;
+  return weeks.find((w) => w.end === start)?.key ?? shiftKey(key, -7);
+};
 function withEndRankOverrides(p, weeksOut) {
   const extra = {};
   for (const [key, text] of Object.entries(p.endRanks ?? {})) {
@@ -74,13 +80,13 @@ function withEndRankOverrides(p, weeksOut) {
     if (weeksOut[key]) { weeksOut[key].endRank = r; weeksOut[key].endRankManual = true; }
     else extra[key] = r;
   }
-  // Net LP for weeks that still have none: the change from last week's end rank to this week's.
-  // Exact (decay included) whenever both ranks are known.
+  // Net LP for weeks that have none, or only part of one (tracking started mid-week): the change from last
+  // week's end rank to this week's. Exact (decay included) whenever both ranks are known.
   const keys = Object.keys(weeksOut).sort();
   keys.forEach((key, i) => {
     const wk = weeksOut[key];
-    if (wk.lp != null || !wk.endRank) return;
-    const prevKey = i > 0 ? keys[i - 1] : shiftKey(key, -7);
+    if ((wk.lp != null && !wk.partial) || !wk.endRank) return;
+    const prevKey = i > 0 ? keys[i - 1] : weekBefore(key);
     const prev = weeksOut[prevKey]?.endRank ?? extra[prevKey];
     if (!prev) return;
     wk.lp = ladderScore(wk.endRank) - ladderScore(prev);
@@ -88,7 +94,7 @@ function withEndRankOverrides(p, weeksOut) {
     wk.fromRanks = true;
   });
   for (const key of Object.keys(extra)) {
-    if (key !== shiftKey(keys[0], -7)) console.warn(`! ${p.name}: endRanks has "${key}", which isn't a week on the site (or the week before it)`);
+    if (key !== weekBefore(keys[0])) console.warn(`! ${p.name}: endRanks has "${key}", which isn't a week on the site (or the week before it)`);
   }
   return weeksOut;
 }
