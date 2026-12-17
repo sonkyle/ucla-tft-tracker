@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1797478223697,
+  "latestActivity": 1797478312750,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -899,6 +899,7 @@
     "77ca7966_f500_4728_8df2_d0481fc9a05d",
     "7838abdc_a647_458e_8d3f_fc771460b7e4",
     "78724a4c_9f09_4f60_beff_29418d00dc0d",
+    "78878036_4981_4246_9ac3_9299c5fa72f6",
     "78fc7cd6_41b4_401a_a966_d8ed1c907566",
     "790d3838_9aed_4217_8544_77507d601a93",
     "7912543e_5800_4647_b3be_e49e0add7c52",
@@ -2807,7 +2808,8 @@
     "d04e303b-e16f-4349-870f-fa2f5b00a536": "Delivery Rush Duckbill",
     "92c223bf-9e2c-421f-833f-1b00584bf816": "Extra Spicy Raptors",
     "6af25574-fd31-4863-bf15-54cdd6a9cf80": "K/DA ALL OUT Lightcharger",
-    "c1d353ea-fe95-4a21-ac84-4c0c34e1cdb3": "Festival Choncc"
+    "c1d353ea-fe95-4a21-ac84-4c0c34e1cdb3": "Festival Choncc",
+    "78878036-4981-4246-9ac3-9299c5fa72f6": "Star Nemesis Hushtail"
   },
   "unitCosts": {
     "DA_18_Akali_AD": 1,
@@ -3224,10 +3226,10 @@
       "current": {"tier":"PLATINUM","rank":"IV","lp":41,"wins":21,"losses":18},
       "peak": {"tier":"EMERALD","rank":"IV","lp":77,"t":1795122921706},
       "trackedSince": 1795122921706,
-      "lpCoverage": {"games":38,"matched":33},
+      "lpCoverage": {"games":39,"matched":34},
       "firstWeek": "2026-11-19",
       "teamTotalsExcludedFrom": "2026-11-19",
-      "weeks": {"2026-12-13":{"lp":266,"partial":false,"fromGames":false,"ranked":{"games":17,"avg":4.35,"top4":52.9,"firsts":1,"eighths":1},"otherGames":0,"endRank":{"tier":"PLATINUM","rank":"IV","lp":41}},"2026-12-02":{"lp":487,"partial":false,"fromGames":false,"ranked":{"games":21,"avg":4.1,"top4":52.4,"firsts":5,"eighths":2},"otherGames":0,"endRank":{"tier":"GOLD","rank":"III","lp":75}},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}},"2026-11-19":{"lp":0,"partial":true,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}}},
+      "weeks": {"2026-12-13":{"lp":266,"partial":false,"fromGames":false,"ranked":{"games":18,"avg":4.28,"top4":55.6,"firsts":1,"eighths":1},"otherGames":0,"endRank":{"tier":"PLATINUM","rank":"IV","lp":41}},"2026-12-02":{"lp":487,"partial":false,"fromGames":false,"ranked":{"games":21,"avg":4.1,"top4":52.4,"firsts":5,"eighths":2},"otherGames":0,"endRank":{"tier":"GOLD","rank":"III","lp":75}},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}},"2026-11-19":{"lp":0,"partial":true,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}}},
       "history": [[1795122921706,2077,"EMERALD"],[1796366723153,888,"SILVER"],[1796397332480,1024,"SILVER"],[1796412626147,1014,"SILVER"],[1796449520699,1099,"SILVER"],[1796451326248,1079,"SILVER"],[1796454919984,1156,"SILVER"],[1796488223589,1197,"SILVER"],[1796490927394,1183,"SILVER"],[1796499024310,1254,"GOLD"],[1796512518998,1221,"GOLD"],[1796573729755,1211,"GOLD"],[1797050727861,1249,"GOLD"],[1797054319177,1338,"GOLD"],[1797091239793,1322,"GOLD"],[1797104720314,1407,"GOLD"],[1797109226724,1400,"GOLD"],[1797117322959,1375,"GOLD"],[1797203722618,1430,"GOLD"],[1797210932945,1484,"GOLD"],[1797225322688,1455,"GOLD"],[1797285643855,1466,"GOLD"],[1797304520811,1449,"GOLD"],[1797306324122,1482,"GOLD"],[1797309029258,1558,"GOLD"],[1797310845981,1588,"GOLD"],[1797312625272,1616,"PLATINUM"],[1797314905576,1628,"PLATINUM"],[1797321630063,1618,"PLATINUM"],[1797322522497,1600,"PLATINUM"],[1797470123435,1645,"PLATINUM"],[1797473730540,1614,"PLATINUM"],[1797478223697,1641,"PLATINUM"]],
       "resets": [1796210122662]
     },
