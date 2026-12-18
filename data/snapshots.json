@@ -231,7 +231,8 @@
     {"t":1797558322277,"tier":"DIAMOND","rank":"I","lp":46,"wins":69,"losses":54},
     {"t":1797560119906,"tier":"DIAMOND","rank":"I","lp":9,"wins":69,"losses":55},
     {"t":1797561927449,"tier":"DIAMOND","rank":"I","lp":0,"wins":69,"losses":56},
-    {"t":1797563720540,"tier":"DIAMOND","rank":"I","lp":10,"wins":70,"losses":56}
+    {"t":1797563720540,"tier":"DIAMOND","rank":"I","lp":10,"wins":70,"losses":56},
+    {"t":1797565527890,"tier":"DIAMOND","rank":"I","lp":0,"wins":70,"losses":57}
   ],
   "HfAbyhL7SHm5clayOBrDsCtzZyrygkKpW1BJ5uCTzDpdf50yukGUutvj2UrMjvQ6mQcsEAsJnvn3OQ": [
     {"t":1793873589498,"tier":"MASTER","rank":"I","lp":55,"wins":147,"losses":127},
@@ -459,7 +460,8 @@
     {"t":1797556519551,"tier":"DIAMOND","rank":"II","lp":13,"wins":74,"losses":54},
     {"t":1797558322277,"tier":"DIAMOND","rank":"II","lp":0,"wins":74,"losses":55},
     {"t":1797561045229,"tier":"DIAMOND","rank":"III","lp":75,"wins":74,"losses":56},
-    {"t":1797562831528,"tier":"DIAMOND","rank":"II","lp":8,"wins":75,"losses":56}
+    {"t":1797562831528,"tier":"DIAMOND","rank":"II","lp":8,"wins":75,"losses":56},
+    {"t":1797565527890,"tier":"DIAMOND","rank":"II","lp":51,"wins":76,"losses":56}
   ],
   "78wVO7InLeAlkK44t7GRVSr_Vih3WG4z8IUJzIZ-EaDHs6VEH5QCdl5sWC8UMyPgAgKszAiD-JkWZA": [
     {"t":1793873589498,"tier":"DIAMOND","rank":"I","lp":65,"wins":90,"losses":75},
@@ -1604,7 +1606,8 @@
     {"t":1797548426658,"tier":"GOLD","rank":"IV","lp":62,"wins":15,"losses":18},
     {"t":1797551124604,"tier":"GOLD","rank":"III","lp":5,"wins":16,"losses":18},
     {"t":1797557448705,"tier":"GOLD","rank":"III","lp":68,"wins":17,"losses":18},
-    {"t":1797559232365,"tier":"GOLD","rank":"II","lp":34,"wins":18,"losses":18}
+    {"t":1797559232365,"tier":"GOLD","rank":"II","lp":34,"wins":18,"losses":18},
+    {"t":1797565527890,"tier":"GOLD","rank":"II","lp":24,"wins":18,"losses":19}
   ],
   "4WMD9YNRafg4ptBnaHeq8fb9MgUJaTA9InADp7c8Gm-qadAJ3nAtIjtPKoVeyXzdphXMJIy5Iwv9Aw": [
     {"t":1795122921706,"tier":"EMERALD","rank":"IV","lp":77,"wins":72,"losses":63},
