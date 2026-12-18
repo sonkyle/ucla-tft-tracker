@@ -230,7 +230,8 @@
     {"t":1797546632704,"tier":"DIAMOND","rank":"I","lp":10,"wins":68,"losses":54},
     {"t":1797558322277,"tier":"DIAMOND","rank":"I","lp":46,"wins":69,"losses":54},
     {"t":1797560119906,"tier":"DIAMOND","rank":"I","lp":9,"wins":69,"losses":55},
-    {"t":1797561927449,"tier":"DIAMOND","rank":"I","lp":0,"wins":69,"losses":56}
+    {"t":1797561927449,"tier":"DIAMOND","rank":"I","lp":0,"wins":69,"losses":56},
+    {"t":1797563720540,"tier":"DIAMOND","rank":"I","lp":10,"wins":70,"losses":56}
   ],
   "HfAbyhL7SHm5clayOBrDsCtzZyrygkKpW1BJ5uCTzDpdf50yukGUutvj2UrMjvQ6mQcsEAsJnvn3OQ": [
     {"t":1793873589498,"tier":"MASTER","rank":"I","lp":55,"wins":147,"losses":127},
@@ -873,7 +874,8 @@
     {"t":1797552320862,"tier":"DIAMOND","rank":"II","lp":75,"wins":77,"losses":64},
     {"t":1797554720608,"tier":"DIAMOND","rank":"I","lp":22,"wins":78,"losses":64},
     {"t":1797557448705,"tier":"DIAMOND","rank":"I","lp":0,"wins":78,"losses":65},
-    {"t":1797559232365,"tier":"DIAMOND","rank":"I","lp":10,"wins":79,"losses":65}
+    {"t":1797559232365,"tier":"DIAMOND","rank":"I","lp":10,"wins":79,"losses":65},
+    {"t":1797563720540,"tier":"DIAMOND","rank":"I","lp":46,"wins":80,"losses":65}
   ],
   "BQYAZo1-1ZCgztBTp9wSYLL6suZjNSYhnzeuESiKZYp0qldysaD-5GSgZsBvuzgUHk9RwDCQa3CP-Q": [
     {"t":1793873589498,"tier":"GOLD","rank":"II","lp":26,"wins":25,"losses":19},
@@ -1475,7 +1477,8 @@
     {"t":1797488129081,"tier":"EMERALD","rank":"IV","lp":0,"wins":58,"losses":48},
     {"t":1797534931581,"tier":"EMERALD","rank":"IV","lp":0,"wins":58,"losses":49},
     {"t":1797559232365,"tier":"EMERALD","rank":"IV","lp":33,"wins":59,"losses":49},
-    {"t":1797561927449,"tier":"EMERALD","rank":"IV","lp":53,"wins":60,"losses":49}
+    {"t":1797561927449,"tier":"EMERALD","rank":"IV","lp":53,"wins":60,"losses":49},
+    {"t":1797563720540,"tier":"EMERALD","rank":"IV","lp":63,"wins":61,"losses":49}
   ],
   "ViVxXqksCNHyuyDRK3hRjXXOkTbdsUmLQDjsO0usYikT9DQVKZzy0eG0a3n3NlJ-ASHXY7oJMH9UrQ": [
     {"t":1793873654047,"tier":"EMERALD","rank":"II","lp":52,"wins":43,"losses":32},
