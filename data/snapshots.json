@@ -247,7 +247,8 @@
     {"t":1797579029389,"tier":"DIAMOND","rank":"I","lp":56,"wins":73,"losses":59},
     {"t":1797581726449,"tier":"DIAMOND","rank":"I","lp":71,"wins":74,"losses":59},
     {"t":1797636510735,"tier":"MASTER","rank":"I","lp":5,"wins":75,"losses":59},
-    {"t":1797654630722,"tier":"MASTER","rank":"I","lp":25,"wins":76,"losses":59}
+    {"t":1797654630722,"tier":"MASTER","rank":"I","lp":25,"wins":76,"losses":59},
+    {"t":1797658228727,"tier":"MASTER","rank":"I","lp":35,"wins":77,"losses":59}
   ],
   "HfAbyhL7SHm5clayOBrDsCtzZyrygkKpW1BJ5uCTzDpdf50yukGUutvj2UrMjvQ6mQcsEAsJnvn3OQ": [
     {"t":1793873589498,"tier":"MASTER","rank":"I","lp":55,"wins":147,"losses":127},
@@ -1626,7 +1627,8 @@
     {"t":1796987723366,"tier":"PLATINUM","rank":"IV","lp":76,"wins":26,"losses":21},
     {"t":1796989522368,"tier":"PLATINUM","rank":"IV","lp":86,"wins":27,"losses":21},
     {"t":1796992231249,"tier":"PLATINUM","rank":"III","lp":38,"wins":28,"losses":21},
-    {"t":1797656431446,"tier":"PLATINUM","rank":"III","lp":19,"wins":28,"losses":22}
+    {"t":1797656431446,"tier":"PLATINUM","rank":"III","lp":19,"wins":28,"losses":22},
+    {"t":1797658228727,"tier":"PLATINUM","rank":"III","lp":0,"wins":28,"losses":23}
   ],
   "J4ME8qwmyrhqpd2DbYEZB17YcyZ1Co16mJ-k_TZj0AHoM92JCJfRp4AkGoQl2G481391aWITMYSV6g": [
     {"t":1795122921706,"tier":"GOLD","rank":"I","lp":67,"wins":30,"losses":25},
@@ -1803,7 +1805,8 @@
     {"t":1797385520864,"tier":"GOLD","rank":"I","lp":47,"wins":40,"losses":28},
     {"t":1797651031552,"tier":"GOLD","rank":"I","lp":71,"wins":41,"losses":28},
     {"t":1797652834725,"tier":"GOLD","rank":"I","lp":50,"wins":41,"losses":29},
-    {"t":1797655524334,"tier":"GOLD","rank":"I","lp":40,"wins":41,"losses":30}
+    {"t":1797655524334,"tier":"GOLD","rank":"I","lp":40,"wins":41,"losses":30},
+    {"t":1797658228727,"tier":"PLATINUM","rank":"IV","lp":1,"wins":42,"losses":30}
   ],
   "VNZjcwkCz8qhvOEpSRl-Gw1kw9xzAI1OKskPTqznIgjgnp4wuQXmgArhN2_hERR8XGG3uIilonYZOQ": [
     {"t":1797494834867,"tier":"DIAMOND","rank":"III","lp":0,"wins":56,"losses":34},
