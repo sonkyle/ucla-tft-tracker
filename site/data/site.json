@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1797787828014,
+  "latestActivity": 1797789065512,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -3248,7 +3248,7 @@
       "slug": "aliya",
       "name": "Aliya",
       "riotId": "UCLA meiybox#00000",
-      "current": {"tier":"PLATINUM","rank":"IV","lp":0,"wins":32,"losses":33},
+      "current": {"tier":"PLATINUM","rank":"IV","lp":0,"wins":32,"losses":34},
       "peak": {"tier":"PLATINUM","rank":"IV","lp":56,"t":1795739422221},
       "trackedSince": 1793873589498,
       "lpCoverage": {"games":80,"matched":75},
