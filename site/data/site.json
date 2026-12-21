@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1797823829374,
+  "latestActivity": 1797824723832,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -3370,14 +3370,14 @@
       "slug": "rei",
       "name": "Rei",
       "riotId": "schuridae#tft",
-      "current": {"tier":"PLATINUM","rank":"III","lp":41,"wins":26,"losses":21},
+      "current": {"tier":"PLATINUM","rank":"III","lp":82,"wins":27,"losses":21},
       "peak": {"tier":"EMERALD","rank":"IV","lp":77,"t":1795122921706},
       "trackedSince": 1795122921706,
-      "lpCoverage": {"games":47,"matched":42},
+      "lpCoverage": {"games":48,"matched":43},
       "firstWeek": "2026-11-19",
       "teamTotalsExcludedFrom": "2026-11-19",
-      "weeks": {"2026-12-20":{"lp":26,"partial":false,"fromGames":false,"ranked":{"games":1,"avg":3,"top4":100,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"PLATINUM","rank":"III","lp":41}},"2026-12-13":{"lp":340,"partial":false,"fromGames":false,"ranked":{"games":25,"avg":4.32,"top4":56,"firsts":2,"eighths":1},"otherGames":0,"endRank":{"tier":"PLATINUM","rank":"III","lp":15}},"2026-12-02":{"lp":487,"partial":false,"fromGames":false,"ranked":{"games":21,"avg":4.1,"top4":52.4,"firsts":5,"eighths":2},"otherGames":0,"endRank":{"tier":"GOLD","rank":"III","lp":75}},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}},"2026-11-19":{"lp":0,"partial":true,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}}},
-      "history": [[1795122921706,2077,"EMERALD"],[1796366723153,888,"SILVER"],[1796396929645,1024,"SILVER"],[1796412548275,1014,"SILVER"],[1796448845647,1099,"SILVER"],[1796450541721,1079,"SILVER"],[1796454773042,1156,"SILVER"],[1796488092548,1197,"SILVER"],[1796490147121,1183,"SILVER"],[1796498708942,1254,"GOLD"],[1796512258843,1221,"GOLD"],[1796573606171,1211,"GOLD"],[1797050434025,1249,"GOLD"],[1797053706275,1338,"GOLD"],[1797090589035,1322,"GOLD"],[1797104233642,1407,"GOLD"],[1797108658488,1400,"GOLD"],[1797117122382,1375,"GOLD"],[1797203411562,1430,"GOLD"],[1797210852327,1484,"GOLD"],[1797225060779,1455,"GOLD"],[1797284774452,1466,"GOLD"],[1797303650842,1449,"GOLD"],[1797305677777,1482,"GOLD"],[1797308423102,1558,"GOLD"],[1797310267975,1588,"GOLD"],[1797312495982,1616,"PLATINUM"],[1797314741082,1628,"PLATINUM"],[1797320811002,1618,"PLATINUM"],[1797322342257,1600,"PLATINUM"],[1797470010694,1645,"PLATINUM"],[1797473587872,1614,"PLATINUM"],[1797478158150,1641,"PLATINUM"],[1797486726578,1703,"PLATINUM"],[1797548352542,1700,"PLATINUM"],[1797571989987,1710,"PLATINUM"],[1797573775544,1700,"PLATINUM"],[1797577391372,1711,"PLATINUM"],[1797579474963,1735,"PLATINUM"],[1797629697742,1715,"PLATINUM"],[1797821829442,1741,"PLATINUM"]],
+      "weeks": {"2026-12-20":{"lp":67,"partial":false,"fromGames":false,"ranked":{"games":2,"avg":2.5,"top4":100,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"PLATINUM","rank":"III","lp":82}},"2026-12-13":{"lp":340,"partial":false,"fromGames":false,"ranked":{"games":25,"avg":4.32,"top4":56,"firsts":2,"eighths":1},"otherGames":0,"endRank":{"tier":"PLATINUM","rank":"III","lp":15}},"2026-12-02":{"lp":487,"partial":false,"fromGames":false,"ranked":{"games":21,"avg":4.1,"top4":52.4,"firsts":5,"eighths":2},"otherGames":0,"endRank":{"tier":"GOLD","rank":"III","lp":75}},"2026-11-26":{"lp":0,"partial":false,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}},"2026-11-19":{"lp":0,"partial":true,"fromGames":false,"ranked":{"games":0,"avg":null,"top4":null,"firsts":0,"eighths":0},"otherGames":0,"endRank":{"tier":"EMERALD","rank":"IV","lp":77}}},
+      "history": [[1795122921706,2077,"EMERALD"],[1796366723153,888,"SILVER"],[1796396929645,1024,"SILVER"],[1796412548275,1014,"SILVER"],[1796448845647,1099,"SILVER"],[1796450541721,1079,"SILVER"],[1796454773042,1156,"SILVER"],[1796488092548,1197,"SILVER"],[1796490147121,1183,"SILVER"],[1796498708942,1254,"GOLD"],[1796512258843,1221,"GOLD"],[1796573606171,1211,"GOLD"],[1797050434025,1249,"GOLD"],[1797053706275,1338,"GOLD"],[1797090589035,1322,"GOLD"],[1797104233642,1407,"GOLD"],[1797108658488,1400,"GOLD"],[1797117122382,1375,"GOLD"],[1797203411562,1430,"GOLD"],[1797210852327,1484,"GOLD"],[1797225060779,1455,"GOLD"],[1797284774452,1466,"GOLD"],[1797303650842,1449,"GOLD"],[1797305677777,1482,"GOLD"],[1797308423102,1558,"GOLD"],[1797310267975,1588,"GOLD"],[1797312495982,1616,"PLATINUM"],[1797314741082,1628,"PLATINUM"],[1797320811002,1618,"PLATINUM"],[1797322342257,1600,"PLATINUM"],[1797470010694,1645,"PLATINUM"],[1797473587872,1614,"PLATINUM"],[1797478158150,1641,"PLATINUM"],[1797486726578,1703,"PLATINUM"],[1797548352542,1700,"PLATINUM"],[1797571989987,1710,"PLATINUM"],[1797573775544,1700,"PLATINUM"],[1797577391372,1711,"PLATINUM"],[1797579474963,1735,"PLATINUM"],[1797629697742,1715,"PLATINUM"],[1797821829442,1741,"PLATINUM"],[1797824723832,1782,"PLATINUM"]],
       "resets": [1796210122662]
     },
     {
