@@ -1016,7 +1016,8 @@
     {"t":1797802230850,"tier":"DIAMOND","rank":"IV","lp":40,"wins":95,"losses":94},
     {"t":1797804924792,"tier":"DIAMOND","rank":"IV","lp":70,"wins":96,"losses":94},
     {"t":1797807632725,"tier":"DIAMOND","rank":"III","lp":1,"wins":97,"losses":94},
-    {"t":1797811231356,"tier":"DIAMOND","rank":"III","lp":11,"wins":98,"losses":94}
+    {"t":1797811231356,"tier":"DIAMOND","rank":"III","lp":11,"wins":98,"losses":94},
+    {"t":1797819325010,"tier":"DIAMOND","rank":"III","lp":44,"wins":99,"losses":94}
   ],
   "BQYAZo1-1ZCgztBTp9wSYLL6suZjNSYhnzeuESiKZYp0qldysaD-5GSgZsBvuzgUHk9RwDCQa3CP-Q": [
     {"t":1793873589498,"tier":"GOLD","rank":"II","lp":26,"wins":25,"losses":19},
@@ -1827,7 +1828,8 @@
     {"t":1797767125606,"tier":"PLATINUM","rank":"III","lp":47,"wins":32,"losses":30},
     {"t":1797801326716,"tier":"PLATINUM","rank":"III","lp":12,"wins":32,"losses":31},
     {"t":1797804034628,"tier":"PLATINUM","rank":"III","lp":60,"wins":33,"losses":31},
-    {"t":1797806724577,"tier":"PLATINUM","rank":"III","lp":80,"wins":34,"losses":31}
+    {"t":1797806724577,"tier":"PLATINUM","rank":"III","lp":80,"wins":34,"losses":31},
+    {"t":1797819325010,"tier":"PLATINUM","rank":"III","lp":32,"wins":34,"losses":32}
   ],
   "4WMD9YNRafg4ptBnaHeq8fb9MgUJaTA9InADp7c8Gm-qadAJ3nAtIjtPKoVeyXzdphXMJIy5Iwv9Aw": [
     {"t":1795122921706,"tier":"EMERALD","rank":"IV","lp":77,"wins":72,"losses":63},
@@ -1952,7 +1954,8 @@
     {"t":1797750941493,"tier":"PLATINUM","rank":"IV","lp":50,"wins":47,"losses":34},
     {"t":1797752723245,"tier":"PLATINUM","rank":"IV","lp":72,"wins":48,"losses":34},
     {"t":1797755427108,"tier":"PLATINUM","rank":"IV","lp":62,"wins":48,"losses":35},
-    {"t":1797757164318,"tier":"PLATINUM","rank":"III","lp":19,"wins":49,"losses":35}
+    {"t":1797757164318,"tier":"PLATINUM","rank":"III","lp":19,"wins":49,"losses":35},
+    {"t":1797819325010,"tier":"PLATINUM","rank":"III","lp":0,"wins":49,"losses":36}
   ],
   "VNZjcwkCz8qhvOEpSRl-Gw1kw9xzAI1OKskPTqznIgjgnp4wuQXmgArhN2_hERR8XGG3uIilonYZOQ": [
     {"t":1797494834867,"tier":"DIAMOND","rank":"III","lp":0,"wins":56,"losses":34},
