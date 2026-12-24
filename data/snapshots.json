@@ -846,7 +846,8 @@
     {"t":1798064126555,"tier":"DIAMOND","rank":"IV","lp":51,"wins":76,"losses":70},
     {"t":1798066831855,"tier":"DIAMOND","rank":"IV","lp":97,"wins":77,"losses":70},
     {"t":1798073142932,"tier":"DIAMOND","rank":"IV","lp":87,"wins":77,"losses":71},
-    {"t":1798074925625,"tier":"DIAMOND","rank":"IV","lp":97,"wins":78,"losses":71}
+    {"t":1798074925625,"tier":"DIAMOND","rank":"IV","lp":97,"wins":78,"losses":71},
+    {"t":1798076725916,"tier":"DIAMOND","rank":"IV","lp":72,"wins":78,"losses":72}
   ],
   "VCtYVjMfW7Il38ROfJRVkxKMRI2kutPr45fAy4eopUPUfiNmzQMGnLIEZ1YTJzRrMSxxWXIjawuqNg": [
     {"t":1793873589498,"tier":"GRANDMASTER","rank":"I","lp":375,"wins":171,"losses":126},
@@ -2038,7 +2039,8 @@
     {"t":1798014628631,"tier":"EMERALD","rank":"IV","lp":13,"wins":59,"losses":46},
     {"t":1798071329434,"tier":"EMERALD","rank":"IV","lp":34,"wins":60,"losses":46},
     {"t":1798073142932,"tier":"EMERALD","rank":"IV","lp":44,"wins":61,"losses":46},
-    {"t":1798074925625,"tier":"EMERALD","rank":"IV","lp":8,"wins":61,"losses":47}
+    {"t":1798074925625,"tier":"EMERALD","rank":"IV","lp":8,"wins":61,"losses":47},
+    {"t":1798076725916,"tier":"EMERALD","rank":"IV","lp":0,"wins":61,"losses":48}
   ],
   "4WMD9YNRafg4ptBnaHeq8fb9MgUJaTA9InADp7c8Gm-qadAJ3nAtIjtPKoVeyXzdphXMJIy5Iwv9Aw": [
     {"t":1795122921706,"tier":"EMERALD","rank":"IV","lp":77,"wins":72,"losses":63},
@@ -2109,7 +2111,8 @@
     {"t":1798068630058,"tier":"PLATINUM","rank":"I","lp":0,"wins":37,"losses":31},
     {"t":1798070433865,"tier":"PLATINUM","rank":"II","lp":75,"wins":37,"losses":32},
     {"t":1798072226546,"tier":"PLATINUM","rank":"II","lp":85,"wins":38,"losses":32},
-    {"t":1798074033733,"tier":"PLATINUM","rank":"II","lp":75,"wins":38,"losses":33}
+    {"t":1798074033733,"tier":"PLATINUM","rank":"II","lp":75,"wins":38,"losses":33},
+    {"t":1798076725916,"tier":"PLATINUM","rank":"II","lp":97,"wins":39,"losses":33}
   ],
   "EeEEw63fCEwSbGDVf9IvvpeX9st4YvGQwFscqFW2-qevVUdKgkoZhOgvDz4D-0wNK7JTHXbQuFrdrw": [
     {"t":1796372123564,"tier":"SILVER","rank":"II","lp":25,"wins":7,"losses":1},
