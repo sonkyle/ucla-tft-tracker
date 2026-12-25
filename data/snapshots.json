@@ -887,7 +887,8 @@
     {"t":1798153235715,"tier":"DIAMOND","rank":"IV","lp":0,"wins":81,"losses":77},
     {"t":1798155027640,"tier":"DIAMOND","rank":"IV","lp":31,"wins":82,"losses":77},
     {"t":1798177393842,"tier":"DIAMOND","rank":"IV","lp":7,"wins":82,"losses":78},
-    {"t":1798184726046,"tier":"DIAMOND","rank":"IV","lp":27,"wins":83,"losses":78}
+    {"t":1798184726046,"tier":"DIAMOND","rank":"IV","lp":27,"wins":83,"losses":78},
+    {"t":1798186524102,"tier":"DIAMOND","rank":"IV","lp":0,"wins":83,"losses":79}
   ],
   "VCtYVjMfW7Il38ROfJRVkxKMRI2kutPr45fAy4eopUPUfiNmzQMGnLIEZ1YTJzRrMSxxWXIjawuqNg": [
     {"t":1793873589498,"tier":"GRANDMASTER","rank":"I","lp":375,"wins":171,"losses":126},
@@ -1635,7 +1636,8 @@
     {"t":1798170325808,"tier":"DIAMOND","rank":"IV","lp":73,"wins":61,"losses":49},
     {"t":1798181125438,"tier":"DIAMOND","rank":"IV","lp":63,"wins":61,"losses":50},
     {"t":1798182925522,"tier":"DIAMOND","rank":"IV","lp":27,"wins":61,"losses":51},
-    {"t":1798184726046,"tier":"DIAMOND","rank":"IV","lp":4,"wins":61,"losses":52}
+    {"t":1798184726046,"tier":"DIAMOND","rank":"IV","lp":4,"wins":61,"losses":52},
+    {"t":1798186524102,"tier":"DIAMOND","rank":"IV","lp":14,"wins":62,"losses":52}
   ],
   "ePs-Y8DndPU2416m6go87Wbzo_vT7Htj89w2E6J8FYV38d-ZjW4uaLEduDzX2a6s49QufqdhOGBtfw": [
     {"t":1793873589498,"tier":"DIAMOND","rank":"II","lp":44,"wins":66,"losses":42},
@@ -2140,7 +2142,8 @@
     {"t":1798176644834,"tier":"EMERALD","rank":"IV","lp":0,"wins":68,"losses":59},
     {"t":1798178431365,"tier":"EMERALD","rank":"IV","lp":0,"wins":68,"losses":60},
     {"t":1798182925522,"tier":"EMERALD","rank":"IV","lp":0,"wins":68,"losses":61},
-    {"t":1798184726046,"tier":"EMERALD","rank":"IV","lp":0,"wins":68,"losses":62}
+    {"t":1798184726046,"tier":"EMERALD","rank":"IV","lp":0,"wins":68,"losses":62},
+    {"t":1798186524102,"tier":"EMERALD","rank":"IV","lp":0,"wins":68,"losses":63}
   ],
   "4WMD9YNRafg4ptBnaHeq8fb9MgUJaTA9InADp7c8Gm-qadAJ3nAtIjtPKoVeyXzdphXMJIy5Iwv9Aw": [
     {"t":1795122921706,"tier":"EMERALD","rank":"IV","lp":77,"wins":72,"losses":63},
@@ -2334,6 +2337,7 @@
     {"t":1798165827416,"tier":"DIAMOND","rank":"IV","lp":66,"wins":63,"losses":44},
     {"t":1798168528385,"tier":"DIAMOND","rank":"III","lp":19,"wins":64,"losses":44},
     {"t":1798182033889,"tier":"DIAMOND","rank":"III","lp":54,"wins":65,"losses":44},
-    {"t":1798184726046,"tier":"DIAMOND","rank":"III","lp":19,"wins":65,"losses":45}
+    {"t":1798184726046,"tier":"DIAMOND","rank":"III","lp":19,"wins":65,"losses":45},
+    {"t":1798186524102,"tier":"DIAMOND","rank":"III","lp":29,"wins":66,"losses":45}
   ]
 }
