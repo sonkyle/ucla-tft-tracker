@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "rankedQueue": 1100,
   "queueNames": {},
-  "latestActivity": 1798334146637,
+  "latestActivity": 1798335027225,
   "traitIcons": [
     "DA_18_Adaptor",
     "DA_18_ApexPredator",
@@ -3502,7 +3502,7 @@
       "slug": "cynthia",
       "name": "Cynthia",
       "riotId": "UCLA Radish#nom",
-      "current": {"tier":"EMERALD","rank":"IV","lp":0,"wins":72,"losses":73},
+      "current": {"tier":"EMERALD","rank":"IV","lp":0,"wins":72,"losses":74},
       "peak": {"tier":"EMERALD","rank":"IV","lp":85,"t":1798166725881},
       "trackedSince": 1795122921706,
       "lpCoverage": {"games":165,"matched":160},
