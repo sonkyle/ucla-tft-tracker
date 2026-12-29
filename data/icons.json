@@ -1549,10 +1549,10 @@
     "454908a2-8fca-4547-92e7-3a6dd9631e73": "Fortune Dowsie",
     "bc1ee4e1-c603-4d40-b9ec-a8c5f6fe6550": "Delicious Bun Bun",
     "721ab104-4188-4ce3-b64c-2126b889f37f": "Waffle Dowsie",
-    "91893605-a44c-4ff9-8438-84bda8d6cd0d": "Twin Spirit Hundun"
+    "91893605-a44c-4ff9-8438-84bda8d6cd0d": "Twin Spirit Hundun",
+    "DA_GlitterBomb19_Emblem": "Hyperpop Emblem"
   },
   "missing": {
-    "DA_GlitterBomb19_Emblem": 1798421436404,
     "070b9072-e43b-4749-a7a2-bffbc9225f3e": 1798446645974,
     "73bb687f-05e2-43ec-afa4-ee2f16ef7d6a": 1798469138832
   },
@@ -1720,7 +1720,6 @@
     "DA_Akali_TrueDamage19": 5
   },
   "missingSince": {
-    "DA_GlitterBomb19_Emblem": 1796341529591,
     "070b9072-e43b-4749-a7a2-bffbc9225f3e": 1797497129705,
     "73bb687f-05e2-43ec-afa4-ee2f16ef7d6a": 1797516040346
   }
