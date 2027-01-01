@@ -118,7 +118,8 @@
     {"t":1798790429214,"tier":"DIAMOND","rank":"III","lp":59,"wins":54,"losses":37},
     {"t":1798792225201,"tier":"DIAMOND","rank":"II","lp":12,"wins":55,"losses":37},
     {"t":1798799426026,"tier":"DIAMOND","rank":"II","lp":2,"wins":55,"losses":38},
-    {"t":1798839036693,"tier":"DIAMOND","rank":"II","lp":12,"wins":56,"losses":38}
+    {"t":1798839036693,"tier":"DIAMOND","rank":"II","lp":12,"wins":56,"losses":38},
+    {"t":1798846227942,"tier":"DIAMOND","rank":"II","lp":68,"wins":57,"losses":38}
   ],
   "yNMXTPsjjAgjq_9LeMXHfMsfMAybLwAZS-61lChqhM9cNaYpkjsGPTyOJs1UVMeGuyQXYXRNy3yCnw": [
     {"t":1793873589498,"tier":"GRANDMASTER","rank":"I","lp":688,"wins":152,"losses":100},
@@ -401,7 +402,8 @@
     {"t":1798785922916,"tier":"GRANDMASTER","rank":"I","lp":367,"wins":135,"losses":105},
     {"t":1798788645737,"tier":"GRANDMASTER","rank":"I","lp":419,"wins":136,"losses":105},
     {"t":1798840828179,"tier":"GRANDMASTER","rank":"I","lp":429,"wins":137,"losses":105},
-    {"t":1798842628276,"tier":"GRANDMASTER","rank":"I","lp":414,"wins":137,"losses":106}
+    {"t":1798842628276,"tier":"GRANDMASTER","rank":"I","lp":414,"wins":137,"losses":106},
+    {"t":1798846227942,"tier":"GRANDMASTER","rank":"I","lp":404,"wins":137,"losses":107}
   ],
   "HfAbyhL7SHm5clayOBrDsCtzZyrygkKpW1BJ5uCTzDpdf50yukGUutvj2UrMjvQ6mQcsEAsJnvn3OQ": [
     {"t":1793873589498,"tier":"MASTER","rank":"I","lp":55,"wins":147,"losses":127},
@@ -2835,6 +2837,7 @@
     {"t":1798769722188,"tier":"MASTER","rank":"I","lp":60,"wins":98,"losses":70},
     {"t":1798776030327,"tier":"MASTER","rank":"I","lp":22,"wins":98,"losses":71},
     {"t":1798777826297,"tier":"MASTER","rank":"I","lp":0,"wins":98,"losses":72},
-    {"t":1798794031452,"tier":"MASTER","rank":"I","lp":0,"wins":98,"losses":73}
+    {"t":1798794031452,"tier":"MASTER","rank":"I","lp":0,"wins":98,"losses":73},
+    {"t":1798846227942,"tier":"MASTER","rank":"I","lp":31,"wins":99,"losses":73}
   ]
 }
